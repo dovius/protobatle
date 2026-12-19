@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowRight, Check, ChevronDown, Clock3, Crown, Download, FileClock, History, ListChecks, LockKeyhole, LogOut, Monitor, Pause, Pencil, Play, Plus, Radio, RefreshCw, Settings2, Shuffle, SlidersHorizontal, Trash2, Upload, Users, Volume2 } from 'lucide-react'
-import { actionNames, decisionNames, defaults, duringQuestion, inLobby, phaseNames, suggested, timeNames, type Phase, type TeamView, type Timings, type View } from '../shared/model.ts'
+import { ArrowRight, Check, ChevronDown, Clock3, Crown, Download, FileClock, Gamepad2, History, ListChecks, LockKeyhole, LogOut, Monitor, Pause, Pencil, Play, Plus, Radio, RefreshCw, Settings2, Shuffle, SlidersHorizontal, Trash2, Upload, Users, Volume2 } from 'lucide-react'
+import { actionNames, decisionNames, defaults, duringQuestion, inLobby, minimumPlayers, phaseNames, suggested, timeNames, type Phase, type TeamView, type Timings, type View } from '../shared/model.ts'
 import { api, Clock, Logo, message, Name, Scene, sorted, styleColor, uuid, Window, type Props } from './common.tsx'
 import { Editor } from './Editor.tsx'
 import './admin.css'
@@ -46,7 +46,7 @@ function Members({v,send,t}:{v:View,send:Props['send'],t?:TeamView}){
         <i className={'led '+(p.online?'':'away')}/>{p.name}{pid===t?.captain&&<Crown/>}<ChevronDown/>
       </button>
       {editing===pid&&<div className="stack">
-        <label>Perkelti į komandą<select value={p.team} onChange={e=>send('move',{person:pid,team:e.target.value})}>
+        <label>Perkelti į komandą<select disabled={v.demo&&v.people.length<=2} value={p.team} onChange={e=>send('move',{person:pid,team:e.target.value})}>
           {!t&&<option value="">Pasirink</option>}
           {v.teams.map(team=><option key={team.id} value={team.id}>{team.name}</option>)}
         </select></label>
@@ -59,6 +59,20 @@ function Members({v,send,t}:{v:View,send:Props['send'],t?:TeamView}){
     })}
   </div>
 }
+function changeGame(v:View,action:string,count?:number,selected?:string) {
+  return api('admin/game',{gameId:v.gameId,control:v.admin!.control,commandId:uuid(),action,count,selected})
+}
+function StartDemo({v,connected}:Pick<Props,'v'|'connected'>) {
+  const [error,setError]=useState('')
+  async function start(){
+    if(!confirm('Sukurti trumpą „Demo“ partiją? Reikės bent 2 žaidėjų. Dabartinė partija bus išsaugota.'))return
+    try {await changeGame(v,'demo')}catch(e){setError(message(e))}
+  }
+  return <>
+    <button className="demo-link" aria-label="Demo" onClick={start} disabled={!connected}><Gamepad2/> Demo <span>2 turai · 6 klausimai</span></button>
+    {error&&<p role="alert" className="error">{error}</p>}
+  </>
+}
 function Dashboard({v,connected,send}:Props) {
   const a=v.admin!, lobby=inLobby(v.phase)
   const voting=v.phase==='question'
@@ -66,9 +80,10 @@ function Dashboard({v,connected,send}:Props) {
   const hasTV=connected&&v.volumeReady
   const total=v.teams.reduce((n,t)=>n+t.eligible,0)
   const votes=v.teams.reduce((n,t)=>n+t.voted,0)
-  const howMany=a.teamCount||suggested(v.people.length)
+  const required=minimumPlayers(v.demo,a.teamCount)
+  const enough=v.people.length>=required
   return <>
-    <Window title={v.rehearsal?'Repeticija':'Valdymas'} icon={<SlidersHorizontal/>} tools={<span className="admin-code">Kodas {v.code}</span>}>
+    <Window title={v.demo?'Demo':v.rehearsal?'Repeticija':'Valdymas'} icon={<SlidersHorizontal/>} tools={<span className="admin-code">Kodas {v.code}</span>}>
       <div className="pad">
         <div className="question-top"><h2>{phaseNames[v.phase]}</h2>{active&&<Clock v={v}/>}</div>
         {duringQuestion(v.phase)&&<strong>{v.tie?'Papildomas klausimas':v.round+' turas · '+v.number+' / '+v.count} · Nebalsavo {total-votes}</strong>}
@@ -81,16 +96,18 @@ function Dashboard({v,connected,send}:Props) {
             <Name t={t}/><small>{duringQuestion(v.phase)?t.voted+'/'+t.eligible:v.phase==='drawing'?t.finished+'/'+t.parts:t.members.length} <Users/></small><b>{t.score} tšk.</b>
           </div>)}
         </div>
-        <div className="split metrics"><strong><Users/> Prisijungę {v.people.filter(p=>p.online).length} / {v.people.length}</strong><span>{v.automatic?'Automatinis':'Rankinis'}</span></div>
+        <div className="split metrics"><strong><Users/> Prisijungę {v.people.filter(p=>p.online).length} / {v.demo?Math.max(required,v.people.length):v.people.length}</strong><span>{v.automatic?'Automatinė eiga':'Rankinė eiga'}</span></div>
         {lobby?<div className="stack">
-          <div className="split"><label>Komandų skaičius<select value={a.teamCount} onChange={e=>send('count',{count:Number(e.target.value)})}>
+          {v.demo&&<small>2 turai po 3 klausimus · apie 2 min. Telefonais nuskaitykite tą patį QR kodą arba įveskite partijos kodą. Žaisdami dviese gausite po komandą.</small>}
+          {(!v.demo||v.people.length>2)&&<div className="split"><label>Komandų skaičius<select value={a.teamCount} onChange={e=>send('count',{count:Number(e.target.value)})}>
             <option value="0">Siūloma · {suggested(v.people.length)}</option>
             {[2,3,4,5,6].map(n=><option key={n}>{n}</option>)}
-          </select></label><button disabled={v.people.length<Math.max(4,howMany)||!connected} onClick={()=>{
+          </select></label><button disabled={!enough||!connected} onClick={()=>{
             if(!v.people.some(p=>p.team)||confirm('Iš naujo burtais paskirstyti visus žaidėjus?'))send('shuffle',{count:a.teamCount})
-          }}><Shuffle/> Burtai</button></div>
-          <button className="primary big" disabled={!hasTV||v.people.length<Math.max(4,howMany)} onClick={()=>send('begin')}><Play/> Pradėti</button>
-          {v.people.length<4&&<small>Startui reikia bent 4 žaidėjų ir TV su garsu.</small>}
+          }}><Shuffle/> Burtai</button></div>}
+          <button className="primary big" disabled={!hasTV||!enough} onClick={()=>send('begin')}><Play/> Pradėti</button>
+          {!enough&&<small>Startui reikia bent {required} žaidėjų ir TV su garsu.</small>}
+          {v.demo&&v.open&&<a href={'/?k='+v.code} target="_blank" rel="noreferrer">Prisijungti kaip žaidėjui</a>}
         </div>:active&&<div className="actions">
           <button className="primary" disabled={!connected||a.mediaError||!!v.paused&&!hasTV} onClick={()=>send(v.paused?'resume':'pause')}>{v.paused?<><Play/>Tęsti</>:<><Pause/>Pauzė</>}</button>
           <button disabled={!connected||v.waiting||v.phase==='loading'} onClick={()=>send('extend')}><Plus/>15 s</button>
@@ -99,7 +116,9 @@ function Dashboard({v,connected,send}:Props) {
           <button disabled={!hasTV||voting||['locked','loading'].includes(v.phase)||!!v.paused} className="span soft" onClick={()=>send('next')}>{v.phase==='break'?'Baigti pertrauką':'Toliau'}<ArrowRight/></button>
           {v.canReplay&&<button className={a.mediaError?"span primary":"span"} disabled={!hasTV||!!v.paused&&!a.mediaError} onClick={()=>send('media')}><RefreshCw/> Kartoti mediją</button>}
         </div>}
-        {v.phase==='final'&&v.teams.filter(t=>t.rank===1).length>1&&<>
+        {!active&&v.demo===false&&<StartDemo v={v} connected={connected}/>}
+        {v.phase==='final'&&v.demo&&<strong>Demo baigėsi. Savo partiją gali atidaryti skiltyje „Partijos ir repeticija“.</strong>}
+        {v.phase==='final'&&a.reserves>0&&v.teams.filter(t=>t.rank===1).length>1&&<>
           <p>Lygiąsias gali palikti arba kviesti lyderius atsakyti į atsarginį klausimą.</p>
           <button className="primary" disabled={!hasTV||!a.reserves} onClick={()=>{if(confirm('Žaisti papildomą klausimą tik tarp lyderių?'))send('tie',{reason:'Lyderių lygiosios'})}}>Papildomas klausimas</button>
         </>}
@@ -130,7 +149,7 @@ function Dashboard({v,connected,send}:Props) {
       </form>
     </Section>
     <Corrections {...{v,send,connected}}/>
-    <HistoryPanel v={v}/>
+    <HistoryPanel v={v} connected={connected}/>
   </>
 }
 function Corrections({v,send}:Props) {
@@ -166,8 +185,8 @@ function Corrections({v,send}:Props) {
       <button disabled={!qid} onClick={()=>{if(confirm('Įkelti naujausią paskelbtą '+qid+' versiją į šią partiją?'))send('updateSlot',{qid})}}>Atnaujinti iš paskelbto paketo</button></>}
   </Section>
 }
-type GameRow={id:string,code:string,phase:Phase,updated:number,seq:number,rehearsal:number}
-function HistoryPanel({v}:Pick<Props,'v'>) {
+type GameRow={id:string,code:string,phase:Phase,updated:number,seq:number,rehearsal:number,demo:number}
+function HistoryPanel({v,connected}:Pick<Props,'v'|'connected'>) {
   const [size,setSize]=useState('15')
   const count=Number(size)
   const [games,setGames]=useState<GameRow[]>([])
@@ -177,7 +196,7 @@ function HistoryPanel({v}:Pick<Props,'v'>) {
   useEffect(()=>{load()},[v.gameId])
   async function switchGame(action:string,selected?:string){
     if(!confirm('Pereiti į kitą partiją? Dabartinė bus išsaugota.'))return
-    try {await api('admin/game',{gameId:v.gameId,control:v.admin!.control,commandId:uuid(),action,count,selected});setError('')}
+    try {await changeGame(v,action,count,selected);setError('')}
     catch(e){setError(message(e))}
   }
   async function restore(file:File){
@@ -187,12 +206,13 @@ function HistoryPanel({v}:Pick<Props,'v'>) {
     }catch(e){setError(message(e))}
   }
   return <Section title="Partijos ir repeticija" icon={<History/>}>
+    {(v.demo||v.demo===false&&!inLobby(v.phase)&&v.phase!=='final')&&<StartDemo v={v} connected={connected}/>}
     <p>Repeticijoje laikmačiai trumpi, o imituojami dalyviai piešia ir balsuoja patys.</p>
     <label>Imituojamų dalyvių skaičius<input type="number" inputMode="numeric" min={4} max={30} value={size} onChange={e=>setSize(e.target.value)}/></label>
     <button disabled={!Number.isInteger(count)||count<4||count>30} onClick={()=>switchGame('rehearsal')}><Play/> Paleisti repeticiją</button>
     <button className="soft" onClick={()=>switchGame('create')}><Plus/> Nauja partija</button>
     <h3>Išsaugotos partijos</h3>
-    {games.map(g=><div key={g.id} className="split"><span><b>{g.code}</b> {g.rehearsal?'Repeticija':'Žaidimas'}<br/><small>{phaseNames[g.id===v.gameId?v.phase:g.phase]} · {new Date(g.updated).toLocaleDateString('lt-LT')}</small></span>
+    {games.map(g=><div key={g.id} className="split"><span><b>{g.code}</b> {g.demo?'Demo':g.rehearsal?'Repeticija':'Žaidimas'}<br/><small>{phaseNames[g.id===v.gameId?v.phase:g.phase]} · {new Date(g.updated).toLocaleDateString('lt-LT')}</small></span>
       <button disabled={g.id===v.gameId} onClick={()=>switchGame('select',g.id)}>{g.id===v.gameId?'Aktyvi':'Atidaryti'}</button></div>)}
     <label className="button file-picker"><Upload/> Atkurti iš archyvo (.pbt)<input type="file" accept=".pbt" onChange={e=>{if(e.target.files?.[0])restore(e.target.files[0]);e.target.value=''}}/></label>
     {error&&<p className="error">{error}</p>}{status&&<p className="accepted">{status}</p>}

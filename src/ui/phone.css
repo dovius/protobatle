@@ -18,6 +18,7 @@
 .rules svg{flex:none;color:var(--lime);width:21px;height:21px}
 .team-list button{justify-content:space-between;text-align:left;min-height:58px;background:color-mix(in srgb,var(--team) 18%,white);padding:10px 12px;overflow-wrap:anywhere}
 .team-list button[aria-pressed=true]{background:var(--team)}
+.team-list.duel button:disabled{opacity:1;filter:none}
 .team-list button>div{min-width:0;display:grid;gap:5px}
 .team-list button small{color:#203263;font-size:14px;line-height:1.45}
 .team-name{display:inline-flex;align-items:center;gap:9px;min-width:0;overflow-wrap:anywhere}

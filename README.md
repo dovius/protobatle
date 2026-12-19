@@ -7,7 +7,7 @@
 1. **Paleisk.** Projekto aplanke reikia „Node.js“ 24.8 ar naujesnės 24-os versijos. Pirmą kartą vykdyk `npm ci && npm run setup`. Prieš vakarą vykdyk `npm run content -- check && npm run dev`. Terminalą palik atvertą, kompiuterį prijunk prie maitinimo ir išjunk jo užmigdymą.
 2. **Susiek TV.** Atverk [valdymą](http://127.0.0.1:3100/admin) ir [TV](http://127.0.0.1:3100/tv). Slaptažodis yra vietinio `.env` failo `ADMIN_SECRET` eilutėje. Spausk **Susieti TV**, per 5 min. įvesk vienkartinį kodą TV lange.
 3. **Patikrink garsą ir QR.** TV spausk **Įjungti garsą ir pradėti**. Turi nuskambėti keturios natos. Nuo sofos patikrink A–D įskaitomumą. Garsumas ir pakartotinis testas yra viršuje dešinėje. Telefone tame pačiame „Wi-Fi“ nuskaityk QR. Turi atsiverti [žaidėjo langas](http://127.0.0.1:3100/) su užpildytu partijos kodu. Telefone naudok TV rodomą adresą.
-4. **Išbandyk.** Valdyme atverk **Partijos ir repeticija → Paleisti repeticiją**. Palik 15 imituojamų dalyvių, spausk **Pradėti**. Repeticija trunka apie 5 min. Galima baigti anksčiau. Po jos būtinai rinkis **Nauja partija** ir patikrink naują QR.
+4. **Išbandyk dviese.** Valdyme spausk **Demo**. Abu žaidėjai telefonais nuskaito naują TV rodomą QR kodą arba įveda tą patį šešiaženklį kodą. Vedėjas gali rinktis **Prisijungti kaip žaidėjui**. Kai abu turite po komandą, valdyme spausk **Pradėti**. Du turai po tris atskirus klausimus užtruks apie 2 min. Po finalo skiltyje **Partijos ir repeticija** atverk išsaugotą partiją arba rinkis **Nauja partija**.
 5. **Žaisk.** Visi, taip pat ir administratorius, prisijungia per QR. Administratoriaus langą palik kitame skirtuke. Galima rinktis komandas arba spausti **Burtai**. Patikrink skaičių, TV, garsą ir automatinį režimą. Spausk **Pradėti** vieną kartą. Klausimų redaktoriuje matosi atsakymai.
 6. **Jei kas nutiktų.** Prireikus spausk **Pauzė**. Nutrūkus TV ryšiui grįžk į `/tv`, įjunk garsą, valdyme spausk **Tęsti**. Jei procesas sustojo, tame pačiame aplanke vėl paleisk `npm run dev`. **Nekurk naujos partijos.** Atverk tuos pačius adresus, patikrink fazę ir balsus, tada tęsk.
 
@@ -21,6 +21,8 @@
 | Patikrai | [Būsena](http://127.0.0.1:3100/health) | [Būsena](https://protobetlas.vild.lt/health) |
 
 Vietiniam žaidimui palik `PUBLIC_URL=` tuščią. Terminale patikrink aptiktą LAN adresą. Jei naudojamas VPN ar keli tinklai, įrašyk į `.env` kompiuterio adresą, pvz., `PUBLIC_URL=http://192.168.1.25:3100`, ir paleisk iš naujo. Tinkle įrenginiai turi galėti bendrauti tarpusavyje. Vietinis HTTP tinka patikimam privačiam tinklui. Žaidžiant mobiliuoju ryšiu reikia viešo HTTPS serverio. [Diegimas ir kopijų iškėlimas](docs/DIEGIMAS.md).
+
+**Demo** laukiamasis tuščias, užtenka dviejų žmonių. Žaidėjų vardus, piešinius ir balsus siunčia tik jų telefonai. Pirmi penki klausimai trunka po 10 s, paskutinis – 14 s. Jei po šešto klausimo taškai lygūs, abu dalijasi pirma vieta. Atskirai pasiekiama **Partijos ir repeticija → Paleisti repeticiją** skirta ilgosios partijos techninei patikrai su imituojamais dalyviais.
 
 Komandos vardui skiriamos 45 s, piešimui 60 s. Klausimui įprastai 35 s, ilgesniam iki 60 s, intrigai 2 s, paaiškinimui 16 s, rezultatui 5 s, pertraukai 75 s. **Eiga ir trukmės** leidžia keisti laiką bei režimą. Rankiniu režimu pasibaigus balsavimui atsakymai užsirakina automatiškai, kitus etapus patvirtina administratorius.
 

@@ -8,6 +8,7 @@ import { ensure, RuleError, id } from './rules.ts'
 
 export const digest=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex')
 export const sourceRoot='content/kaledos-2026'
+export const demoRoot='content/demo'
 export const mime:Record<string,string>={jpg:'image/jpeg',webp:'image/webp',png:'image/png',wav:'audio/wav'}
 export function parsePack(p:unknown):Pack {
   const result=packSchema.safeParse(p)
@@ -129,12 +130,14 @@ export class Catalog {
     for(const edition of this.cache.values()){
       const name=Object.keys(edition.hashes).find(f=>edition.hashes[f]===hash)
       if(!name)continue
-      const original=join(sourceRoot,'media',name)
-      if(!existsSync(original))continue
-      const content=readFileSync(original)
-      if(digest(content)!==hash)continue
-      this.storeBlob(content)
-      return content
+      for(const root of [sourceRoot,demoRoot]) {
+        const original=join(root,'media',name)
+        if(!existsSync(original))continue
+        const content=readFileSync(original)
+        if(digest(content)!==hash)continue
+        this.storeBlob(content)
+        return content
+      }
     }
     throw new RuleError(data?'Sugadinta medija.':'Trūksta medijos failo.')
   }
@@ -147,7 +150,7 @@ export class Catalog {
     return this.cache.get(version)!
   }
   versions() {
-    return this.db.prepare('SELECT version FROM packages ORDER BY rowid DESC').all().map(row=>String(row.version))
+    return this.db.prepare("SELECT version FROM packages WHERE version NOT IN (SELECT value FROM meta WHERE key GLOB 'demo-*') ORDER BY rowid DESC").all().map(row=>String(row.version))
   }
   current() {
     const v=this.get('published')
@@ -172,15 +175,16 @@ export class Catalog {
     }
     return {pack,hashes}
   }
-  put(edition:Edition, publish=true) {
+  put(edition:Edition, publish:boolean|'demo'=true) {
     const raw=JSON.stringify(edition), version=digest(raw)
     this.db.prepare('INSERT OR IGNORE INTO packages VALUES (?,?,?)').run(version,new Date().toISOString(),raw)
-    if(publish) this.set('published',version)
+    if(publish==='demo') this.set('demo-'+version,version)
+    else if(publish) this.set('published',version)
     return version
   }
-  async install(dir=sourceRoot) {
+  async install(dir=sourceRoot, publish:boolean|'demo'=true) {
     const edition=await this.prepare(readPack(dir),f=>readFileSync(join(dir,'media',f)))
-    return transaction(this.db,()=>this.put(edition))
+    return transaction(this.db,()=>this.put(edition,publish))
   }
   async verify(version:string) {
     const e=this.edition(version)

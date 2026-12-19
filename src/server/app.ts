@@ -4,7 +4,7 @@ import { z } from 'zod'
 import QRCode from 'qrcode'
 import { letters, inLobby, revealed, type Actor, type Command } from '../shared/model.ts'
 import { Sessions, sameSecret } from './auth.ts'
-import { digest, mime, parsePack, transaction, uploadMedia } from './catalog.ts'
+import { demoRoot, digest, mime, parsePack, transaction, uploadMedia } from './catalog.ts'
 import { check, code, ensure, id, RuleError } from './rules.ts'
 import { command, csv, server, Store } from './store.ts'
 import { view } from './view.ts'
@@ -80,7 +80,7 @@ export function application(s:Store,config:Config) {
           return current({role:'player',id:owner.id})
         }
       }
-      return {status:'join'}
+      return {status:'join',demo:!!s.game.demo}
     }
     return {status:role==='admin'?'login':'pair'}
   }
@@ -247,12 +247,13 @@ export function application(s:Store,config:Config) {
     res.json({ok:true,seq:event.seq,now:Date.now()})
   })
   app.get('/api/admin/games',(_req,res)=>res.json(s.list()))
-  app.post('/api/admin/game',(req,res)=>{
+  app.post('/api/admin/game',async(req,res)=>{
     const data=check(envelope,req.body)
+    const demoVersion=data.action==='demo'?await cat.install(demoRoot,'demo'):undefined
     ensure(data.gameId===s.game.id&&data.control===s.game.control,'Partija pasikeitė. Atnaujink langą.')
-    if(data.action==='create'||data.action==='rehearsal') {
+    if(data.action==='create'||data.action==='rehearsal'||data.action==='demo') {
       const bots=data.action==='rehearsal'?check(z.int().min(4).max(30),data.count):0
-      s.create(res.locals.user,bots,data.commandId)
+      s.create(res.locals.user,bots,data.commandId,demoVersion)
     } else {
       ensure(data.action==='select')
       s.select(check(z.uuid(),data.selected),res.locals.user,data.commandId)

@@ -7,4 +7,5 @@
 !content/
 content/*
 !content/kaledos-2026/
+!content/demo/
 **/.DS_Store

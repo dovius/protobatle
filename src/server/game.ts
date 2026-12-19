@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { clean, nickname, teamName } from '../shared/content.ts'
 import { drawingSchema } from '../shared/drawing.ts'
 import { crest } from '../shared/crest.ts'
-import { defaults, inLobby, letters, suggested, type Actor, type Command, type Phase, type Timings } from '../shared/model.ts'
+import { defaults, inLobby, letters, minimumPlayers, suggested, type Actor, type Command, type Phase, type Timings } from '../shared/model.ts'
 import type { Catalog } from './catalog.ts'
 import { canReplay, check, code, decide, ensure, gifts, id, leaders, normalize, rank, shuffled, teamOf, type Game, type Slot, type Team } from './rules.ts'
 
@@ -12,12 +12,14 @@ const teamLabels=['Žydrieji','Žalieji','Oranžiniai','Rožiniai','Violetiniai'
 const number = (v:unknown,min:number,max:number)=>check(z.int().min(min).max(max),v,'Įvesk sveikąjį skaičių nuo '+min+' iki '+max+'.')
 const reason = (v:unknown)=>check(clean(180,3),v,'Įrašyk trumpą priežastį.')
 const shortPhases:Timings={naming:6,drawing:9,showcase:1.5,round:1.6,question:2.4,logic:3,locked:.5,answer:1.6,results:.65,break:2}
+const demoPhases:Timings={naming:8,drawing:12,showcase:2,round:2,question:10,logic:14,locked:1,answer:4,results:1,break:4}
 function availableTeam(g:Game) {
   return g.teams.reduce((a,b)=>a.members.length<=b.members.length?a:b)
 }
 function move(g:Game,person:string,target:Team) {
   const source=teamOf(g.teams,person)
   if(source===target) return
+  ensure(!g.demo||g.people.length>2||!target.members.length,'Žaidžiant dviese kiekvienas turi savo komandą.')
   if(source) {
     source.members=source.members.filter(pid=>pid!==person)
     if(source.captain===person) source.captain=source.members[0]??''
@@ -33,6 +35,8 @@ function form(g:Game,shuffle=false,fill=false) {
     members:[], slots:[], score:0,startScore:0,startRank:1
   })
   if(shuffle||fill) {
+    const required=minimumPlayers(g.demo,count)
+    ensure(g.people.length>=required,'Reikia bent '+required+' žaidėjų.')
     for(const person of shuffled(g.people)) if(!teamOf(g.teams,person.id)) move(g,person.id,availableTeam(g))
     ensure(g.teams.every(t=>t.members.length),'Yra tuščia komanda. Pakeisk komandų skaičių arba trauk burtus.')
   }
@@ -46,14 +50,15 @@ function newPerson(g:Game,name:string,pid:string,bot=false) {
   if(g.undo?.change.teams) g.undo=null
   g.people.push({id:pid,name,seat:1,bot})
   if(inLobby(g.phase)) form(g)
-  else move(g,pid,availableTeam(g))
+  if(g.demo||!inLobby(g.phase)) move(g,pid,availableTeam(g))
 }
-export function createGame(cat:Catalog,bots=0):Game {
-  const version=cat.current()
+export function createGame(cat:Catalog,bots=0,demoVersion?:string):Game {
+  ensure(!demoVersion||!bots,'Demo žaidžia tik prisijungę žmonės.')
+  const version=demoVersion??cat.current()
   const {pack}=cat.edition(version)
   const g:Game={
-    id:id(),code:code(),phase:'lobby',cycle:1,control:0,version,rehearsal:bots>0,
-    open:true,automatic:true,waiting:false,paused:'',deadline:0,remaining:0,settings:{...defaults},
+    id:id(),code:code(),phase:'lobby',cycle:1,control:0,version,rehearsal:bots>0,demo:!!demoVersion,
+    open:true,automatic:true,waiting:false,paused:'',deadline:0,remaining:0,settings:{...(demoVersion?demoPhases:defaults)},
     people:[],teamCount:0,teams:[],proposals:{},drawings:{},crests:{},crestVersion:1,pending:[],
     rounds:pack.rounds.map(r=>({id:r.id,title:r.title,count:r.questions.length})),
     slots:pack.rounds.flatMap((r,round)=>r.questions.map((q,i)=>({version,qid:q.id,round,number:i+1}))),
@@ -85,7 +90,8 @@ function enter(g:Game,phase:Phase,now:number) {
   let seconds=settings[phase as keyof Timings]??0
   if(phase==='question') {
     const a=g.attempt!
-    seconds=a.q.seconds===35?settings.question:Math.min(a.q.seconds,settings.logic)
+    const standard=g.demo?demoPhases.question:defaults.question
+    seconds=a.q.seconds===standard?settings.question:Math.min(a.q.seconds,settings.logic)
     if(g.rehearsal&&a.q.media?.endsWith('.wav'))seconds=6
     a.started=now
   }
@@ -289,7 +295,6 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
     case 'shuffle': case 'count':
       ensure(inLobby(g.phase))
       g.teamCount=check(z.union([z.literal(0),z.int().min(2).max(6)]),c.count)
-      if(action==='shuffle') ensure(g.people.length>=Math.max(4,g.teamCount),'Reikia bent 4 žaidėjų ir po žmogų kiekvienai komandai.')
       g.undo=null
       form(g,action==='shuffle')
       g.phase='teams'
@@ -335,7 +340,7 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
       return {type:action,playerId:p.id,detail:{request:pending.id}}
     }
     case 'begin':
-      ensure(inLobby(g.phase)&&g.people.length>=4,'Reikia bent 4 žaidėjų.')
+      ensure(inLobby(g.phase))
       ensure(tvReady,'Pirmiausia prijunk TV ir įjunk garsą.')
       form(g,false,true)
       enter(g,'naming',now); break
@@ -408,6 +413,7 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
       return {type:action,annulled,detail:{reason:why,previous:a.id,previousSlot:a.slot}}
     }
     case 'updateSlot': {
+      ensure(!g.demo,'Demo klausimai atskirti nuo vakaro klausimyno.')
       const index=g.slots.findIndex(s=>s.qid===c.qid)
       ensure(index>g.cursor||index===g.cursor&&g.phase==='round','Šis klausimas jau rodytas.')
       const old=g.slots[index].version,version=cat.current()

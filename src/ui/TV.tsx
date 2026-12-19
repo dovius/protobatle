@@ -8,7 +8,7 @@ import './tv.css'
 type Screen={v:View}
 function Ribbon({v}:{v:View}) {
   return <div className="tv-ribbon">
-    <span><span className="led"/> {v.rehearsal?'Repeticija':'Prisijungta'}</span><Logo small/>
+    <span><span className="led"/> {v.demo?'Demo':v.rehearsal?'Repeticija':'Prisijungta'}</span><Logo small/>
     <span>{v.code.replace(/^(...)/,'$1 ')}</span>
   </div>
 }
@@ -25,7 +25,7 @@ function Lobby({v}:Screen) {
         <div className="code-box"><span>Kodas</span> {v.code.replace(/^(...)/,'$1 ')}</div>
       </section>
       <div className="party">
-        <Window title={'Prisijungė '+members} tools={<span className="signal"><span className="led"/> {v.rehearsal?'Repeticija':'Tinkle'}</span>}>
+        <Window title={'Prisijungė '+members} tools={<span className="signal"><span className="led"/> {v.demo?'Demo':v.rehearsal?'Repeticija':'Tinkle'}</span>}>
           {!members?<div className="no-players"><img src="/art/disc.svg" alt=""/><h2>Kas pirmas?</h2>
            <p>Nuskaityk QR kodą telefonu<br/>ir įrašyk slapyvardį.</p></div>:
           <div className={'guests'+rows+(v.people.some(p=>p.name.length>14)?' wide':'')}>{v.people.map(p=>{
@@ -37,19 +37,26 @@ function Lobby({v}:Screen) {
           })}</div>}
           <div className="lobby-teams">{v.teams.map(t=><div key={t.id} style={styleColor(t.index)}><TeamIcon t={t}/> {v.teams.length<=3?t.name:t.index+1} <b>{t.members.length}</b></div>)}</div>
         </Window>
-        <div className="tv-tips"><div><Users/> Balsuok telefonu · komandos atsakymą lemia dauguma.</div>
-          <div><Crown/> Jei lygu, sprendžia kapitonas, paskui narių eilė.</div>
-          <div><Trophy/> {quantity(v.roundCount,'turas')} · teisingai +1 · greitis nesvarbus</div></div>
+        <div className="tv-tips">
+          {v.demo&&members<=2?<>
+            <div><Users/> {members===2?'Abu prisijungėte! Valdyme spauskite „Pradėti“.':'Dvikovai reikia dviejų žaidėjų su telefonais.'}</div>
+            <div><Crown/> Kiekvienas turi savo komandą ir balsuoja už ją.</div>
+          </>:<>
+            <div><Users/> Balsuok telefonu · komandos atsakymą lemia dauguma.</div>
+            <div><Crown/> Jei lygu, sprendžia kapitonas, paskui narių eilė.</div>
+          </>}
+          <div><Trophy/> {quantity(v.roundCount,'turas')} · {v.demo?quantity(v.totalQuestions,'klausimas'):'teisingai +1'} · greitis nesvarbus</div></div>
       </div>
     </div>
   </div>
 }
 function Building({v}:Screen) {
   const naming=v.phase==='naming'
+  const duel=v.demo&&v.people.length===2
   const rows=naming&&v.teams.some(t=>t.members.length>7)
   return <div className="tv-build">
     <Ribbon v={v}/><div className="phase-title"><h1>{naming?'Kaip vadinsitės?':'Piešiame herbus!'}</h1><Clock v={v}/></div>
-    <p>{naming?'Visi siūlo pavadinimus telefonu, kapitonas išrenka vieną.':'Kiekvienas piešia savo dalį. Sutarsit, kur bus karūna?'}</p>
+    <p>{duel?(naming?'Kiekvienas telefone įrašykite savo komandos vardą.':'Nupieškite po ženklą savo komandos herbui.'):naming?'Visi siūlo pavadinimus telefonu, kapitonas išrenka vieną.':'Kiekvienas piešia savo dalį. Sutarsit, kur bus karūna?'}</p>
     <div className={'team-build '+(rows?'roster-rows':'count-'+v.teams.length)}>{v.teams.map(t=>
       <div key={t.id} style={styleColor(t.index)}>
         <Name t={t}/>
@@ -138,8 +145,8 @@ function Final({v}:Screen){
   const rest=sorted(v).slice(podium.length)
   if(podium.length>=2) [podium[0],podium[1]]=[podium[1],podium[0]]
   return <div className="finale">
-    <div className="sunburst"/><div className="kicker">✦ PROTOBETLAS.EXE · KALĖDOS 2026 ✦</div>
-    <h1><Trophy/> {first.length===1?'Vakaro čempionai':'Pirmą vietą dalijasi'}</h1>
+    <div className="sunburst"/><div className="kicker">✦ PROTOBETLAS.EXE · {v.demo?'DEMO':'KALĖDOS 2026'} ✦</div>
+    <h1><Trophy/> {first.length>1?'Pirmą vietą dalijasi':v.demo?'„Demo“ nugalėtojai':'Vakaro čempionai'}</h1>
     <div className={'podium size-'+podium.length}>
       {podium.map(t=><div key={t.id} className={'pod rank-'+t.rank} style={styleColor(t.index)}>
         <TeamIcon t={t}/><div className="pod-info"><h2>{t.name}</h2><p>{t.score} tšk.</p></div><div className="pod-rank">{t.rank}</div>

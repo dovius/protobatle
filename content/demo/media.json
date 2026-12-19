@@ -1,0 +1,12 @@
+{
+  "d02.png": {
+    "alt": "Mėlyna kvadratinė laikmena su etikete ir metaline slankiojančia dalimi.",
+    "origin": "Originali „Protobetlo“ iliustracija, scripts/demo.mjs.",
+    "license": "Sukurta šiam žaidimui."
+  },
+  "d06.png": {
+    "alt": "Du meduoliai kainuoja 6 eurus. Vienas meduolis ir puodelis kakavos kainuoja 8 eurus.",
+    "origin": "Originalus „Protobetlo“ kainoraštis, scripts/demo.mjs.",
+    "license": "Sukurta šiam žaidimui."
+  }
+}

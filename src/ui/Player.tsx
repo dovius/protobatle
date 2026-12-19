@@ -10,13 +10,14 @@ function TeamBanner({team}:{team:TeamView}) {
 }
 function Lobby({v,send,connected}:Props) {
   const me=v.me!
+  const duel=v.demo&&v.people.length<=2
   return <>
-    <div className="welcome"><span className="led"/> Prisijungei kaip <b>{me.name}</b></div>
-    <Window title="Komandos" icon={<Users/>} tools={<span>{v.people.length} / 30</span>}>
+    <div className="welcome"><span className="led"/> {v.demo&&'Demo · '}Prisijungei kaip <b>{me.name}</b></div>
+    <Window title="Komandos" icon={<Users/>} tools={<span>{v.people.length} / {duel?2:30}</span>}>
       <div className="pad">
-        <h2>{me.team?'Tavo komanda pažymėta':'Rinkis komandą'}</h2>
-        <p>{me.team?'Iki starto dar gali persigalvoti.':'Arba palauk burtų. Vietą gausi automatiškai.'}</p>
-        <div className="team-list">{v.teams.map(t=><button key={t.id} style={styleColor(t.index)} disabled={!connected} aria-pressed={me.team===t.id} onClick={()=>send('choose',{team:t.id})}>
+        <h2>{duel?(v.people.length<2?'Laukiame antro žaidėjo':'Abu prisijungėte!'):me.team?'Tavo komanda pažymėta':'Rinkis komandą'}</h2>
+        <p>{duel?'Žaidžiant dviese kiekvienas turi savo komandą.':me.team?'Iki starto dar gali persigalvoti.':'Arba palauk burtų. Vietą gausi automatiškai.'}</p>
+        <div className={duel?'team-list duel':'team-list'}>{v.teams.map(t=><button key={t.id} style={styleColor(t.index)} disabled={duel||!connected} aria-pressed={me.team===t.id} onClick={()=>send('choose',{team:t.id})}>
           <div><Name t={t}/>{!!t.members.length&&<small>{t.members.map(pid=>(t.captain===pid?'♛ ':'')+v.people.find(p=>p.id===pid)?.name).join(' · ')}</small>}</div>
           {t.id===me.team?<Check/>:<b>{t.members.length}</b>}
         </button>)}</div>
@@ -40,14 +41,16 @@ function Naming({v,send,team,connected}:Props&{team:TeamView}) {
   return <Window title="Komandos vardas" icon={<Pencil/>} tools={<Clock v={v}/>}>
     <div className="pad">
       <h2>{captain?'Tu renkiesi vardą!':'Pasiūlyk pavadinimą'}</h2>
-      <p>{captain?'Įrašyk sutartą vardą arba pasirink komandos pasiūlymą.':'Kapitonas parinks vieną vardą iš visų pasiūlymų.'}</p>
+      <p>{team.members.length===1?'Sugalvok savo komandos pavadinimą.':captain?'Įrašyk sutartą vardą arba pasirink komandos pasiūlymą.':'Kapitonas parinks vieną vardą iš visų pasiūlymų.'}</p>
       <form className="stack" onSubmit={e=>{e.preventDefault();submit(name)}}>
         <input aria-label="Komandos vardas" required maxLength={22} minLength={2} placeholder="Pvz., Pingas 999" value={name} onChange={e=>setName(e.target.value)}/>
         <button className="primary" disabled={locked||name.trim().length<2}><PaperPlane/>{captain?'Patvirtinti vardą':'Siūlyti'}</button>
       </form>
       {sent&&<p className="accepted" role="status"><Check/> {captain?'Parinkta':'Pasiūlyta'} „{sent}“</p>}
-      <h3>Pasiūlymai</h3>
-      {proposals.length?proposals.map(([pid,text])=>captain?<button key={pid} className="soft" disabled={locked} onClick={()=>submit(text)}>{text} <Check/></button>:<p key={pid}>{text}</p>):<p>Dar laukiame idėjų.</p>}
+      {team.members.length>1&&<>
+        <h3>Pasiūlymai</h3>
+        {proposals.length?proposals.map(([pid,text])=>captain?<button key={pid} className="soft" disabled={locked} onClick={()=>submit(text)}>{text} <Check/></button>:<p key={pid}>{text}</p>):<p>Dar laukiame idėjų.</p>}
+      </>}
       <small>Nespėjus išrinkti, pavadinimą sugalvos kompiuteris.</small>
     </div>
   </Window>

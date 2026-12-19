@@ -51,7 +51,7 @@ export function view(s:Store,viewer:Actor,presence:Presence,url:string):View {
   const now=Date.now()
   return {
     gameId:g.id,seq:s.seq,now,role,phase:g.phase,cycle:g.cycle,open:g.open,code:g.code,url,
-    rehearsal:g.rehearsal,paused:g.paused,remaining:g.remaining,deadline:g.deadline,automatic:g.automatic,
+    demo:!!g.demo,rehearsal:g.rehearsal,paused:g.paused,remaining:g.remaining,deadline:g.deadline,automatic:g.automatic,
     waiting:g.waiting,settings:g.settings,teams,people,round:slot.round+1,roundTitle:round.title,
     nextTitle:g.rounds[slot.round+1]?.title,roundCount:g.rounds.length,totalQuestions:g.slots.length,number:slot.number,count:round.count,
     attemptId:a?.id??'',question,volumeReady:presence.volumeReady,tvOnline:presence.tvOnline,
@@ -64,7 +64,7 @@ export function view(s:Store,viewer:Actor,presence:Presence,url:string):View {
     ...(role==='admin'?{admin:{
       control:g.control,teamCount:g.teamCount,mediaError:g.mediaError,pending:g.pending.filter(p=>p.expires>now),
       version:g.version,versions:s.cat.versions(),undo:g.undo?.title,reserves:g.reserve.length,canRetry:!!a?.cancelled,
-      nextIds:g.slots.slice(Math.max(0,g.cursor+(g.phase==='round'?0:1))).map(s=>s.qid)
+      nextIds:g.demo?[]:g.slots.slice(Math.max(0,g.cursor+(g.phase==='round'?0:1))).map(s=>s.qid)
     }}:{})
   }
 }

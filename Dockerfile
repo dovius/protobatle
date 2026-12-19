@@ -19,8 +19,10 @@ COPY src/server ./src/server
 COPY scripts/content.ts ./scripts/
 COPY migrations ./migrations
 COPY content/kaledos-2026 ./content/kaledos-2026
+COPY content/demo ./content/demo
 USER node
 RUN node scripts/content.ts check
+RUN node scripts/content.ts check content/demo
 EXPOSE 3100
 HEALTHCHECK --interval=20s --timeout=5s --start-period=15s --retries=3 CMD ["node","-e","fetch('http://127.0.0.1:3100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
 CMD ["node","src/server/main.ts"]

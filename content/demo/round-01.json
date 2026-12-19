@@ -1,0 +1,75 @@
+{
+  "id": "demo-r1",
+  "title": "Tu dar prie kompo?",
+  "questions": [
+    {
+      "id": "demo-01",
+      "kind": "choice",
+      "topic": "Pokalbių santrumpos",
+      "difficulty": "easy",
+      "seconds": 10,
+      "question": "Mama kviečia valgyti. Kaip trimis raidėmis per „Skype“ pažadėtum, kad tuoj grįši?",
+      "options": [
+        {"id": "a", "text": "AFK"},
+        {"id": "b", "text": "BRB"},
+        {"id": "c", "text": "BTW"},
+        {"id": "d", "text": "IRL"}
+      ],
+      "correctOptionId": "b",
+      "explanation": "BRB reiškia „be right back“ – tuoj grįšiu. AFK tik pasako, kad tavęs nėra prie klaviatūros.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Cambridge Dictionary“ aiškina BRB reikšmę. „Cambridge University Press“ santrumpų sąraše AFK išskleista kaip „away from keyboard“.",
+        "urls": [
+          "https://dictionary.cambridge.org/us/dictionary/english/brb",
+          "https://www.cambridge.org/core/services/aop-file-manager/file/5bd884d86431f1de07115e65/130-Texting-abbreviations.pdf#page=12"
+        ]
+      }
+    },
+    {
+      "id": "demo-02",
+      "kind": "choice",
+      "topic": "Sena technika",
+      "difficulty": "easy",
+      "seconds": 10,
+      "question": "Šitą daiktą iki šiol sutinkam ant mygtuko „Išsaugoti“. Kas tai?",
+      "options": [
+        {"id": "a", "text": "Vaizdajuostė"},
+        {"id": "b", "text": "Atminties kortelė"},
+        {"id": "c", "text": "Garso kasetė"},
+        {"id": "d", "text": "Diskelis"}
+      ],
+      "correctOptionId": "d",
+      "explanation": "Tai 3,5 colio diskelis. Įdėjus jį į skaitytuvą, metalinė užsklanda pasislinkdavo ir atidengdavo dalį magnetinio disko.",
+      "media": "d02.png",
+      "verification": {
+        "type": "source",
+        "detail": "Las Vegaso ir Klarko apygardos bibliotekų skaitmeninimo vadovas rodo 3,5 colio diskelį ir jo ryšį su išsaugojimo ženklu. Naujosios Meksikos universiteto medžiagoje parodyta užsklanda.",
+        "urls": ["https://thelibrarydistrict.org/wp-content/uploads/sites/54/2025/01/DMPL-GUIDE-2024.pdf#page=13", "https://www.unm.edu/~tbeach/terms/figures/floppy.html"]
+      }
+    },
+    {
+      "id": "demo-03",
+      "kind": "choice",
+      "topic": "Žaidimų klubo pokštai",
+      "difficulty": "easy",
+      "seconds": 10,
+      "question": "Žaidimų klube kažkas žada nemokamų monetų už „Alt + F4“. Ką šis derinys paprastai daro „Windows“?",
+      "options": [
+        {"id": "a", "text": "Uždaro aktyvų langą"},
+        {"id": "b", "text": "Perjungia į kitą langą"},
+        {"id": "c", "text": "Paslepia visus langus"},
+        {"id": "d", "text": "Nufotografuoja langą"}
+      ],
+      "correctOptionId": "a",
+      "explanation": "„Alt + F4“ uždaro aktyvų langą. Jei dar nespėjai išsaugoti žaidimo, tos monetos kainuos brangiai.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Microsoft“ nurodo numatytąjį „Alt + F4“ veiksmą, kai atvertas aktyvus langas.",
+        "urls": ["https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"]
+      }
+    }
+  ]
+}

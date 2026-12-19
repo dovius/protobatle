@@ -9,14 +9,14 @@ import { TV } from './TV.tsx'
 import { Admin } from './Admin.tsx'
 import './main.css'
 
-type Visitor={status:'join'|'pair'|'login'|'claim',pin?:string}
+type Visitor={status:'join'|'pair'|'login'|'claim',pin?:string,demo?:boolean}
 function Entry({visitor,reload}:{visitor:Visitor,reload:()=>void}) {
   const [claim,setClaim]=useState(false)
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
   const [code,setCode]=useState(()=>new URLSearchParams(location.search).get('k')?.replace(/\D/g,'').slice(0,6)||'')
   const admin=role==='admin', player=role==='player', pairing=role==='tv'
-  const title=admin?'Administratorius':pairing?'TV susiejimas':claim||visitor.status==='claim'?'Vietos perėmimas':'Prisijungimas'
+  const title=admin?'Administratorius':pairing?'TV susiejimas':claim||visitor.status==='claim'?'Vietos perėmimas':visitor.demo?'Demo · Prisijungimas':'Prisijungimas'
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const invalid=event.currentTarget.querySelector<HTMLInputElement>('input:invalid')

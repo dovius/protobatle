@@ -11,6 +11,7 @@ import {application} from '../src/server/app.ts'
 import {inspectLayout} from './layout.ts'
 import {shortGame,inspectCrowd} from './crowd.ts'
 import {inspectAdmin} from './admin.ts'
+import {openDemo,playDemo} from './demo.ts'
 import {connectStream,fresh} from './helpers.ts'
 
 async function waitFor(condition:()=>boolean) {
@@ -39,6 +40,7 @@ const addr=server.address()
 if (!addr || typeof addr === 'string') throw Error('Nėra adreso')
 const base='http://127.0.0.1:'+addr.port
 const evening=process.argv.includes('--evening')
+const demo=process.argv.includes('--demo')
 const automatic=evening||process.argv.includes('--auto')
 const temporary=process.argv.includes('--temporary')
 const images=evening?'.tmp/vakaras/':chrome?'.tmp/chrome/':process.argv.includes('--gallery')&&!temporary?'docs/screenshots/':'.tmp/'+engine.name()+'/'
@@ -109,7 +111,9 @@ try {
     }
   }
   await snap(tv,'05-tv-tuscias')
-  if (automatic&&!evening) {
+  if(demo) {
+    await openDemo(s,admin,tv,snap)
+  } else if (automatic&&!evening) {
     await admin.getByText('Partijos ir repeticija').click()
     await admin.getByLabel('Imituojamų dalyvių skaičius').fill('14')
     admin.once('dialog',d=>d.accept())
@@ -124,13 +128,16 @@ try {
   assert.ok(!qr.data.includes('admin'))
   const joinPath=new URL(qr.data)
   await phone.goto(base+joinPath.pathname+joinPath.search)
+  if(demo)await phone.getByText('Demo · Prisijungimas').waitFor()
   const nickname='Žaibas'
   assert.equal(await phone.locator('[name=code]').inputValue(),s.game.code)
   await phone.locator('[name=name]').fill(nickname)
   await press(phone.getByRole('button',{name:'Prisijungti'}))
   await phone.locator('.team-list').waitFor()
   const people=['Miško DJ','Kūčiukas','Žirnis','Kepurė','Šiaurė','Aguona','Mėta','Plombyras','Mėnulis','Dinozauras','Žalias obuolys','Bitė','Sniegas','Morka']
-  if(crowd){
+  if(demo){
+    await playDemo(s,admin,tv,phone,snap)
+  }else if(crowd){
     await inspectCrowd(s,base,tv,phone,admin,snap,waitFor)
   }else if(automatic){
     const guests:Page[]=[]
@@ -287,7 +294,7 @@ try {
   const team=s.game.teams.find(t=>t.members.includes(phoneId))!
   await control('captain',{team:team.id,person:phoneId})
   await control('mode')
-  await admin.getByText('Rankinis',{exact:true}).waitFor()
+  await admin.getByText('Rankinė eiga',{exact:true}).waitFor()
   await admin.getByRole('button',{name:'Pradėti',exact:true}).click()
   await phone.getByText('Tu renkiesi vardą!').waitFor()
   const ally=s.game.people.find(p=>p.id!==phoneId&&team.members.includes(p.id))!

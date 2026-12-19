@@ -76,3 +76,6 @@
  .admin-code{font-size:13px}
  .editor-grid .split button{padding:8px 10px}
 }
+
+.demo-link{background:linear-gradient(#c9f8ff,#7ae8ff);gap:8px;font-size:18px}
+.demo-link span{font-size:14px;font-weight:720;border-left:1px solid #22427b80;padding-left:9px}

@@ -2,6 +2,8 @@
 
 Rinkinys yra UTF-8 JSON kataloge [kaledos-2026](kaledos-2026/). [Vykdoma sutartis](../src/shared/content.ts) apibrėžta griežtomis „Zod“ schemomis. Tos pačios taisyklės naudojamos naršyklėje, komandų eilutėje ir serveryje. Vaizdus ir garsus papildomai [tikrina serveris](../src/server/catalog.ts).
 
+Trumpai partijai skirtas atskiras [demo](demo/) rinkinys su dviem turais po tris klausimus. Jį tikrink komanda `npm run content -- check content/demo`, žaidimą dviese – `npm run test:e2e -- --demo`. Iliustracijas sugeneruoja `node scripts/demo.mjs`. Kuriant „Demo“ partiją serveris pats perskaito šį katalogą. Pagrindinio klausimyno versija lieka ta pati.
+
 | Failas | Turinys |
 |---|---|
 | `manifest.json` | `schema: 1` ir pavadinimas `title`. |

@@ -32,7 +32,7 @@ COPYFILE_DISABLE=1 tar --exclude=.DS_Store -czf .tmp/protobetlas.tar.gz \
 
 4. Abu failus iš `.tmp/` perduok saugiu kanalu. „Linux“ serveryje jų aplanke vykdyk `sha256sum --check protobetlas.tar.gz.sha256`. Jei suma nesutampa, pakartok perdavimą. Sėkmingai patikrinęs išskleisk paketą atskirame tuščiame leidimo aplanke su `tar -xzf /kelias/iki/protobetlas.tar.gz`. Išsaugok ankstesnį leidimą grįžimui.
 
-Projekto šaknyje turi matytis [Dockerfile](../Dockerfile), [Caddyfile](../Caddyfile), [migracija](../migrations/001.sql) ir [klausimynas](../content/kaledos-2026/). Naudok naujausius `Dockerfile` ir [.dockerignore](../.dockerignore). Į surinkimo etapą turi patekti [tsconfig.json](../tsconfig.json), kuris nustato „React“ komponentų kompiliavimą.
+Projekto šaknyje turi matytis [Dockerfile](../Dockerfile), [Caddyfile](../Caddyfile), [migracija](../migrations/001.sql), [vakaro klausimynas](../content/kaledos-2026/) ir [„Demo“ klausimynas](../content/demo/). Naudok naujausius `Dockerfile` ir [.dockerignore](../.dockerignore). Į surinkimo etapą turi patekti [tsconfig.json](../tsconfig.json), kuris nustato „React“ komponentų kompiliavimą.
 
 ## 2. Aplinkos kintamieji
 
@@ -62,9 +62,10 @@ docker compose config --services
 docker compose config --volumes
 docker compose build app
 docker compose run --rm --no-deps -T app node scripts/content.ts check
+docker compose run --rm --no-deps -T app node scripts/content.ts check content/demo
 ```
 
-Paslaugos yra `app` ir `caddy`. Tomai yra `data`, `media`, `backups`, `caddy-data` ir `caddy-config`. Nenaudok `docker compose config` be parametrų viešuose žurnaluose, nes jame gali matytis paslaptys. [Vienkartinis patikros procesas](https://docs.docker.com/reference/cli/docker/compose/run/) klausimyną tikrina laikinoje bazėje. Pradiniame rinkinyje turi būti 5 × 10 pagrindinių klausimų, 5 atsarginiai ir 23 medijos failai.
+Paslaugos yra `app` ir `caddy`. Tomai yra `data`, `media`, `backups`, `caddy-data` ir `caddy-config`. Nenaudok `docker compose config` be parametrų viešuose žurnaluose, nes jame gali matytis paslaptys. [Vienkartinis patikros procesas](https://docs.docker.com/reference/cli/docker/compose/run/) klausimyną tikrina laikinoje bazėje. Pradiniame rinkinyje turi būti 5 × 10 pagrindinių klausimų, 5 atsarginiai ir 23 medijos failai. „Demo“ turi 2 × 3 klausimus ir 2 paveikslus. Jo atskirai importuoti nereikia.
 
 Jei tuščioje bazėje reikia atkurti ankstesnę partiją, tai daryk [prieš pirmą startą](#atkūrimas).
 
@@ -128,8 +129,8 @@ docker compose exec -T app node scripts/content.ts verify
 Sveikata turi grąžinti `{"ok":true}`, kiti trys adresai – HTTP 200 su galiojančiu TLS sertifikatu. `verify` palygina atkurtą būseną nuo pirmo įvykio ir nuo naujausios momentinės kopijos. Jei serveris jau naudojamas vakarėliui, patikrink esamą būseną. Repeticijai pasirink laiką, kai nėra žaidžiama.
 
 1. Atverk [valdymą](https://protobetlas.vild.lt/admin) ir [TV](https://protobetlas.vild.lt/tv). Prisijunk su `ADMIN_SECRET`. Paspausk **Susieti TV**, per 5 min. TV lange įrašyk kodą ir rinkis **Įjungti garsą ir pradėti**. Patikrink keturias natas, visą ekraną ir žalius TV bei garso indikatorius.
-2. Skiltyje **Partijos ir repeticija** pasirink 14 imituojamų dalyvių ir spausk **Paleisti repeticiją**. Nuskaityk naują QR telefonu per mobilųjį ryšį. Turi atsidaryti [žaidėjo puslapis](https://protobetlas.vild.lt/) su užpildytu šešiaženkliu `?k=` kodu. Prisijunk kaip penkioliktas žaidėjas. Slapyvardis TV turi atsirasti iš karto.
-3. Paspausk **Pradėti**. Išbandyk piešimą, pakeisk balsą, atnaujink telefoną. Įsitikink, kad liko tas pats žaidėjas. Leisk partijai pasiekti podiumą automatiškai, tai trunka apie 5 min. **Žurnalas → Patikrinti atkūrimą** turi patvirtinti, kad būsena sutampa. Palygink `verify` taškus su podiumu.
+2. Valdyme spausk **Demo**. Laukiamasis turi būti tuščias. Dviem telefonais nuskaityk naują TV rodomą QR kodą, bent vienu per mobilųjį ryšį. Turi atsidaryti [žaidėjo puslapis](https://protobetlas.vild.lt/) su tuo pačiu šešiaženkliu `?k=` kodu. Pirmam prisijungus pradžia dar užrakinta, antram prisijungus abu turi po komandą. Vienas iš jų gali būti administratorius.
+3. Paspausk **Pradėti**. Išbandyk piešimą, pakeisk balsą, atnaujink telefoną. Įsitikink, kad liko tas pats žaidėjas. Po 2 turų po 3 klausimus turi pasirodyti podiumas. **Žurnalas → Patikrinti atkūrimą** turi patvirtinti, kad būsena sutampa. Palygink `verify` taškus su podiumu. Didesnę apkrovą galima atskirai patikrinti per **Partijos ir repeticija → Paleisti repeticiją** su 14 imituojamų dalyvių ir vienu telefonu.
 4. Prieš vakarą pasirink **Nauja partija** ir patikrink atnaujintą QR bei tuščią laukiamąjį. Jei vykdei esamos partijos atkūrimą, iš sąrašo atverk reikiamą kopiją. Trumpa [vedėjo atmintinė](../README.md) paaiškina, kaip tęsti.
 5. Savininkui perduok patikrintus adresus, leidimo identifikatorių, aktyvios partijos fazę, kur saugoma kopija ir kaip pasiekti paslaptis. Aiškiai įvardyk patikras, kurių nepavyko atlikti.
 

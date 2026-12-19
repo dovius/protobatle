@@ -1,0 +1,71 @@
+{
+  "id": "demo-r2",
+  "title": "Kol neatšalo kakava",
+  "questions": [
+    {
+      "id": "demo-04",
+      "kind": "choice",
+      "topic": "Šventiniai kvapai",
+      "difficulty": "medium",
+      "seconds": 10,
+      "question": "Pamaisai kakavą cinamono lazdele. Kurią medžio dalį ką tik įmerkei į puodelį?",
+      "options": [
+        {"id": "a", "text": "Šaknį"},
+        {"id": "b", "text": "Susuktą lapą"},
+        {"id": "c", "text": "Žievę"},
+        {"id": "d", "text": "Šakelę"}
+      ],
+      "correctOptionId": "c",
+      "explanation": "Cinamonui naudojama vidinė žievė. Plonos jos juostelės susukamos ir išdžiovinamos.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Kju karališkieji botanikos sodai aprašo, kaip iš vidinės cinamono medžio žievės ruošiamos lazdelės.",
+        "urls": ["https://www.kew.org/plants/cinnamon"]
+      }
+    },
+    {
+      "id": "demo-05",
+      "kind": "choice",
+      "topic": "Šiaurės elniai",
+      "difficulty": "medium",
+      "seconds": 10,
+      "question": "Šiaurės elnio akyje už tinklainės yra tarsi veidrodėlis. Kokią spalvą jis atspindi arktinę žiemą?",
+      "options": [
+        {"id": "a", "text": "Auksinę"},
+        {"id": "b", "text": "Mėlyną"},
+        {"id": "c", "text": "Raudoną"},
+        {"id": "d", "text": "Žalią"}
+      ],
+      "correctOptionId": "b",
+      "explanation": "Žiemą šis sluoksnis tampa sodriai mėlynas. Tai padeda elniui matyti per ilgą poliarinę prieblandą.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "UCL tyrėjas Robertas Fosbury paaiškina, kaip žiemą kinta šviesą atspindintis sluoksnis už šiaurės elnio tinklainės.",
+        "urls": ["https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision"]
+      }
+    },
+    {
+      "id": "demo-06",
+      "kind": "choice",
+      "topic": "Kalėdų mugė",
+      "difficulty": "medium",
+      "seconds": 14,
+      "question": "Mugėje perki du meduolius ir vieną kakavą. Kiek sumokėsi, jei nuolaidų nėra?",
+      "options": [
+        {"id": "a", "text": "8 €"},
+        {"id": "b", "text": "10 €"},
+        {"id": "c", "text": "11 €"},
+        {"id": "d", "text": "14 €"}
+      ],
+      "correctOptionId": "c",
+      "explanation": "Du meduoliai kainuoja 6 €, vadinasi, vienas – 3 €. Prie 8 € už kakavą ir meduolį pridėk dar 3 €.",
+      "media": "d06.png",
+      "verification": {
+        "type": "derivation",
+        "detail": "Kainoraštyje 2M = 6, M + K = 8. Vadinasi, M = 3, K = 5, o 2M + K = 11."
+      }
+    }
+  ]
+}

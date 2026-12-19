@@ -69,8 +69,10 @@ export function Clock({v}:{v:View}){
 export function Rules({v}:{v:View}) {
   return <div className="rules">
     <span><Trophy/> {quantity(v.roundCount,'turas')} · {v.totalQuestions?quantity(v.totalQuestions,'klausimas'):quantity(v.count,'klausimas')+' ture'}</span>
-    <span><Users/> Balsuok savo telefonu. Komandos atsakymą lemia dauguma.</span>
-    <span><Crown/> Jei lygu, lemia kapitonas, paskui narių eilė.</span>
+    {v.demo&&v.people.length<=2?<span><Users/> Balsuok telefonu. Iki laiko pabaigos gali keisti atsakymą.</span>:<>
+      <span><Users/> Balsuok savo telefonu. Komandos atsakymą lemia dauguma.</span>
+      <span><Crown/> Jei lygu, lemia kapitonas, paskui narių eilė.</span>
+    </>}
     <span><Check/> Už teisingą atsakymą +1. Greitis nesvarbus.</span>
   </div>
 }

@@ -33,7 +33,7 @@ export type Attempt = {
   cancelled:boolean, scored:boolean, started:number, leadersBefore:string[], n?:number
 }
 export type Game = {
-  id:string, code:string, phase:Phase, cycle:number, control:number, version:string, rehearsal:boolean,
+  id:string, code:string, phase:Phase, cycle:number, control:number, version:string, rehearsal:boolean, demo?:boolean,
   open:boolean, automatic:boolean, waiting:boolean, paused:string, deadline:number, remaining:number,
   settings:Timings, people:Player[], teamCount:number, teams:Team[], proposals:Record<string,string>,
   drawings:Record<string,Drawing>, crests:Record<string,string>, crestVersion:number,
