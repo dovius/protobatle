@@ -2,7 +2,7 @@ import { deepStrictEqual } from 'node:assert'
 import { isDeepStrictEqual } from 'node:util'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { gzipSync, gunzipSync } from 'node:zlib'
-import { mkdirSync, readdirSync, renameSync, writeFileSync, unlinkSync } from 'node:fs'
+import { mkdirSync, readdirSync, renameSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { actionNames, decisionNames, inLobby, phaseNames, type Actor, type Command, type Drawing } from '../shared/model.ts'
 import { Catalog, digest, transaction, type Edition } from './catalog.ts'
@@ -249,9 +249,12 @@ export class Store {
     mkdirSync(dir,{recursive:true,mode:0o700})
     const prefix=this.game.id+'-'
     const path=join(dir,prefix+String(this.seq).padStart(10,'0')+'.pbt')
-    writeFileSync(path+'.tmp',this.archive(),{flush:true,mode:0o600})
-    renameSync(path+'.tmp',path)
+    const tmp=path+'.'+id()+'.tmp'
+    try {
+      writeFileSync(tmp,this.archive(),{flush:true,mode:0o600})
+      renameSync(tmp,path)
+    } finally {rmSync(tmp,{force:true})}
     const old=readdirSync(dir).filter(f=>f.startsWith(prefix)&&f.endsWith('.pbt')).sort().slice(0,-12)
-    for(const f of old) unlinkSync(join(dir,f))
+    for(const f of old) rmSync(join(dir,f),{force:true})
   }
 }

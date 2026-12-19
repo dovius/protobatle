@@ -2,7 +2,7 @@ import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { Catalog, database, savePack, sourceRoot } from '../src/server/catalog.ts'
-import { ensure } from '../src/server/rules.ts'
+import { ensure, RuleError } from '../src/server/rules.ts'
 import { Store, server } from '../src/server/store.ts'
 
 const [action='check',arg,one]=process.argv.slice(2)
@@ -40,15 +40,25 @@ try {
       const copy=await store.restore(readFileSync(arg),server,active)
       console.log(active?'Atkurta į naują bazę':'Atkurta atskira kopija',copy)
     } else {
+      // Žaidžiant kopija ir jos patikra turi matyti tą patį žurnalo tašką.
+      db.exec('BEGIN')
       const active=cat.get('active')
       ensure(active,'Nėra partijos.')
       const row=store.row(active)
       store.game=row.state
       store.seq=row.seq
+      const result=store.verify()
       if(action==='backup') store.backup(arg||process.env.BACKUP_DIR||'backups')
-      console.log(store.verify())
+      db.exec('COMMIT')
+      console.log(result)
     }
-  } else throw Error('Rinkis check, import, export, versions, rollback, restore, backup arba verify.')
+  } else throw new RuleError('Rinkis check, import, export, versions, rollback, restore, backup arba verify.')
+} catch(e) {
+  const error=e as NodeJS.ErrnoException
+  if(e instanceof RuleError)console.error(e.message)
+  else if(error.code==='ENOENT')console.error('Nėra failo arba aplanko – '+error.path)
+  else throw e
+  process.exitCode=1
 } finally {
   db.close()
   if(temp)rmSync(temp,{recursive:true})

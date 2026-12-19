@@ -2,6 +2,8 @@
 
 **Protobetlas.exe · Kalėdos 2026** · 4–30 dalyvių · 2–6 komandos · 5 turai po 10 klausimų · 5 atsarginiai · apie valandą nuo starto.
 
+**Diegiančiam agentui** – [visas diegimas į protobetlas.vild.lt, patikra ir atkūrimas](docs/DIEGIMAS.md). Toliau aprašytas vietinis vakaras.
+
 1. **Paleisk.** Projekto aplanke reikia „Node.js“ 24.8 ar naujesnės 24-os versijos. Pirmą kartą vykdyk `npm ci && npm run setup`. Prieš vakarą vykdyk `npm run content -- check && npm run dev`. Terminalą palik atvertą, kompiuterį prijunk prie maitinimo ir išjunk jo užmigdymą.
 2. **Susiek TV.** Atverk [valdymą](http://127.0.0.1:3100/admin) ir [TV](http://127.0.0.1:3100/tv). Slaptažodis yra vietinio `.env` failo `ADMIN_SECRET` eilutėje. Spausk **Susieti TV**, per 5 min. įvesk vienkartinį kodą TV lange.
 3. **Patikrink garsą ir QR.** TV spausk **Įjungti garsą ir pradėti**. Turi nuskambėti keturios natos. Nuo sofos patikrink A–D įskaitomumą. Garsumas ir pakartotinis testas yra viršuje dešinėje. Telefone tame pačiame „Wi-Fi“ nuskaityk QR. Turi atsiverti [žaidėjo langas](http://127.0.0.1:3100/) su užpildytu partijos kodu. Telefone naudok TV rodomą adresą.
@@ -37,6 +39,6 @@ Balsą galima keisti iki termino. Lygybę sprendžia kapitonas, paskui fiksuota 
 - **Žurnalas → Patikrinti atkūrimą** palygina iš įvykių atkurtą būseną su saugoma. Žurnalas privatus. CSV skirtas balsams ir rezultatams, JSONL yra įvykių seka. **Atkūrimo archyvas** atsisiunčia visą partiją su klausimais ir medija. Laikyk archyvą saugiai.
 - Atverk **Valdymas → Partijos ir repeticija → Atkurti iš archyvo (.pbt)**. Bus sukurta atskira kopija. Atverk ją sąraše. Kopija turi naują kodą, žaidėjai atsiima senas vietas per telefono perėmimą. Originalas lieka sąraše.
 - `npm run content -- backup` sukuria kopiją iškart. Kopijos rašomos ir automatiškai į `backups/`. Išsaugok `BACKUP_KEY` atskirai nuo archyvo. [Kur laikomi duomenys ir kaip grįžti po disko gedimo](docs/DIEGIMAS.md#atkūrimas).
-- `npm run check && npm test` tikrina tipus, taisykles, ryšį, duomenis ir avarinius perkrovimus. Naršyklėms pirmą kartą paleisk `npx playwright install chromium webkit`. Tada `npm run test:e2e`, `npm run test:e2e -- --webkit`, `npm run test:e2e -- --stress` ir `npm run test:e2e -- --auto`. Testai naudoja laikinas bazes. [Naršyklės vaizdai](docs/VAIZDAI.md).
+- `npm run check && npm test` tikrina tipus, taisykles, ryšį, duomenis ir avarinius perkrovimus. Naršyklėms pirmą kartą paleisk `npx playwright install chromium webkit`. Tada `npm run test:e2e`, `npm run test:e2e -- --webkit`, `npm run test:e2e -- --stress` ir `npm run test:e2e -- --auto`. Visą vakarą įprastu greičiu su 15 atskirų žaidėjų naršyklių atkuria `npm run test:e2e -- --evening`. Testai naudoja laikinas bazes. [Naršyklės vaizdai ir testų režimai](docs/VAIZDAI.md).
 
 Visi vakaro vaizdai, šriftai ir garsai yra vietiniai. Žaisti nereikia AI rakto, išorinio grotuvo ar mokamos paslaugos.

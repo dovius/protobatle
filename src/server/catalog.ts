@@ -15,8 +15,16 @@ export function parsePack(p:unknown):Pack {
   return result.data
 }
 export function readPack(dir=sourceRoot) {
-  function read(file:string) {return JSON.parse(readFileSync(join(dir,file),'utf8'))}
-  const rounds=readdirSync(dir).filter(f=>/^round-\d\d.json$/.test(f)).sort().map(read)
+  function read(file:string) {
+    const raw=readFileSync(join(dir,file),'utf8')
+    try {return JSON.parse(raw)}
+    catch(e) {
+      const location=(e as Error).message.match(/line (\d+) column (\d+)/)
+      const where=location?' ('+location[1]+' eil., '+location[2]+' stulp.)':''
+      throw new RuleError(file+where+' – netaisyklingas JSON.')
+    }
+  }
+  const rounds=readdirSync(dir).filter(f=>/^round-\d\d\.json$/.test(f)).sort().map(read)
   return parsePack({...read('manifest.json'),rounds,reserve:read('reserve.json'),media:read('media.json')})
 }
 export function savePack(p:Pack,dir:string,get:(f:string)=>Buffer) {

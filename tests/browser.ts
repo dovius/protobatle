@@ -41,7 +41,7 @@ const base='http://127.0.0.1:'+addr.port
 const evening=process.argv.includes('--evening')
 const automatic=evening||process.argv.includes('--auto')
 const temporary=process.argv.includes('--temporary')
-const images=evening?'.tmp/vakaras/':chrome?'.tmp/chrome/':engine===chromium&&!temporary?'docs/screenshots/':'.tmp/'+engine.name()+'/'
+const images=evening?'.tmp/vakaras/':chrome?'.tmp/chrome/':process.argv.includes('--gallery')&&!temporary?'docs/screenshots/':'.tmp/'+engine.name()+'/'
 mkdirSync('.tmp',{recursive:true})
 mkdirSync(images,{recursive:true})
 const errors:string[]=[]

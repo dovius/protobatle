@@ -9,7 +9,7 @@ import { canReplay, check, code, decide, ensure, gifts, id, leaders, normalize, 
 
 const fallbacks=['Pingas 999','Naujas aplankas (2)','Nematomi per Skype','Kūčiukai.zip','Kaimyno Wi-Fi','Mandarinų FTP','Beveik įkelta','Trys diskeliai','Perduok per dantį','Silkė pataluose','Viršijot limitą','Žalias siuntinys']
 const teamLabels=['Žydrieji','Žalieji','Oranžiniai','Rožiniai','Violetiniai','Geltonieji']
-const number = (v:unknown,min:number,max:number)=>check(z.int().min(min).max(max),v)
+const number = (v:unknown,min:number,max:number)=>check(z.int().min(min).max(max),v,'Įvesk sveikąjį skaičių nuo '+min+' iki '+max+'.')
 const reason = (v:unknown)=>check(clean(180,3),v,'Įrašyk trumpą priežastį.')
 const shortPhases:Timings={naming:6,drawing:9,showcase:1.5,round:1.6,question:2.4,logic:3,locked:.5,answer:1.6,results:.65,break:2}
 function availableTeam(g:Game) {

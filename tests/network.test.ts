@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { setTimeout as delay } from 'node:timers/promises'
 import { request, type APIRequestContext } from 'playwright'
-import { readFileSync } from 'node:fs'
+import { readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { connectStream, fresh } from './helpers.ts'
 import { application } from '../src/server/app.ts'
 import { command } from '../src/server/store.ts'
@@ -77,6 +77,17 @@ test('Tikros SSE sesijos, dviejų įrenginių teisės, TV dingimas, versijų kei
     assert.equal((await unknown.get(path)).ok(),false,path)
   for(const d of [main,other])await post(d,'login',{password:secret})
   await connect(main,'admin')
+  writeFileSync(dir+'/backups','')
+  const warning=t.mock.method(console,'error',()=>{})
+  runtime.backup()
+  warning.mock.restore()
+  assert.equal(warning.mock.callCount(),1)
+  assert.equal((await main.get('/health')).status(),503)
+  assert.match((await getState(main,'admin')).admin.storageWarning,/kopijos/)
+  unlinkSync(dir+'/backups')
+  runtime.backup()
+  assert.equal((await main.get('/health')).status(),200)
+  assert.equal((await getState(main,'admin')).admin.storageWarning,undefined)
   const pin=await post(main,'admin/pair',{})
   await post(tv,'pair',{pin:pin.pin})
   assert.equal((await unknown.post('/api/pair',{data:{pin:pin.pin}})).ok(),false)
@@ -117,6 +128,8 @@ test('Tikros SSE sesijos, dviejų įrenginių teisės, TV dingimas, versijų kei
   const pending=(await getState(main,'admin')).admin.pending[0]
   assert.equal(claim.pin,pending.pin)
   await admin('approve',{request:pending.id})
+  // Patvirtinimas spėjo aplenkti naujojo telefono prašymo atšaukimą.
+  await post(unknown,'join',{action:'withdraw'})
   assert.equal((await getState(unknown)).vote,'a')
   assert.equal((await getState(voter)).status,'join')
   assert.equal((await voter.post('/api/cmd?role=player',{data:action('vote',{choice:'d'})})).ok(),false)

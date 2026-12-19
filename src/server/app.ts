@@ -221,9 +221,10 @@ export function application(s:Store,config:Config) {
     const {action,name,code:pin}=req.body??{}
     if(action==='withdraw'){
       const session=auth.read(req,'claim')
-      if(session&&s.game.pending.some(p=>p.id===session.id))
+      if(session&&s.game.pending.some(p=>p.id===session.id)){
         run(command(s.game,action),{role:'player',id:session.id})
-      res.clearCookie('pb_claim')
+        res.clearCookie('pb_claim')
+      }
       res.json({ok:true})
       return
     }

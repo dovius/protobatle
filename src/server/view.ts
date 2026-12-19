@@ -33,11 +33,13 @@ export function view(s:Store,viewer:Actor,presence:Presence,url:string):View {
     }
   })
   let question:PublicQuestion|undefined
-  if(active&&g.phase!=='loading'&&role!=='admin'&&!a.cancelled) {
+  if(active&&role!=='admin'&&!a.cancelled&&(g.phase!=='loading'||role==='tv')) {
     const q=a.q
     const catalog=s.cat.edition(a.slot.version).pack.media
     function media(file:string,kind:string):PublicMedia {
-      return {url:'/api/file/'+a!.id+'/'+kind+'?role='+role,alt:catalog[file].alt,kind:file.endsWith('.wav')?'audio':'image'}
+      const audio=file.endsWith('.wav')
+      const replay=role==='tv'&&!audio&&g.mediaReplay?'&r='+g.mediaReplay:''
+      return {url:'/api/file/'+a!.id+'/'+kind+'?role='+role+replay,alt:catalog[file].alt,kind:audio?'audio':'image'}
     }
     question={id:q.id,text:q.question,clue:q.clue,options:q.options,
       ...(q.media?{media:media(q.media,'clue')}:{}),
@@ -46,18 +48,12 @@ export function view(s:Store,viewer:Actor,presence:Presence,url:string):View {
         ...(a.n?{pairs:Math.floor(a.n/2)-(a.n%2),odd:!!(a.n%2)}:{}),
         credit:q.media&&catalog[q.media].url?catalog[q.media].origin:undefined}: {})}
   }
-  if(role==='tv'&&g.phase==='loading'&&a) {
-    const q=a.q, f=q.media
-    const meta=f?s.cat.edition(a.slot.version).pack.media[f]:undefined
-    question={id:q.id,text:q.question,options:q.options,clue:q.clue,
-      ...(f&&meta?{media:{url:'/api/file/'+a.id+'/clue?role=tv',kind:f.endsWith('.wav')?'audio':'image',alt:meta.alt}}:{})}
-  }
   const now=Date.now()
   return {
     gameId:g.id,seq:s.seq,now,role,phase:g.phase,cycle:g.cycle,open:g.open,code:g.code,url,
     rehearsal:g.rehearsal,paused:g.paused,remaining:g.remaining,deadline:g.deadline,automatic:g.automatic,
     waiting:g.waiting,settings:g.settings,teams,people,round:slot.round+1,roundTitle:round.title,
-    nextTitle:g.rounds[slot.round+1]?.title,roundCount:g.rounds.length,number:slot.number,count:round.count,
+    nextTitle:g.rounds[slot.round+1]?.title,roundCount:g.rounds.length,totalQuestions:g.slots.length,number:slot.number,count:round.count,
     attemptId:a?.id??'',question,volumeReady:presence.volumeReady,tvOnline:presence.tvOnline,
     leadersChanged:!!(show&&a.leadersBefore.join()!==leaders(g.teams).join()),showcase:g.showcase,
     tie:!!g.tie.length,mediaReplay:g.mediaReplay,canReplay:role==='admin'&&canReplay(g),cancelled:!!a?.cancelled,

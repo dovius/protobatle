@@ -35,7 +35,7 @@ function Members({v,send,t}:{v:View,send:Props['send'],t?:TeamView}){
   if(!t&&!members.length)return null
   return <div className="edit-team" style={styleColor(t?.index??0)}>
     {t?<div className="team-head"><Name t={t}/><b>{t.members.length}</b><button aria-label={'Pervadinti '+t.name} onClick={()=>{setName(t.name);setEditing(editing==='name'?'':'name')}}><Pencil/></button></div>:<h3>Laukia burtų</h3>}
-    {t&&editing==='name'&&<form className="split" onSubmit={async e=>{e.preventDefault();if(await send('rename',{team:t.id,name}))setEditing('')}}>
+    {t&&editing==='name'&&<form className="split" noValidate onSubmit={async e=>{e.preventDefault();if(await send('rename',{team:t.id,name}))setEditing('')}}>
       <input aria-label="Naujas pavadinimas" value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={22} required/>
       <button><Check/> Keisti</button>
     </form>}
@@ -64,16 +64,17 @@ function Dashboard({v,connected,send}:Props) {
   const voting=v.phase==='question'
   const active=!lobby&&v.phase!=='final'
   const hasTV=connected&&v.volumeReady
-  const total=v.teams.reduce((n,t)=>n+t.eligible-t.voted,0)
+  const total=v.teams.reduce((n,t)=>n+t.eligible,0)
+  const votes=v.teams.reduce((n,t)=>n+t.voted,0)
   const howMany=a.teamCount||suggested(v.people.length)
   return <>
     <Window title={v.rehearsal?'Repeticija':'Valdymas'} icon={<SlidersHorizontal/>} tools={<span className="admin-code">Kodas {v.code}</span>}>
       <div className="pad">
         <div className="question-top"><h2>{phaseNames[v.phase]}</h2>{active&&<Clock v={v}/>}</div>
-        {duringQuestion(v.phase)&&<strong>{v.tie?'Papildomas klausimas':v.round+' turas · '+v.number+' / '+v.count} · Nebalsavo {total}</strong>}
+        {duringQuestion(v.phase)&&<strong>{v.tie?'Papildomas klausimas':v.round+' turas · '+v.number+' / '+v.count} · Nebalsavo {total-votes}</strong>}
         {!connected&&<div className="warn">Jungiamasi iš naujo…</div>}
         {a.storageWarning&&<div role="alert" className="warn">{a.storageWarning}</div>}
-        {v.paused&&<div className="warn">{v.paused} {total>0&&duringQuestion(v.phase)&&'Laukta '+total+' balsų.'}</div>}
+        {v.paused&&<div className="warn">{v.paused}{duringQuestion(v.phase)&&<div>Priimta balsų – {votes} iš {total}.</div>}</div>}
         {v.waiting&&<strong>Laikas baigėsi. Galima tęsti.</strong>}
         <div className="admin-teams">
           {sorted(v).map(t=><div key={t.id} style={styleColor(t.index)}>
@@ -123,7 +124,7 @@ function Dashboard({v,connected,send}:Props) {
     <Section title="Eiga ir trukmės" icon={<Clock3/>}>
       <button onClick={()=>send('mode')}><Radio/> {v.automatic?'Įjungti rankinį režimą':'Įjungti automatinį režimą'}</button>
       <p>{v.rehearsal?'Repeticijoje naudojami sutrumpinti laikmačiai.':'Trukmės sekundėmis galios nuo kito etapo.'}</p>
-      <form className="actions" onSubmit={e=>{e.preventDefault();const values=Object.fromEntries([...new FormData(e.currentTarget)].map(([k,val])=>[k,Number(val)]));send('timings',{values})}}>
+      <form className="actions" noValidate onSubmit={e=>{e.preventDefault();const values=Object.fromEntries([...new FormData(e.currentTarget)].map(([k,val])=>[k,Number(val)]));send('timings',{values})}}>
         {(Object.keys(defaults) as (keyof Timings)[]).map(k=><label key={k}>{timeNames[k]}<input type="number" name={k} defaultValue={v.settings[k]} min={1} max={300} required/></label>)}
         <button className="span primary" disabled={v.rehearsal}>Išsaugoti trukmes</button>
       </form>
@@ -135,7 +136,9 @@ function Dashboard({v,connected,send}:Props) {
 function Corrections({v,send}:Props) {
   const a=v.admin!
   const [team,setTeam]=useState('t1')
-  const [delta,setDelta]=useState(1)
+  const [amount,setAmount]=useState('1')
+  const [sign,setSign]=useState(1)
+  const delta=sign*Number(amount)
   const [why,setWhy]=useState('')
   const [qid,setQid]=useState('')
   function fix(action:string,prompt:string){
@@ -146,9 +149,12 @@ function Corrections({v,send}:Props) {
   const attempt=!!v.attemptId&&v.phase!=='round'
   return <Section title="Taisymai" icon={<Settings2/>}>
     <label>Priežastis<input value={why} onChange={e=>setWhy(e.target.value)} placeholder="Įrašas privačiame žurnale" maxLength={180}/></label>
-    <div className="split"><label>Komanda<select value={team} onChange={e=>setTeam(e.target.value)}>{v.teams.map(t=><option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
-      <label>Pokytis<input type="number" min="-100" max="100" value={delta} onChange={e=>setDelta(Number(e.target.value))}/></label></div>
-    <button disabled={!allowed||!delta} onClick={()=>fix('score','Pakeisti komandos rezultatą '+(delta>0?'+':'')+delta+'?')}>Pataisyti taškus</button>
+    <label>Komanda<select value={team} onChange={e=>setTeam(e.target.value)}>{v.teams.map(t=><option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
+    <div className="split">
+      <label>Pokytis<select value={sign} onChange={e=>setSign(Number(e.target.value))}><option value={1}>Pridėti</option><option value={-1}>Atimti</option></select></label>
+      <label>Taškų skaičius<input type="number" inputMode="numeric" min="1" max="100" value={amount} onChange={e=>setAmount(e.target.value)}/></label>
+    </div>
+    <button disabled={!allowed||!Number.isInteger(delta)||Number(amount)<1||Number(amount)>100} onClick={()=>fix('score','Pakeisti komandos „'+v.teams.find(t=>t.id===team)?.name+'“ rezultatą ('+(delta>0?'+':'')+delta+')?')}>Pataisyti taškus</button>
     {a.undo&&<button disabled={!allowed} onClick={()=>fix('undo','Atšaukti '+a.undo+'?')}>Atšaukti {a.undo}</button>}
     {attempt&&<>
       <button className="danger" disabled={!allowed||v.cancelled} onClick={()=>fix('cancel','Anuliuoti klausimą ir jo taškus?')}>Anuliuoti klausimą</button>
@@ -162,7 +168,8 @@ function Corrections({v,send}:Props) {
 }
 type GameRow={id:string,code:string,phase:Phase,updated:number,seq:number,rehearsal:number}
 function HistoryPanel({v}:Pick<Props,'v'>) {
-  const [count,setCount]=useState(15)
+  const [size,setSize]=useState('15')
+  const count=Number(size)
   const [games,setGames]=useState<GameRow[]>([])
   const [error,setError]=useState('')
   const [status,setStatus]=useState('')
@@ -181,8 +188,8 @@ function HistoryPanel({v}:Pick<Props,'v'>) {
   }
   return <Section title="Partijos ir repeticija" icon={<History/>}>
     <p>Repeticijoje laikmačiai trumpi, o imituojami dalyviai piešia ir balsuoja patys.</p>
-    <label>Imituojamų dalyvių skaičius<input type="number" min={4} max={30} value={count} onChange={e=>setCount(Number(e.target.value))}/></label>
-    <button onClick={()=>switchGame('rehearsal')}><Play/> Paleisti repeticiją</button>
+    <label>Imituojamų dalyvių skaičius<input type="number" inputMode="numeric" min={4} max={30} value={size} onChange={e=>setSize(e.target.value)}/></label>
+    <button disabled={!Number.isInteger(count)||count<4||count>30} onClick={()=>switchGame('rehearsal')}><Play/> Paleisti repeticiją</button>
     <button className="soft" onClick={()=>switchGame('create')}><Plus/> Nauja partija</button>
     <h3>Išsaugotos partijos</h3>
     {games.map(g=><div key={g.id} className="split"><span><b>{g.code}</b> {g.rehearsal?'Repeticija':'Žaidimas'}<br/><small>{phaseNames[g.id===v.gameId?v.phase:g.phase]} · {new Date(g.updated).toLocaleDateString('lt-LT')}</small></span>

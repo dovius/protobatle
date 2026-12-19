@@ -95,8 +95,8 @@ export function DrawingPad({v,send,connected,team}:Props&{team:TeamView}){
           <span style={{background:c}}>{color===i&&<Check/>}</span>
         </button>)}</div>
       <div className="tools">
-        {[16,36,72].map(n=><button key={n} aria-label={'Storis '+n} aria-pressed={size===n} onClick={()=>setSize(n)}><i style={{width:Math.round(n*.3)+2}}/></button>)}
-        <button aria-pressed={color===8} onClick={()=>setColor(8)} aria-label="Trintukas"><Eraser/></button>
+        {[16,36,72].map(n=><button key={n} disabled={!active} aria-label={'Storis '+n} aria-pressed={size===n} onClick={()=>setSize(n)}><i style={{width:Math.round(n*.3)+2}}/></button>)}
+        <button disabled={!active} aria-pressed={color===8} onClick={()=>setColor(8)} aria-label="Trintukas"><Eraser/></button>
         <button aria-label="Atgal" disabled={!active||!drawing.strokes.length} onClick={()=>{setLimited(false);change(drawing.strokes.slice(0,-1))}}><RotateCcw/></button>
         <button aria-label="Išvalyti" disabled={!active||!drawing.strokes.length} onClick={()=>{if(confirm('Išvalyti visą piešinį?')){setLimited(false);change([])}}}><Trash2/></button>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Check, Crown, Download, Maximize, Music, Pause, Trophy, Users } from 'lucide-react'
-import { colors, letters, prettyTime, symbols, type PublicMedia, type Send, type TeamView, type View } from '../shared/model.ts'
+import { colors, letters, prettyTime, quantity, symbols, type PublicMedia, type Send, type TeamView, type View } from '../shared/model.ts'
 
 const route=location.pathname.replace(/\/$/,'')
 export const role=route==='/tv'?'tv':route==='/admin'?'admin':'player'
@@ -68,7 +68,7 @@ export function Clock({v}:{v:View}){
 }
 export function Rules({v}:{v:View}) {
   return <div className="rules">
-    <span><Trophy/> {v.roundCount} {v.roundCount===1?'turas':'turai'} · {v.count} klausimų ture</span>
+    <span><Trophy/> {quantity(v.roundCount,'turas')} · {v.totalQuestions?quantity(v.totalQuestions,'klausimas'):quantity(v.count,'klausimas')+' ture'}</span>
     <span><Users/> Balsuok savo telefonu. Komandos atsakymą lemia dauguma.</span>
     <span><Crown/> Jei lygu, lemia kapitonas, paskui narių eilė.</span>
     <span><Check/> Už teisingą atsakymą +1. Greitis nesvarbus.</span>

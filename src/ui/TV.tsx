@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, Check, Coffee, Crown, AudioLines as EQ, Flag, LockKeyhole, Maximize, Music, Play, QrCode, Trophy, Users, Volume2, X } from 'lucide-react'
-import { inLobby, phaseNames, type View } from '../shared/model.ts'
+import { duringQuestion, inLobby, phaseNames, quantity, type View } from '../shared/model.ts'
 import { AnswerOptions, Board, Clock, Equalizer, Logo, Media, Name, Pairs, Scene, TeamIcon, Window, sorted, styleColor, type Props } from './common.tsx'
 import { useTV } from './audio.ts'
 import './tv.css'
@@ -39,17 +39,18 @@ function Lobby({v}:Screen) {
         </Window>
         <div className="tv-tips"><div><Users/> Balsuok telefonu · komandos atsakymą lemia dauguma.</div>
           <div><Crown/> Jei lygu, sprendžia kapitonas, paskui narių eilė.</div>
-          <div><Trophy/> {v.roundCount} turai · teisingai +1 · greitis nesvarbus</div></div>
+          <div><Trophy/> {quantity(v.roundCount,'turas')} · teisingai +1 · greitis nesvarbus</div></div>
       </div>
     </div>
   </div>
 }
 function Building({v}:Screen) {
   const naming=v.phase==='naming'
+  const rows=naming&&v.teams.some(t=>t.members.length>7)
   return <div className="tv-build">
     <Ribbon v={v}/><div className="phase-title"><h1>{naming?'Kaip vadinsitės?':'Piešiame herbus!'}</h1><Clock v={v}/></div>
     <p>{naming?'Visi siūlo pavadinimus telefonu, kapitonas išrenka vieną.':'Kiekvienas piešia savo dalį. Sutarsit, kur bus karūna?'}</p>
-    <div className={'team-build count-'+v.teams.length}>{v.teams.map(t=>
+    <div className={'team-build '+(rows?'roster-rows':'count-'+v.teams.length)}>{v.teams.map(t=>
       <div key={t.id} style={styleColor(t.index)}>
         <Name t={t}/>
         {naming?<div className="team-roster">{t.members.map(pid=><span key={pid}>{t.captain===pid&&<Crown/>} {v.people.find(p=>p.id===pid)?.name}</span>)}</div>:
@@ -59,21 +60,21 @@ function Building({v}:Screen) {
 }
 function Intro({v}:Screen) {
   const t=v.teams[v.showcase]
-  if(v.phase==='showcase')return <div className="showcase" key={t.id} style={styleColor(t.index)}>
+  if(v.phase==='showcase')return <div className={'showcase'+(t.members.length>10?' large':'')} key={t.id} style={styleColor(t.index)}>
     <div className="sunburst"/><h3>HERBŲ PARADAS · {v.showcase+1} / {v.teams.length}</h3>
     <TeamIcon t={t}/><h1>{t.name}</h1><p>{t.members.map(pid=>v.people.find(p=>p.id===pid)?.name).join(' · ')}</p>
   </div>
   return <div className="round-card" key={v.round}>
     <div className="sunburst"/><img src="/art/disc.svg" alt=""/>
     <div className="kicker"><Equalizer/> {v.round} TURAS</div><h1>{v.roundTitle}</h1>
-    <p>{v.count} klausimų · Už kiekvieną teisingą atsakymą +1</p>
+    <p>{quantity(v.count,'klausimas')} · Už kiekvieną teisingą atsakymą +1</p>
   </div>
 }
 function GameBar({v}:Screen) {
   return <div className="game-bar">
     <b>{v.tie?'LYGIOSIOS':v.round+' TURAS'}</b>
     <strong>{v.tie?'Papildomas klausimas':v.roundTitle}</strong>
-    <span>{v.phase==='locked'?<><LockKeyhole/> Užrakinta</>:v.phase==='answer'?'Atsakymas':v.phase==='results'?'Rezultatai':'Klausimas'} {v.number} / {v.count}</span>
+    <span>{v.phase==='locked'?<><LockKeyhole/> Užrakinta</>:v.phase==='answer'?'Atsakymas':v.phase==='results'?'Rezultatai':'Klausimas'}{!v.tie&&' '+v.number+' / '+v.count}</span>
     <Clock v={v}/>
   </div>
 }
@@ -180,7 +181,7 @@ export function TV(props:Props){
     </Window></div>:
     <><div className="tv-frame"><div className="safe"><TVSurface v={v}/></div>
     {(!connected||v.paused)&&<div className="tv-overlay"><div><h1>{v.paused?'Pauzė':'Jungiamasi iš naujo…'}</h1>
-      {v.paused&&<><p>{phaseNames[v.phase]} · {v.number} / {v.count}</p><Clock v={v}/><p>{v.paused}</p></>}</div></div>}
+      {v.paused&&<><p>{phaseNames[v.phase]}{duringQuestion(v.phase)&&(v.tie?' · Lygiosios':' · '+v.number+' / '+v.count)}</p><Clock v={v}/><p>{v.paused}</p></>}</div></div>}
     {v.waiting&&<span className="manual">Rankinis režimas · laukiame</span>}</div>
     <div className={'tv-tools'+(tools?' open':'')}>
       {tools&&<>{volume}<button onClick={()=>audio.sound?.play('ready')}>Patikrinti</button>

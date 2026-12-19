@@ -9,7 +9,7 @@ export async function inspectLayout(page:Page,key:string) {
     const rect=(s:string)=>document.querySelector<HTMLElement>(s)?.getBoundingClientRect()
     const tv=!!document.querySelector('.tv')
     const box=tv?rect('.safe')!:{top:0,bottom:innerHeight,left:0,right:innerWidth}
-    for(const e of document.querySelectorAll<HTMLElement>('.tv .safe h1,.safe h2,.safe .team-name,.option,.safe .tv-scores>div,.tv-media,.explain p,.options,.safe .team-result,.safe .answer-media,.clue,.phone .phone-question,.phone .window,.safe .row,.safe .pod,.safe .guest,.safe .team-build>div,.phone .phone-question>h2,.phone .voting-line')){
+    for(const e of document.querySelectorAll<HTMLElement>('.tv .safe h1,.safe h2,.safe .team-name,.option,.safe .tv-scores>div,.tv-media,.explain p,.options,.safe .team-result,.safe .answer-media,.clue,.phone .phone-question,.phone .window,.safe .row,.safe .pod,.safe .guest,.safe .team-build>div,.safe .team-roster,.safe .showcase p,.safe .lobby-teams,.safe .tv-tips,.phone .phone-question>h2,.phone .voting-line')){
       const b=e.getBoundingClientRect()
       const name=(e.className||e.tagName)+' '+e.innerText.slice(0,17)
       if(!b.width&&!b.height)continue

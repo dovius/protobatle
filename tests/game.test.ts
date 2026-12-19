@@ -1,5 +1,7 @@
 import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { command, csv, replay, Store } from '../src/server/store.ts'
@@ -204,6 +206,23 @@ test('Archyvas atkuria žaidimą tuščioje bazėje ir atskiroje to paties disko
   assert.throws(()=>s.db.exec('DELETE FROM game_events'))
   assert.throws(()=>s.db.exec('UPDATE game_events SET seq=4'))
 })
+test('Kopijuojant per CLI žaidimas tęsiasi, o patikra ir failas apima tuos pačius balsus',async t=>{
+  const {s,dir,secret,start,players,run}=await fixture(t,4)
+  start()
+  const backups=join(dir,'backups')
+  const env={...process.env,DATA_DIR:dir,MEDIA_DIR:s.cat.dir,BACKUP_DIR:backups,BACKUP_KEY:secret}
+  let i=0
+  const votes=setInterval(()=>run('vote',{choice:letters[i++%4]},players[0]),10)
+  const {stdout}=await promisify(execFile)(process.execPath,['scripts/content.ts','backup'],{env})
+    .finally(()=>clearInterval(votes))
+  const [file]=readdirSync(backups)
+  const seq=Number(file.slice(-14,-4))
+  assert.ok(seq<s.seq)
+  assert.ok(stdout.includes('seq: '+seq+','))
+  const copy=await s.restore(readFileSync(join(backups,file)),admin)
+  assert.equal(s.row(copy).seq,seq+1)
+  assert.deepEqual(s.row(copy).state.attempt,replay(s.events().slice(0,seq)).attempt)
+})
 test('Prarastą mediją galima atkurti tik iš identiško failo',async t=>{
   const {cat,s}=await fixture(t,0)
   const pack=cat.edition(cat.current())
@@ -251,6 +270,8 @@ test('Turinio leidimas įšaldytas, grąžinimas ir dar nerodyto klausimo pakeit
   const changed=structuredClone(altered)
   changed.rounds[1].questions[0].id=changed.rounds[0].questions[0].id
   await assert.rejects(cat.prepare(changed,()=>Buffer.alloc(0)),/Kartojasi/)
+  writeFileSync(join(output,'round-03.json'),'{\n "klausimas": }')
+  await assert.rejects(cat.install(output),/round-03\.json.*netaisyklingas JSON/)
   assert.equal(cat.current(),old)
   const copy=await s.restore(s.archive(),admin)
   assert.deepEqual(s.row(copy).state.slots,s.game.slots)

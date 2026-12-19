@@ -7,7 +7,7 @@ writeFileSync('dist/licenses.txt',packages.map(name=>name+'\n'+readFileSync('nod
 copyFileSync('src/ui/index.html', 'dist/index.html')
 cpSync('src/ui/art', 'dist/art', {recursive:true})
 await build({
-  entryPoints: ['src/ui/main.tsx'], bundle: true, external: ['/art/*'], minify: true,
+  entryPoints: ['src/ui/main.tsx'], tsconfig: 'tsconfig.json', bundle: true, external: ['/art/*'], minify: true,
   target: ['es2022','safari16'], outdir: 'dist', loader: { '.woff2': 'file', '.woff': 'file' },
   define: { 'process.env.NODE_ENV': '"production"' }
 })

@@ -27,6 +27,12 @@ export const symbols = ['★','◆','▲','♥','✚','●']
 export const tasks = ['komandos talismaną', 'slaptą ginklą', 'ko bijo varžovai', 'šventinį patiekalą', 'karūną', 'laimės kojinę', 'pergalės šokį', 'greičiausią rogutę', 'stebuklingą žaislą', 'slaptą bazę']
 export const inLobby = (phase: Phase) => phase === 'lobby' || phase === 'teams'
 export const suggested = (count:number) => Math.min(6, Math.max(2, Math.round(count / 5)))
+const lt = new Intl.PluralRules('lt')
+export function quantity(n:number,unit:'turas'|'klausimas') {
+  const form=lt.select(n)
+  const words=unit==='turas'?['turas','turai','turų']:['klausimas','klausimai','klausimų']
+  return n+' '+words[form==='one'?0:form==='few'?1:2]
+}
 export const revealed = (phase: Phase) => ['answer','results','break','final'].includes(phase)
 export const duringQuestion = (phase: Phase) => ['loading','question','locked','answer','results'].includes(phase)
 export type Person = { id:string, name:string, team:string, online:boolean, bot?:boolean }
@@ -45,7 +51,7 @@ export type View = {
   gameId:string, seq:number, role:Role, now:number, phase:Phase, cycle:number,
   code:string, url:string, open:boolean, rehearsal:boolean, paused:string, remaining:number,
   deadline:number, automatic:boolean, waiting:boolean, settings:Timings, teams:TeamView[],
-  people:Person[], round:number, roundTitle:string, nextTitle?:string, roundCount:number,
+  people:Person[], round:number, roundTitle:string, nextTitle?:string, roundCount:number, totalQuestions:number,
   number:number, count:number, attemptId:string, question?:PublicQuestion, volumeReady:boolean,
   tvOnline:boolean, leadersChanged:boolean, showcase:number, tie:boolean, mediaReplay:number,
   canReplay:boolean, cancelled:boolean, me?:Person, vote?:Letter, eligible?:boolean,
