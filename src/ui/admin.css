@@ -1,0 +1,78 @@
+.control-page{min-height:100svh;color:var(--ink);padding:max(10px,env(safe-area-inset-top)) 12px max(34px,env(safe-area-inset-bottom))}
+.admin-inner{max-width:560px;margin:auto;display:flex;flex-direction:column;gap:15px}
+.admin-inner header,.admin-nav,.split,.team-head,.admin-teams>div,.connections,.edit-choice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-inner header .logo{width:205px}
+.admin-inner header button{background:#0b2056;border-color:#739bff;color:white;box-shadow:none;padding:9px 13px}
+.admin-nav{padding:5px;border:var(--frame);background:#0b1853;border-radius:13px;gap:3px}
+.admin-nav button{flex:1;background:none;color:white;border:0;box-shadow:none;padding:6px;font-size:15px;min-width:0}
+.admin-nav button[aria-pressed=true]{color:var(--night);background:var(--lime)}
+.admin-nav button:last-child{flex-grow:1.28}
+.admin-code{font-family:var(--mono);font-size:15px}
+.control-page .pad{gap:15px}
+.control-page .pad small{font-size:14px;color:#425783;line-height:1.38}
+.control-page .warn{background:#ffdf92;padding:12px;border-radius:10px;font-weight:770}
+.split>*{min-width:0;overflow-wrap:anywhere}
+.split label{flex:1}
+.split label+button{align-self:flex-end}
+.split>button{flex:none}
+.metrics{border-top:1px solid #b0bfdd;padding-top:12px;font-size:15px}
+.metrics svg{width:19px}
+.admin-teams{display:flex;flex-direction:column;gap:4px}
+.admin-teams>div{background:color-mix(in srgb,var(--team) 20%,white);border-radius:8px;padding:5px 8px;min-height:44px}
+.admin-teams small{white-space:nowrap;display:flex!important;align-items:center;gap:4px}
+.admin-teams svg{width:16px}
+.admin-teams .team-name{flex:1}
+.admin-teams b{white-space:nowrap}
+.admin-teams .crest{width:2.5em;height:auto}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;align-items:end}
+.actions button,.actions a{padding:8px;gap:6px;min-height:55px;line-height:1.12}
+.actions .span{grid-column:1/-1}
+.pair{display:flex;flex-direction:column;gap:12px;border-top:1px solid #afbddc;padding-top:12px}
+.connections{align-items:flex-start;font-size:14px;font-weight:760;text-align:center;gap:4px}
+.connections span{display:flex;align-items:center;gap:5px}
+.connections svg{width:18px}
+.pair-pin,.admin-inner .waiting{background:var(--cloud);border-radius:11px;padding:14px;text-align:center}
+.pair-pin b{display:block;letter-spacing:.15em;font:600 36px var(--mono)}
+.section{border:var(--frame);background:var(--paper);border-radius:12px;box-shadow:0 4px var(--night)}
+.section>summary{justify-content:flex-start;border-radius:10px;background:#edf4ff;padding:13px 15px;min-height:53px;box-shadow:none;border:0;text-align:left;width:100%}
+.section>summary::-webkit-details-marker{display:none}
+.section>summary svg:last-child,.person svg:last-child{margin-left:auto}
+.section[open]>summary svg:last-child{transform:rotate(180deg)}
+.edit-team{border-top:1px solid #b0bfdd;padding-top:8px}
+.team-head{background:color-mix(in srgb,var(--team) 30%,white);border-radius:10px;padding:5px 8px}
+.team-head .team-name{flex:1}
+.team-head button{box-shadow:none;padding:8px;min-width:48px}
+.edit-team .split,.edit-team .stack{padding-block:10px}
+.person{width:100%;text-align:left;background:none;box-shadow:none;justify-content:flex-start;border:none;border-bottom:1px solid #bdcbe8;border-radius:0;font-weight:670;overflow-wrap:anywhere}
+.event{display:flex;flex-direction:column;gap:5px;border-top:1px solid #aebfe2;padding-top:12px;overflow-wrap:anywhere}
+.decision{display:grid;gap:4px;font-size:15px;margin-top:12px}
+.journal .actions label:nth-child(n+3),.journal .actions button{grid-column:1/-1}
+.event summary{font-size:15px;box-shadow:none;border:0;background:#e6eeff}
+.editor .admin-inner{max-width:1450px}
+.editor-grid{display:grid;grid-template-columns:minmax(350px,440px) minmax(0,1fr);gap:20px;align-items:start}
+.editor-grid .window{min-width:0}
+.editor-grid .preview-pane{position:sticky;top:15px;max-height:calc(100dvh - 26px);overflow:auto;display:grid;gap:18px;padding-bottom:10px}
+.preview{display:flex;flex-direction:column;gap:12px;color:white}
+.preview .tv-frame,.preview .phone{background:linear-gradient(165deg,#112376,#2157dd)}
+.preview .tv-frame{width:100%;border-radius:12px}
+.preview .phone{min-height:0;max-width:390px;width:100%;align-self:center;border-radius:16px;padding:20px}
+.preview .tv-frame .equalizer{transform:scale(.75)}
+.edit-choice button{min-width:73px;background:var(--opt);box-shadow:none}
+.asset-field{display:grid;gap:10px;width:100%;border:1px dashed #7e9acc;border-radius:10px;padding:10px}
+.asset-field label{min-width:0}
+.asset-field label:last-child{font-size:14px;display:flex;flex-wrap:wrap;align-items:center}
+.asset-field svg{width:18px}
+.diff{display:grid;gap:12px;font-size:14px;overflow-wrap:anywhere}
+.diff del,.diff ins{display:block;padding:4px;border-radius:5px}
+.diff del{background:#ffe5ef}.diff ins{background:#c9ffaf;text-decoration:none}
+@media(max-width:850px){.editor-grid{grid-template-columns:minmax(0,1fr)}.editor-grid .preview-pane{position:relative;max-height:none;overflow:visible}.editor .admin-inner{max-width:560px}}
+@media(max-width:400px){
+ .control-page .pad{padding:13px;gap:13px}
+ .admin-nav button{font-size:14px}
+ .actions button,.actions a{font-size:15px;min-height:54px}
+ .connections{font-size:13px}
+ .connections svg{display:none}
+ .metrics{font-size:14px}
+ .admin-code{font-size:13px}
+ .editor-grid .split button{padding:8px 10px}
+}

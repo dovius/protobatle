@@ -1,0 +1,365 @@
+{
+  "id": "r3",
+  "title": "Kažkur girdėta, kažkur matyta",
+  "questions": [
+    {
+      "id": "r3-q01",
+      "kind": "choice",
+      "topic": "Trys sekundės",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kurią kalėdinę dainą čia sugrojo mūsų kompiuteris?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Let It Snow!“"
+        },
+        {
+          "id": "b",
+          "text": "„Silent Night“"
+        },
+        {
+          "id": "c",
+          "text": "„Last Christmas“"
+        },
+        {
+          "id": "d",
+          "text": "„Jingle Bells“"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Tai „Jingle Bells“ priedainio pradžia. 1857 m. natos pasirodė kitu pavadinimu – „The One Horse Open Sleigh“.",
+      "media": "m21.wav",
+      "verification": {
+        "type": "source",
+        "detail": "Bibliotekos natų įrašas patvirtina originalų pavadinimą. Specialiai susintetinta melodija E E E, E E E, E G C D E.",
+        "urls": [
+          "https://www.loc.gov/item/2023812429/"
+        ]
+      }
+    },
+    {
+      "id": "r3-q02",
+      "kind": "choice",
+      "topic": "Atėnų scena",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "2006 m. „Eurovizijos“ finale „LT United“ gavo tik vieną dvyliktuką. Kuri šalis jį skyrė?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Airija"
+        },
+        {
+          "id": "b",
+          "text": "Latvija"
+        },
+        {
+          "id": "c",
+          "text": "Jungtinė Karalystė"
+        },
+        {
+          "id": "d",
+          "text": "Islandija"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Iš kitų trijų čia išvardytų šalių gavome po 10. „We Are the Winners“ su 162 taškais užėmė šeštą vietą.",
+      "media": "m22.png",
+      "verification": {
+        "type": "source",
+        "detail": "EBU lentelėje žr. Lithuania → Points received. Airija 12, Islandija, Jungtinė Karalystė ir Latvija po 10.",
+        "urls": [
+          "https://www.eurovision.com/eurovision-song-contest/athens-2006/athens-2006-grand-final/"
+        ]
+      }
+    },
+    {
+      "id": "r3-q03",
+      "kind": "choice",
+      "topic": "Dingo bilietas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "„Vienas namuose“. Kodėl oro uoste neliko papildomo lėktuvo bilieto, kuris būtų išdavęs, kad trūksta Kevino?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bilietas liko palto kišenėje"
+        },
+        {
+          "id": "b",
+          "text": "Bilietą paėmė kaimynų vaikas"
+        },
+        {
+          "id": "c",
+          "text": "Tėtis išmetė jį su šiukšlėmis"
+        },
+        {
+          "id": "d",
+          "text": "Jis įstrigo picos dėžėje"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Valydamas išpiltą pieną tėtis kartu su servetėlėmis netyčia išmeta ir bilietą. Šiukšliadėžę verta stebėti atidžiai.",
+      "media": "m23.png",
+      "verification": {
+        "type": "source",
+        "detail": "Pirmo filmo vakarienės epizodo detalę aprašo „SlashFilm“. Iliustracija originali, filmo kadras nenaudojamas.",
+        "urls": [
+          "https://www.slashfilm.com/529526/home-alone-easter-egg-why-didnt-the-family-notice-kevins-absence-at-the-gate/"
+        ]
+      }
+    },
+    {
+      "id": "r3-q04",
+      "kind": "choice",
+      "topic": "Pabaigos titrai",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kuriame filme paskutinėmis sekundėmis visiems staiga labai rūpi, ar šis daiktas nuvirs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Tarp žvaigždžių“"
+        },
+        {
+          "id": "b",
+          "text": "„Pradžia“"
+        },
+        {
+          "id": "c",
+          "text": "„Kuždesių sala“"
+        },
+        {
+          "id": "d",
+          "text": "„Laiko kilpa“"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "„Pradžioje“ herojus paleidžia vilkelį ir nueina. O mes liekame stebėti, kiek dar jis suksis.",
+      "media": "m24.png",
+      "verification": {
+        "type": "source",
+        "detail": "Oficiali HBO Max publikuota filmo „Inception“ pabaigos ištrauka.",
+        "urls": [
+          "https://www.youtube.com/watch?v=k5DTbekB86s"
+        ]
+      }
+    },
+    {
+      "id": "r3-q05",
+      "kind": "choice",
+      "topic": "Ne pamokoms",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Kuriame anime žmogaus vardo įrašymas į ypatingą sąsiuvinį gali būti mirtinas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Death Note“"
+        },
+        {
+          "id": "b",
+          "text": "„Fullmetal Alchemist“"
+        },
+        {
+          "id": "c",
+          "text": "„Bleach“"
+        },
+        {
+          "id": "d",
+          "text": "„Jujutsu Kaisen“"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Šio sąsiuvinio geriau nepalikti mokytojų kambaryje. Istorijoje jo radėjas imasi pats spręsti, kam gyventi.",
+      "media": "m25.png",
+      "verification": {
+        "type": "source",
+        "detail": "Oficialus VIZ siužeto aprašas įvardija sąsiuvinio savybę.",
+        "urls": [
+          "https://www.viz.com/death-note"
+        ]
+      }
+    },
+    {
+      "id": "r3-q06",
+      "kind": "choice",
+      "topic": "Saldus verslas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Kuriam animaciniam serialui labiausiai tinka šis verslo planas – trys draugai, kaimynų pinigai ir didžiuliai kieti saldainiai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Dexterio laboratorija“"
+        },
+        {
+          "id": "b",
+          "text": "„Johnny Bravo“"
+        },
+        {
+          "id": "c",
+          "text": "„Drąsusis šuo Bailys“"
+        },
+        {
+          "id": "d",
+          "text": "„Ed, Edd n Eddy“"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Trijulė nuolat rezgė planus, kaip prasimanyti pinigų „jawbreakers“ saldainiams. Kartais paprasčiau būdavo bėgti į nemokamų saldainių dalybas.",
+      "media": "m26.png",
+      "verification": {
+        "type": "source",
+        "detail": "Dviejų serijų anotacijose minimos ir suktybės, ir nemokami saldainiai.",
+        "urls": [
+          "https://tv.apple.com/us/episode/dont-rain-on-my-ed--once-bitten-twice-ed/umc.cmc.1umxza1o63rk3hrbkg2d4hbaf?showId=umc.cmc.5imsslt5fsjw0makm7vsgrbn3"
+        ]
+      }
+    },
+    {
+      "id": "r3-q07",
+      "kind": "choice",
+      "topic": "Vinilo greitis",
+      "difficulty": "hard",
+      "seconds": 40,
+      "question": "Ta pati plokštelė, ta pati frazė. Pirmąkart leidžiame 33⅓ aps./min. Kas pakeista antrąkart?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Greitis sumažintas iki 16⅔"
+        },
+        {
+          "id": "b",
+          "text": "Greitis pakeltas iki 45"
+        },
+        {
+          "id": "c",
+          "text": "Padidintas tik garsumas"
+        },
+        {
+          "id": "d",
+          "text": "Sukeisti garso kanalai"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Frazė sutrumpėjo, garsai paaukštėjo. 45 padalijus iš 33⅓ gauname 1,35 – tiek kartų pagreitinome tą patį įrašą.",
+      "media": "m27.wav",
+      "verification": {
+        "type": "source",
+        "detail": "Sukurta garsų seka atkuriama 1 ir 1,35 karto greičiu. Gamintojo instrukcija patvirtina abu greičius.",
+        "urls": [
+          "https://docs.audio-technica.com/all/AT-LP2022-UM-EN.pdf#page=21"
+        ]
+      }
+    },
+    {
+      "id": "r3-q08",
+      "kind": "choice",
+      "topic": "Retušavimas",
+      "difficulty": "medium",
+      "seconds": 45,
+      "question": "Retušuodami žiemos atviruką vieną daiktą ištrynėme, bet palikome jo atspindį. Kas dingo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eglė"
+        },
+        {
+          "id": "b",
+          "text": "Mėnulis"
+        },
+        {
+          "id": "c",
+          "text": "Valtis"
+        },
+        {
+          "id": "d",
+          "text": "Žibintas"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Vandenyje vis dar matyti raudonas valties dugnas. Štai originalus atvirukas, kol dar niekas neprisilietė prie trintuko.",
+      "media": "m28.png",
+      "reveal": "m28r.png",
+      "verification": {
+        "type": "derivation",
+        "detail": "Abiejuose vaizduose vandens atspindys tas pats. Pirmame variante praleistas tik virš vandens esantis valties sluoksnis."
+      }
+    },
+    {
+      "id": "r3-q09",
+      "kind": "choice",
+      "topic": "Naktinė gatvė",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Pastatai ryškūs, o važiuojančių automobilių žibintai virto linijomis. Kuris derinys geriausiai atkurtų efektą vienu kadru?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trikojis ir ilgas išlaikymas"
+        },
+        {
+          "id": "b",
+          "text": "Blykstė ir trumpas išlaikymas"
+        },
+        {
+          "id": "c",
+          "text": "Sekimas kamera ir priartinimas"
+        },
+        {
+          "id": "d",
+          "text": "Atvira diafragma ir 1/2000 s"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Kol užraktas atviras, jutiklis renka šviesą. Pastatai lieka vietoje, o judantys žibintai spėja nubrėžti savo kelią.",
+      "media": "m29.webp",
+      "verification": {
+        "type": "source",
+        "detail": "„Nikon“ apie judesius fiksuojantį ilgą išlaikymą. Nuotraukos autorius Peng LIU.",
+        "urls": [
+          "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/the-joy-of-long-exposure-photography",
+          "https://commons.wikimedia.org/wiki/File:Long_exposure_of_urban_cityscape_at_night.jpg"
+        ]
+      }
+    },
+    {
+      "id": "r3-q10",
+      "kind": "choice",
+      "topic": "Ginklas iš garso",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Išklausyk garsinį rebusą. Kuriame iš šių klasikinių žaidimų toks gyvūnas buvo sprogstamasis ginklas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Age of Empires II“"
+        },
+        {
+          "id": "b",
+          "text": "„Zoo Tycoon“"
+        },
+        {
+          "id": "c",
+          "text": "„The Sims“"
+        },
+        {
+          "id": "d",
+          "text": "„Worms“"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "„Worms“ arsenale tilpo ir sprogstanti avis. Pirmas žingsnis – paleisti ją bėgti, antras – pasitraukti iš kelio.",
+      "media": "m30.wav",
+      "verification": {
+        "type": "source",
+        "detail": "Kūrėjo „Team17“ aprašas mini sprogstančias avis. Garsas specialiai sukurtas šiam žaidimui.",
+        "urls": [
+          "https://www.team17.com/games/worms-original"
+        ]
+      }
+    }
+  ]
+}

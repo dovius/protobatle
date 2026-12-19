@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12 -10 604 127">
+<defs>
+ <linearGradient id="top" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#fff"/><stop offset=".5" stop-color="#dcf0ff"/><stop offset="1" stop-color="#fafcff"/></linearGradient>
+ <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#c2fbff"/><stop offset=".47" stop-color="#65faff"/><stop offset=".49" stop-color="#14ccff"/><stop offset="1" stop-color="#2ff0f6"/></linearGradient>
+ <path id="o" d="M8 0H39L47 8V56L39 64H8L0 56V8ZM16 14V50H31V14Z"/>
+ <path id="t" d="M0 0H45V15H31V64H14V15H0Z"/>
+ <g id="proto" fill-rule="evenodd">
+  <path d="M0 64V0H39L47 8V36L39 44H17V64ZM17 14V30H31V14Z"/>
+  <path transform="translate(52)" d="M0 64V0H39L47 8V33L39 41L50 64H31L21 43H17V64ZM17 14V29H31V14Z"/>
+  <use xlink:href="#o" x="106"/><use xlink:href="#t" x="157"/><use xlink:href="#o" x="206"/>
+ </g>
+ <g id="betlas" fill-rule="evenodd">
+  <path transform="translate(259)" d="M0 64V0H39L46 7V25L40 31L48 39V56L40 64ZM16 13V25H30V13ZM16 38V51H31V38Z"/>
+  <path transform="translate(312)" d="M0 0H43V14H16V25H39V38H16V50H44V64H0Z"/>
+  <use xlink:href="#t" x="360"/>
+  <path transform="translate(410)" d="M0 0H17V49H40V64H0Z"/>
+  <path transform="translate(453)" d="M0 64L14 0H39L54 64H36L34 52H19L17 64ZM21 38H31L26 12Z"/>
+  <path transform="translate(511)" d="M0 56V43H16V50H31V39H9L0 30V8L8 0H39L47 8V21H31V14H16V25H38L47 34V56L39 64H8Z"/>
+ </g>
+ <g id="head"><use xlink:href="#proto"/><use xlink:href="#betlas"/></g>
+</defs>
+<g transform="translate(16 4) skewX(-10)" stroke-linejoin="round">
+ <use xlink:href="#head" y="12" stroke="#070f3e" stroke-width="14" fill="#0c1a68"/>
+ <use xlink:href="#head" y="6" stroke="#070f3e" stroke-width="14" fill="#183abb"/>
+ <use xlink:href="#head" stroke="#070f3e" stroke-width="14" fill="#173daf"/>
+ <use xlink:href="#head" y="6" fill="#3c74e6"/>
+ <use xlink:href="#proto" fill="url(#top)" stroke="white" stroke-width=".8"/>
+ <use xlink:href="#betlas" fill="url(#ice)" stroke="#9dffff" stroke-width=".7"/>
+</g>
+<g transform="translate(439 69) rotate(-5) skewX(-9)">
+ <rect x="1" y="5" width="126" height="43" rx="8" fill="#071446" stroke="#071446" stroke-width="7"/>
+ <rect width="126" height="43" rx="8" fill="#b9fa3e" stroke="#071446" stroke-width="7"/>
+ <path d="M7 5H119" stroke="#ecffad" stroke-width="4" stroke-linecap="round"/>
+ <path d="M13 32h7M29 13h21m-21 0v19h21M29 22h17M58 12l23 20m0-20L58 32M90 13h22M90 13v19h22M90 22h18" stroke="#091548" stroke-width="6" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+*
+!package*.json
+!src/
+!scripts/
+!migrations/
+!content/
+content/*
+!content/kaledos-2026/
+**/.DS_Store

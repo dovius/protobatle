@@ -1,0 +1,371 @@
+{
+  "id": "r2",
+  "title": "Išjunk torrentus, man lagina!",
+  "questions": [
+    {
+      "id": "r2-q01",
+      "kind": "choice",
+      "topic": "Oniukas",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Draugo gimtadienis. „One.lt“ nuperki jam virtualų lipduką. Kur kurį laiką matysis tavo dovana?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jo laiškų paraše"
+        },
+        {
+          "id": "b",
+          "text": "Jo draugų sąraše"
+        },
+        {
+          "id": "c",
+          "text": "Ant jo nuotraukos"
+        },
+        {
+          "id": "d",
+          "text": "Naršyklės antraštėje"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Ant nuotraukos galėjai užklijuoti dovaną net nesusitikęs. Įdomu, kiek tortų šiandien tilptų ant vienos asmenukės?",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Delfi“ technologijų straipsnyje primenama, kur buvo rodoma laikina dovana.",
+        "urls": [
+          "https://www.delfi.lt/mokslas/login/2000-uju-interneto-lyderiai-onelt-ir-draugaslt-koks-ju-likimas-siandien-92716141"
+        ]
+      }
+    },
+    {
+      "id": "r2-q02",
+      "kind": "choice",
+      "topic": "Pokalbių kanalas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "2006-ieji. Skamba „Basshunter“ kūrinys „Boten Anna“. Kuo pasakotojas dainos pradžioje laiko Anną?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IRC kanalo botu"
+        },
+        {
+          "id": "b",
+          "text": "Slapta pokalbių moderatore"
+        },
+        {
+          "id": "c",
+          "text": "Kompiuteriniu virusu"
+        },
+        {
+          "id": "d",
+          "text": "Klaidas taisančia programa"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Jam atrodo, kad kanale tvarką prižiūri programa. Vėliau paaiškėja, kad Anna yra žmogus.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Aftonbladet“ interviu pats atlikėjas paaiškina, kad dainuoja apie pokalbių kanalą prižiūrinčią programą. Antrasis šaltinis patikslina IRC ir siužeto posūkį.",
+        "urls": [
+          "https://www.aftonbladet.se/nojesbladet/musik/a/QlMVvV/det-blev-andrade-planer",
+          "https://en.wikipedia.org/wiki/Boten_Anna"
+        ]
+      }
+    },
+    {
+      "id": "r2-q03",
+      "kind": "choice",
+      "topic": "Zebra ir filmai",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Per „Zebra“ iš „Linkomanijos“ parsisiuntei 700 MB filmą. Kurią laikmeną jis beveik tiksliai užpildys, jei įrašysi kaip failą?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vienpusį DVD-R"
+        },
+        {
+          "id": "b",
+          "text": "74 min. CD-R"
+        },
+        {
+          "id": "c",
+          "text": "Mažąjį 8 cm DVD-R"
+        },
+        {
+          "id": "d",
+          "text": "80 min. CD-R"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Ant dėžutės rašydavo 80 min. muzikos arba 700 MB duomenų. Jei filmą įrašai kaip failą, gali sutalpinti ir dvi valandas kino.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Verbatim“ 80 minučių CD-R laikmenos nurodyta duomenų talpa.",
+        "urls": [
+          "https://www.verbatim.com/en/cd/products/97488-cd-r-80min-700mb-52x-50pk-wrap"
+        ]
+      }
+    },
+    {
+      "id": "r2-q04",
+      "kind": "choice",
+      "topic": "Žaidimų klubas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "„Counter-Strike 1.6“ serveryje po „de_dust2“ užkrauna „cs_office“. Kokia dabar pagrindinė specialiųjų pajėgų užduotis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apginti du sprogmens taškus"
+        },
+        {
+          "id": "b",
+          "text": "Išlydėti VIP iki išėjimo"
+        },
+        {
+          "id": "c",
+          "text": "Išgelbėti įkaitus"
+        },
+        {
+          "id": "d",
+          "text": "Nugabenti sprogmenį į bazę"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Užuomina buvo prieš pabraukimo brūkšnį. „cs_“ žymi įkaitų gelbėjimą, „de_“ – sprogmens nukenksminimą.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "PC žaidimo žemėlapių klasifikacijoje nurodytos abi konkrečios misijos.",
+        "urls": [
+          "https://cs16.mgame.gg/guides/maps",
+          "https://www.cswarzone.com/cs-1-6-maps/"
+        ]
+      }
+    },
+    {
+      "id": "r2-q05",
+      "kind": "choice",
+      "topic": "Prie krosnies",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "„RuneScape“ kuprinėje liko po vieną vario ir alavo rūdos gabalą. Koks luitas išeis iš krosnies?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bronzos"
+        },
+        {
+          "id": "b",
+          "text": "Žalvario"
+        },
+        {
+          "id": "c",
+          "text": "Plieno"
+        },
+        {
+          "id": "d",
+          "text": "Geležies"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Žaidimo receptas sutampa su klasikiniu lydiniu. Bronzai tinka varis su alavu, o žalvariui prireiktų cinko.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Old School RuneScape“ receptas – viena copper ore ir viena tin ore.",
+        "urls": [
+          "https://oldschool.runescape.wiki/w/Bronze_bar"
+        ]
+      }
+    },
+    {
+      "id": "r2-q06",
+      "kind": "choice",
+      "topic": "Mygtukinės „Nokia“ DJ",
+      "difficulty": "medium",
+      "seconds": 45,
+      "question": "2007-ieji. Senos „Nokia“ T9 išjungtas. Draugas surinko pirmas tris atlikėjo ar grupės raides. Kurią dainą renkasi?",
+      "clue": "555 444 66",
+      "options": [
+        {
+          "id": "a",
+          "text": "Limp Bizkit – Rollin’"
+        },
+        {
+          "id": "b",
+          "text": "Linkin Park – In the End"
+        },
+        {
+          "id": "c",
+          "text": "Lionel Richie – All Night Long"
+        },
+        {
+          "id": "d",
+          "text": "Lily Allen – Smile"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "555 duoda L, 444 – I, 66 – N. Iš visų keturių tik „Linkin Park“ prasideda LIN.",
+      "media": null,
+      "reveal": "m16r.png",
+      "verification": {
+        "type": "source",
+        "detail": "Įprastas raidžių rinkimas kartojant mygtuką. 5 – JKL, 4 – GHI, 6 – MNO. Renkama lotyniška abėcėle.",
+        "urls": [
+          "https://e-gain.s3.amazonaws.com/external/content/Devices/Nokia%206300/Nokia_6300_UG.pdf#page=32"
+        ]
+      }
+    },
+    {
+      "id": "r2-q07",
+      "kind": "choice",
+      "topic": "Naujas grotuvo rūbas",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "Dukart spusteli failą „ledas.wsz“. Pasikeičia grotuvo, ekvalaizerio ir grojaraščio išvaizda. Ką ką tik papuošei?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„RealPlayer“"
+        },
+        {
+          "id": "b",
+          "text": "„Windows Media Player“"
+        },
+        {
+          "id": "c",
+          "text": "„iTunes“"
+        },
+        {
+          "id": "d",
+          "text": "„Winamp“"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "WSZ buvo klasikinio „Winamp“ apvalkalo failas. To paties grotuvo modernesnėms temoms tiko jau WAL.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Oficiali „Winamp“ pagalba išvardija WSZ, WAL ir jų paskirtis.",
+        "urls": [
+          "https://support.winamp.com/winamp-desktop-player-for-windows"
+        ]
+      }
+    },
+    {
+      "id": "r2-q08",
+      "kind": "choice",
+      "topic": "Po pamokų",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Įsijungi „Fox Kids“, bet po kanalo pervadinimo ekrano kampe jau kitas užrašas. Koks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Jetix“"
+        },
+        {
+          "id": "b",
+          "text": "„Boomerang“"
+        },
+        {
+          "id": "c",
+          "text": "„Cartoon Network“"
+        },
+        {
+          "id": "d",
+          "text": "„Nickelodeon“"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Europoje „Jetix“ pradėjo nuo atskirų laidų blokų. Vėliau naujas vardas atiteko visam kanalui.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Pranešimai apie „Fox Kids“ Europos kanalų pervadinimą ir perėjimo etapus.",
+        "urls": [
+          "https://www.digitalspy.com/tv/a12962/fox-kids-to-be-rebranded-as-jetix/",
+          "https://www.telecompaper.com/nieuws/fox-kids-gaat-nieuwe-naam-gebruiken--611383"
+        ]
+      }
+    },
+    {
+      "id": "r2-q09",
+      "kind": "choice",
+      "topic": "Piniginė prieš eurą",
+      "difficulty": "hard",
+      "seconds": 45,
+      "question": "„Čili picoje“ trise išleidot 34,53 Lt. Kiek tai būtų eurų visiems kartu pagal oficialų keitimo kursą, suapvalinus iki cento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9,90 €"
+        },
+        {
+          "id": "b",
+          "text": "10,01 €"
+        },
+        {
+          "id": "c",
+          "text": "10,00 €"
+        },
+        {
+          "id": "d",
+          "text": "10,10 €"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Vienas euras kainavo 3,4528 Lt. Už dešimt eurų išeina 34,528 Lt – suapvalinus kaip tik mūsų sąskaita.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "34,53 / 3,4528 = 10,000579… Eur. Sąskaita hipotetinė, kursą patvirtina Lietuvos bankas.",
+        "urls": [
+          "https://www.lb.lt/lt/renginiai/lietuva-priimta-i-euro-zona-nuo-2015-metu-sausio-1-dienos-salies-valiuta-euras"
+        ]
+      }
+    },
+    {
+      "id": "r2-q10",
+      "kind": "choice",
+      "topic": "Šeimos videokasetei",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kodėl tėtis, nufilmavęs Kalėdas, galėjo tyčia išlaužti mažą plastikinį liežuvėlį VHS kasetės nugarėlėje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kad juosta nebesusisuktų"
+        },
+        {
+          "id": "b",
+          "text": "Kad netyčia neužrašytų ant viršaus"
+        },
+        {
+          "id": "c",
+          "text": "Kad grotuvas ją pats atsuktų"
+        },
+        {
+          "id": "d",
+          "text": "Kad tilptų ilgesnis įrašas"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tuščia anga grotuvui pranešdavo, kad kasetėje įrašinėti draudžiama. Paprasta mechaninė apsauga nuo šeimos archyvo praradimo.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Kanados konservavimo institutas paaiškina apsaugos nuo įrašymo liežuvėlio paskirtį.",
+        "urls": [
+          "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html"
+        ]
+      }
+    }
+  ]
+}

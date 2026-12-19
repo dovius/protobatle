@@ -1,0 +1,36 @@
+name: protobetlas
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      ADMIN_SECRET: ${ADMIN_SECRET:?Paleisk npm run setup}
+      BACKUP_KEY: ${BACKUP_KEY:?Paleisk npm run setup}
+      PUBLIC_URL: ${PUBLIC_URL:-https://protobetlas.vild.lt}
+    volumes:
+      - data:/app/data
+      - media:/app/media
+      - backups:/app/backups
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-https://protobetlas.vild.lt}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  data:
+  media:
+  backups:
+  caddy-data:
+  caddy-config:

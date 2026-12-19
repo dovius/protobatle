@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS packages (
+  version TEXT PRIMARY KEY, created TEXT NOT NULL, payload TEXT NOT NULL
+) STRICT;
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
+CREATE TABLE IF NOT EXISTS games (
+  id TEXT PRIMARY KEY, seq INTEGER NOT NULL, state TEXT NOT NULL,
+  updated INTEGER NOT NULL, checkpoint INTEGER NOT NULL
+) STRICT;
+CREATE TABLE IF NOT EXISTS game_events (
+  gameId TEXT NOT NULL REFERENCES games(id), seq INTEGER NOT NULL, eventId TEXT NOT NULL,
+  commandId TEXT NOT NULL, at TEXT NOT NULL, type TEXT NOT NULL, role TEXT NOT NULL,
+  actorId TEXT NOT NULL, playerId TEXT, teamId TEXT, roundId TEXT, questionId TEXT, attemptId TEXT,
+  schema INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (gameId,seq),
+  UNIQUE (gameId,commandId), UNIQUE (gameId,eventId)
+) STRICT;
+CREATE TRIGGER IF NOT EXISTS no_event_update BEFORE UPDATE ON game_events
+BEGIN SELECT RAISE(ABORT,'Įvykių keisti negalima'); END;
+CREATE TRIGGER IF NOT EXISTS no_event_delete BEFORE DELETE ON game_events
+BEGIN SELECT RAISE(ABORT,'Įvykių šalinti negalima'); END;
+CREATE TABLE IF NOT EXISTS snapshots (
+  gameId TEXT NOT NULL REFERENCES games(id), seq INTEGER NOT NULL,
+  state TEXT NOT NULL, PRIMARY KEY (gameId,seq)
+) STRICT;
+PRAGMA user_version=1;

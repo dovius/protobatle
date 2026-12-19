@@ -1,0 +1,167 @@
+[
+  {
+    "id": "ats-1",
+    "kind": "choice",
+    "topic": "Kūčiukų dubuo",
+    "difficulty": "medium",
+    "seconds": 45,
+    "question": "Krepšelyje yra 4 raudoni, 5 mėlyni ir 6 auksiniai žaisliukai. Kiek mažiausiai traukti nežiūrint, kad tikrai turėtum du tos pačios spalvos?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "5"
+      },
+      {
+        "id": "d",
+        "text": "7"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Pirmi trys gali būti skirtingų spalvų. Ketvirtam žaisliukui naujos spalvos nebelieka.",
+    "media": null,
+    "verification": {
+      "type": "derivation",
+      "detail": "Trijų spalvų po vieną galima ištraukti be poros. Ketvirtuoju spalva būtinai pakartojama."
+    }
+  },
+  {
+    "id": "ats-2",
+    "kind": "choice",
+    "topic": "Kaitri girlianda",
+    "difficulty": "medium",
+    "seconds": 35,
+    "question": "Girliandos lempučių spalvos kartojasi taip – raudona, žalia, mėlyna, balta. Pirma raudona. Kokios spalvos bus 2026-oji?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Balta"
+      },
+      {
+        "id": "b",
+        "text": "Mėlyna"
+      },
+      {
+        "id": "c",
+        "text": "Raudona"
+      },
+      {
+        "id": "d",
+        "text": "Žalia"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Po 506 pilnų ketvertų lieka dvi lemputės. Antroji visada žalia.",
+    "media": null,
+    "verification": {
+      "type": "derivation",
+      "detail": "2026 = 506 × 4 + 2."
+    }
+  },
+  {
+    "id": "ats-3",
+    "kind": "choice",
+    "topic": "Du nykštukai",
+    "difficulty": "medium",
+    "seconds": 35,
+    "question": "Vienas nykštukas dovaną supakuoja per 4 min., kitas – per 6 min. Abu pradeda kartu ir dirba atskirai, kiekvienas pastoviu tempu. Kiek dovanų supakuos per 12 min.?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Vienas spėja supakuoti tris, o kitas dvi. Kartu – penkios.",
+    "media": null,
+    "verification": {
+      "type": "derivation",
+      "detail": "12/4 + 12/6 = 3 + 2 = 5."
+    }
+  },
+  {
+    "id": "ats-4",
+    "kind": "choice",
+    "topic": "Svečiai",
+    "difficulty": "hard",
+    "seconds": 60,
+    "question": "Per vakarą visi svečiai pasisveikina tarpusavyje po vieną kartą. Suskaičiuoti 28 rankų paspaudimai. Kiek svečių?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Aštuoni žmonės paspaudžia po septynias rankas. Kad to paties paspaudimo neįskaitytume dukart, 56 dalijame iš dviejų.",
+    "media": null,
+    "verification": {
+      "type": "derivation",
+      "detail": "Vienintelis teigiamas sveikas lygties N(N−1)/2=28 sprendinys yra 8."
+    }
+  },
+  {
+    "id": "ats-5",
+    "kind": "choice",
+    "topic": "Senos kainos",
+    "difficulty": "medium",
+    "seconds": 45,
+    "question": "Žaidimas su dėžute kainuoja 11 Lt. Pats žaidimas kainuoja 10 Lt daugiau už dėžutę. Kiek kainuoja dėžutė?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 Lt"
+      },
+      {
+        "id": "b",
+        "text": "50 ct"
+      },
+      {
+        "id": "c",
+        "text": "1,50 Lt"
+      },
+      {
+        "id": "d",
+        "text": "10 ct"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Žaidimas kainuoja 10,50 Lt, dėžutė – 50 centų. Skirtumas lygiai dešimt litų.",
+    "media": null,
+    "verification": {
+      "type": "derivation",
+      "detail": "2x + 10 = 11. x = 0,50 Lt."
+    }
+  }
+]

@@ -1,0 +1,372 @@
+{
+  "id": "r4",
+  "title": "Kur, po velnių, mes esam?",
+  "questions": [
+    {
+      "id": "r4-q01",
+      "kind": "choice",
+      "topic": "Itališkas rytas",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Romos kavinėje prie espreso matai dvi kainas. Pasirenki pigesnę „al banco“. Kur gersi kavą?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lauko terasoje"
+        },
+        {
+          "id": "b",
+          "text": "Stovėdamas prie baro"
+        },
+        {
+          "id": "c",
+          "text": "Prie staliuko salėje"
+        },
+        {
+          "id": "d",
+          "text": "Išsineši popieriniame puodelyje"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "„Al banco“ reiškia prie baro, „al tavolo“ – prie staliuko. Kartais kėdė kainuoja beveik tiek pat, kiek kava.",
+      "media": "m31.png",
+      "verification": {
+        "type": "source",
+        "detail": "Italijos kavinių aptarnavimo ir kainų skirtumas.",
+        "urls": [
+          "https://www.thelocal.it/20230703/aperol-and-aperitivo-a-guide-to-visiting-bars-and-cafes-in-italy"
+        ]
+      }
+    },
+    {
+      "id": "r4-q02",
+      "kind": "choice",
+      "topic": "Miestas su stogu",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "Lyja, bet skėčio beveik nereikia. Kuriame Italijos mieste portikų yra apie 62 km, o dalį jų saugo UNESCO?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Genujoje"
+        },
+        {
+          "id": "b",
+          "text": "Florencijoje"
+        },
+        {
+          "id": "c",
+          "text": "Bolonijoje"
+        },
+        {
+          "id": "d",
+          "text": "Veronoje"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Bolonijos šaligatvius dengia ištisos arkų eilės. Į pasaulio paveldo sąrašą įtraukta dvylika portikų grupių.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "UNESCO nurodo bendrą portikų ilgį ir 12 reprezentatyvių grupių.",
+        "urls": [
+          "https://whc.unesco.org/en/list/1650"
+        ]
+      }
+    },
+    {
+      "id": "r4-q03",
+      "kind": "choice",
+      "topic": "Namas dykumoje",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Irano Jazdo stogai nusėti bokšteliais su angomis iš kelių pusių. Kam skirtas šis bokštelis, jei apačioje nėra židinio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vėdinti ir vėsinti patalpas"
+        },
+        {
+          "id": "b",
+          "text": "Kaupti lietaus vandenį"
+        },
+        {
+          "id": "c",
+          "text": "Apšviesti rūsį"
+        },
+        {
+          "id": "d",
+          "text": "Sustiprinti kvietimo maldai garsą"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Bokštas gaudo vėją ir nukreipia orą į namo vidų. Skersvėjis čia kruopščiai suplanuotas.",
+      "media": "m33.png",
+      "verification": {
+        "type": "source",
+        "detail": "UNESCO istorinio Jazdo aprašas patvirtina vėjo gaudyklių vaidmenį palaikant mikroklimatą.",
+        "urls": [
+          "https://whc.unesco.org/en/list/1544"
+        ]
+      }
+    },
+    {
+      "id": "r4-q04",
+      "kind": "choice",
+      "topic": "Nesilaiko vertikaliai",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Turistai jį „prilaiko“ rankomis. O kam iš tikrųjų buvo pastatytas šis bokštas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Laivams rodyti kelią"
+        },
+        {
+          "id": "b",
+          "text": "Stebėti miestą nuo sienos"
+        },
+        {
+          "id": "c",
+          "text": "Miesto laikrodžiui laikyti"
+        },
+        {
+          "id": "d",
+          "text": "Katedros varpams sukabinti"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Pasviręs Pizos bokštas – atskirai stovinti katedros varpinė. Įsižiūrėk į pačią viršutinę arkų eilę.",
+      "media": "m34.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Bokšto valdytojas nurodo, kad tai campanile, ir aprašo varpų aukštą.",
+        "urls": [
+          "https://www.opapisa.it/wp-content/uploads/2024/07/Scheda_informativa_Campanile_V01.pdf#page=6",
+          "https://commons.wikimedia.org/wiki/File:Leaning_Tower_of_Pisa,_2023.jpg"
+        ]
+      }
+    },
+    {
+      "id": "r4-q05",
+      "kind": "choice",
+      "topic": "Skrydis virš Lietuvos",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kurio Lietuvos ežero saloje stovi ši pilis? Pažiūrėk, kur veda pėsčiųjų tiltas.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Asvejos"
+        },
+        {
+          "id": "b",
+          "text": "Lukos"
+        },
+        {
+          "id": "c",
+          "text": "Galvės"
+        },
+        {
+          "id": "d",
+          "text": "Totoriškių"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Tiltas veda į Trakų salos pilį. Trakus supa keli ežerai, o ši sala yra Galvėje.",
+      "media": "m35.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Tadam aeronuotrauka ir Trakų informacijos centro nurodyta pilies vieta.",
+        "urls": [
+          "https://commons.wikimedia.org/wiki/File:AerialPhotoOfTrakaiCastle.jpg",
+          "https://www.trakai-visit.lt/traku-salos-pilis/"
+        ]
+      }
+    },
+    {
+      "id": "r4-q06",
+      "kind": "choice",
+      "topic": "Keista pakrantė",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Astronautas Timas Kopra užfiksavo keistas įlankos „šukas“. Prie kurio miesto jos supiltos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dubajaus"
+        },
+        {
+          "id": "b",
+          "text": "Dohos"
+        },
+        {
+          "id": "c",
+          "text": "Manamos"
+        },
+        {
+          "id": "d",
+          "text": "Abu Dabio"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Tai palmės lapai, tik iš smėlio. Platesniame kadre matyti visas Džumeiros palmės kamienas ir išorinis bangolaužis.",
+      "media": "m36.webp",
+      "reveal": "m36r.webp",
+      "verification": {
+        "type": "source",
+        "detail": "NASA ISS047-E-002413. Tim Kopra identifikavo objektą kaip Palm Jumeirah Dubajuje.",
+        "urls": [
+          "https://commons.wikimedia.org/wiki/File:ISS-47_Palm_Jumeirah,_Dubai.jpg",
+          "https://commons.wikimedia.org/wiki/File:Dubai_from_NASA_ASTER_2010-02-08_lrg.jpg"
+        ]
+      }
+    },
+    {
+      "id": "r4-q07",
+      "kind": "choice",
+      "topic": "Du ančiukai",
+      "difficulty": "medium",
+      "seconds": 45,
+      "question": "Vienas guminis ančiukas plaukia Nerimi nuo Vilniaus, kitas Šventąja nuo Ukmergės. Abu plaukia pasroviui. Ties kuriuo miestu jų keliai pirmąkart susijungia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kaunu"
+        },
+        {
+          "id": "b",
+          "text": "Kėdainiais"
+        },
+        {
+          "id": "c",
+          "text": "Jurbarku"
+        },
+        {
+          "id": "d",
+          "text": "Jonava"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Šventoji įteka į Nerį maždaug 4 km į šiaurės rytus nuo Jonavos. Kauną ančiukai jau pasiektų ta pačia upe.",
+      "media": null,
+      "reveal": "m37r.png",
+      "verification": {
+        "type": "source",
+        "detail": "VLE nurodo Ukmergę prie Šventosios, Vilnių prie Neries ir santakos vietą Jonavos atžvilgiu.",
+        "urls": [
+          "https://www.vle.lt/straipsnis/%C5%A0ventoji/",
+          "https://www.vle.lt/Straipsnis/neris/"
+        ]
+      }
+    },
+    {
+      "id": "r4-q08",
+      "kind": "choice",
+      "topic": "Ryte po vakarėlio",
+      "difficulty": "hard",
+      "seconds": 45,
+      "question": "Kurioje Vilniaus gatvėje stovime? Pro kavinių terasas žvelgiame į šiaurę, Neries ir aukštų biurų link.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vokiečių gatvėje"
+        },
+        {
+          "id": "b",
+          "text": "Vilniaus gatvėje"
+        },
+        {
+          "id": "c",
+          "text": "Pilies gatvėje"
+        },
+        {
+          "id": "d",
+          "text": "Trakų gatvėje"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tai Vilniaus gatvė. Už senamiesčio namų tolumoje matyti dešiniojo Neries kranto aukštybiniai pastatai.",
+      "media": "m38.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Raf24~commonswiki nuotraukos vieta įvardyta originalo aprašyme. Patikrinti matomi gatvės orientyrai.",
+        "urls": [
+          "https://commons.wikimedia.org/wiki/File:Vilniaus_gatv%C4%97,_Vilnius.jpg"
+        ]
+      }
+    },
+    {
+      "id": "r4-q09",
+      "kind": "choice",
+      "topic": "Mažoji Prancūzija",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "Iš Kanados Niufaundlendo išplauki laivu. Už maždaug 25 km – jau Prancūzijos teritorija. Kaip tai įmanoma?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ten yra prancūzų karinė bazė"
+        },
+        {
+          "id": "b",
+          "text": "Kanada nuomoja krantą Prancūzijai"
+        },
+        {
+          "id": "c",
+          "text": "Šalia yra Prancūzijos salos"
+        },
+        {
+          "id": "d",
+          "text": "Iki Bretanės veda trumpas sąsiauris"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Sen Pjeras ir Mikelonas – Prancūzijos užjūrio valda prie pat Kanados. Paryžius nuo ten gerokai toliau.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Kanados vyriausybės pranešime įvardijamas valdos statusas ir apytikslis atstumas nuo pakrantės.",
+        "urls": [
+          "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/06/canada-strengthens-borders-while-supporting-economic-and-tourism-ties-with-saint-pierre-et-miquelon0.html"
+        ]
+      }
+    },
+    {
+      "id": "r4-q10",
+      "kind": "choice",
+      "topic": "Dveji Naujieji",
+      "difficulty": "medium",
+      "seconds": 40,
+      "question": "Kuria kryptimi po vidurnakčio pėsčiomis perėjus sieną tarp dviejų kaimyninių miestų galima po valandos dar kartą sutikti Naujuosius?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Iš Švedijos į Suomiją"
+        },
+        {
+          "id": "b",
+          "text": "Iš Suomijos į Švediją"
+        },
+        {
+          "id": "c",
+          "text": "Iš Latvijos į Estiją"
+        },
+        {
+          "id": "d",
+          "text": "Iš Lietuvos į Latviją"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Kai Suomijos pusėje jau sausio pirmoji, Haparandoje Švedijoje dar tik 23 valanda. Iš Tornio į kitą šventę galima nueiti pėsčiomis.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Visit Finland“ aprašytas bendras Tornio ir Haparandos renginys. Pirma vidurnaktis Suomijoje, po valandos Švedijoje.",
+        "urls": [
+          "https://www.visitfinland.com/en/product/f8e40295-bff9-49c3-90e4-b25dad722882/happy-new-twice-new-years-celebration-accross-the-border/"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112">
+<defs>
+<linearGradient id="d" x2=".95" y2=".7"><stop stop-color="#2695e8"/><stop offset=".22" stop-color="#ffffff"/><stop offset=".45" stop-color="#aee4fa"/><stop offset=".59" stop-color="#beacff"/><stop offset=".9" stop-color="#4ab7f8"/><stop offset="1" stop-color="#859ce7"/></linearGradient>
+<mask id="m"><rect width="112" height="112" fill="white"/><circle cx="56" cy="56" r="8" fill="black"/></mask>
+</defs>
+<g mask="url(#m)">
+<circle cx="56" cy="59" r="51" fill="#0d1b60" stroke="#0a1445" stroke-width="4"/>
+<circle cx="56" cy="56" r="51" fill="url(#d)" stroke="#0a1445" stroke-width="4"/>
+<path d="M56 56L21 23A48 48 0 0 1 36 12Z M56 56L90 91A48 48 0 0 1 75 100Z" fill="#fff"/>
+<path d="M56 56L36 12L43 10ZM56 56L75 100L66 102Z" fill="#eaff3a"/>
+<path d="M56 56L43 10L50 8ZM56 56L66 102L58 104Z" fill="#ff8abb"/>
+<path d="M56 56L12 75L8 64ZM56 56L101 36L104 47Z" fill="#51fcee"/>
+<circle cx="56" cy="56" r="47" fill="none" stroke="#fff" stroke-width="1.7"/>
+<circle cx="56" cy="56" r="18" fill="#adcefa" stroke="#396bca" stroke-width="2"/>
+<circle cx="56" cy="56" r="10" stroke="white" stroke-width="3" fill="#132360"/>
+</g>
+</svg>

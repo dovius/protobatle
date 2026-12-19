@@ -1,0 +1,371 @@
+{
+  "id": "r1",
+  "title": "Palauk, čia rimtai?",
+  "questions": [
+    {
+      "id": "r1-q01",
+      "kind": "choice",
+      "topic": "Šuns uoslė",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Belfaste keturi šunys uostė žmonių prakaito ir iškvėpto oro mėginius. Ką jie atskyrė per šį bandymą?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kas ką tik pabudo"
+        },
+        {
+          "id": "b",
+          "text": "Kas ką tik patyrė stresą"
+        },
+        {
+          "id": "c",
+          "text": "Kas žiūrėjo komediją"
+        },
+        {
+          "id": "d",
+          "text": "Kas klausėsi muzikos"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Žmonės mintinai skaičiavo spaudžiami laiko. Šunys atskyrė to paties žmogaus kvapą prieš užduotį ir po jos.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Wilson ir kt. (2022). Keturi šunys atskyrė ramybės ir streso mėginius dvigubai aklame bandyme.",
+        "urls": [
+          "https://doi.org/10.1371/journal.pone.0274143"
+        ]
+      }
+    },
+    {
+      "id": "r1-q02",
+      "kind": "choice",
+      "topic": "Kačių dėžės",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kokią netikrą „dėžę“ per bandymą katės rinkosi taip pat dažnai kaip ant grindų pažymėtą kvadratą?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paveikslą su dėžės nuotrauka"
+        },
+        {
+          "id": "b",
+          "text": "Šviesa apibrėžtą plotą"
+        },
+        {
+          "id": "c",
+          "text": "Kartoninės dėžės šešėlį"
+        },
+        {
+          "id": "d",
+          "text": "Kvadratą vien iš keturių kampų"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Į vidų atsuktos keturių skritulių išpjovos sukuria kvadrato iliuziją. Ar ir jūs matote kraštines, kurių niekas nenubrėžė?",
+      "media": null,
+      "reveal": "m02r.png",
+      "verification": {
+        "type": "source",
+        "detail": "Smith ir kt. (2021). Namuose lyginti tikro, menamo ir kontrolinio kontūrų pasirinkimai. Maža imtis, nekalbėti apie visas kates.",
+        "urls": [
+          "https://www.sciencedirect.com/science/article/pii/S0168159121001258"
+        ]
+      }
+    },
+    {
+      "id": "r1-q03",
+      "kind": "choice",
+      "topic": "Pirmoji kalba",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kuo vidutiniškai skyrėsi prancūzų ir vokiečių naujagimių verksmas viename 60 kūdikių tyrime?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Melodijos kryptimi"
+        },
+        {
+          "id": "b",
+          "text": "Ašarų kiekiu"
+        },
+        {
+          "id": "c",
+          "text": "Pauzių tarp įkvėpimų skaičiumi"
+        },
+        {
+          "id": "d",
+          "text": "Pirmo verksmo trukme"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Prancūzų naujagimių verksmo melodija dažniau kilo, vokiečių – leidosi. Kalbos ritmą girdime dar iki gimimo.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Mampe ir kt. lygino 30 prancūzų ir 30 vokiečių naujagimių verksmo melodijos kontūrus.",
+        "urls": [
+          "https://pubmed.ncbi.nlm.nih.gov/19896378/"
+        ]
+      }
+    },
+    {
+      "id": "r1-q04",
+      "kind": "choice",
+      "topic": "Futbolas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Futbolininkas taisyklingai įmeta kamuolį iš už šoninės linijos tiesiai į savo vartus. Niekas jo nelietė. Kas toliau?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Įvartis varžovams"
+        },
+        {
+          "id": "b",
+          "text": "Pakartotinis įmetimas"
+        },
+        {
+          "id": "c",
+          "text": "Varžovai kelia kampinį"
+        },
+        {
+          "id": "d",
+          "text": "Smūgis nuo vartų"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Iš užribio rankomis tiesiogiai įmušti negalima. Į savus vartus – kampinis, į varžovų – smūgis nuo vartų.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "IFAB 15 taisyklė. Tiesiogiai po įmetimo kamuoliui patekus į metančiojo vartus skiriamas kampinis.",
+        "urls": [
+          "https://www.theifab.com/laws/2025-26/the-throw-in/"
+        ]
+      }
+    },
+    {
+      "id": "r1-q05",
+      "kind": "choice",
+      "topic": "Pamesta olimpinė rungtis",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Už kurią mokyklos sporto šventės rungtį 1920 m. Antverpene iš tikro dalijo olimpinius medalius?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bėgimą maišuose"
+        },
+        {
+          "id": "b",
+          "text": "Virvės traukimą"
+        },
+        {
+          "id": "c",
+          "text": "Estafetę su kiaušiniu"
+        },
+        {
+          "id": "d",
+          "text": "Šuolius per virvutę"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Antverpene britai laimėjo visus šešis traukimus ir pasiėmė auksą. Tai buvo paskutinės šios rungties olimpinės žaidynės.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Olympedia“ pateikia Antverpeno 1920 m. turnyro rezultatus, vietą ir sporto šakos olimpinę istoriją nuo 1900 metų.",
+        "urls": [
+          "https://www.olympedia.org/editions/7/sports/TOW",
+          "https://www.olympedia.org/results/21134"
+        ]
+      }
+    },
+    {
+      "id": "r1-q06",
+      "kind": "choice",
+      "topic": "Kamera bendradarbiams",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Ką 1991 m. Kembridžo informatikai stebėjo kamera, kad nereikėtų be reikalo lipti laiptais?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eilę prie kopijavimo aparato"
+        },
+        {
+          "id": "b",
+          "text": "Laisvą kompiuterį"
+        },
+        {
+          "id": "c",
+          "text": "Siuntinių lentyną"
+        },
+        {
+          "id": "d",
+          "text": "Kavos puodą"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Kavos vaizdas iš pradžių keliavo tik vietiniu tinklu. Interneto naršytojams jis atsivėrė 1993 m.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Kameros kūrėjo Quentino Stafford-Fraserio istorija ir chronologija.",
+        "urls": [
+          "https://www.cl.cam.ac.uk/coffee/qsf/coffee.html",
+          "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html"
+        ]
+      }
+    },
+    {
+      "id": "r1-q07",
+      "kind": "choice",
+      "topic": "Žaliasis kodas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Kokiuose japoniškuose leidiniuose dizaineris Simonas Whiteley ieškojo medžiagos žaliems „Matricos“ ženklams?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kulinarijos knygose"
+        },
+        {
+          "id": "b",
+          "text": "Telefono abonentų knygose"
+        },
+        {
+          "id": "c",
+          "text": "Geležinkelių tvarkaraščiuose"
+        },
+        {
+          "id": "d",
+          "text": "Kompiuterių žurnaluose"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Dizaineriui po ranka pasitaikė žmonos receptų knygos. Taip prie skaitmeninio lietaus prisidėjo ir sušiai.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Whiteley pasakojimas apie įkvėpimo šaltinį. Tai nereiškia, kad ekrane galima perskaityti visą receptą.",
+        "urls": [
+          "https://www.syfy.com/syfy-wire/the-matrix-green-code-language-came-from-a-cookbook"
+        ]
+      }
+    },
+    {
+      "id": "r1-q08",
+      "kind": "choice",
+      "topic": "Batas ant palangės",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Islandijoje vaikai prieš Kalėdas ant palangės palieka batą. Ką, pasak tradicijos, jame gali rasti išdykęs vaikas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Silkės uodegą"
+        },
+        {
+          "id": "b",
+          "text": "Lavos gabalėlį"
+        },
+        {
+          "id": "c",
+          "text": "Bulvę"
+        },
+        {
+          "id": "d",
+          "text": "Avies vilnos kuokštą"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Į svečius paeiliui leidžiasi trylika kalėdinių išdaigininkų. Jie neša dovanėlių, o kartais praverčia ir bulvių maišas.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Oficialus Islandijos turizmo puslapis aprašo batus ant palangės, trylika atėjūnų ir bulves.",
+        "urls": [
+          "https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/"
+        ]
+      }
+    },
+    {
+      "id": "r1-q09",
+      "kind": "choice",
+      "topic": "Kalėdos VNO",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "2019 m. Vilniaus oro uostas eglę sudėjo iš keleivių paliktų neleistinų daiktų. Iš ko padarė žvaigždę viršūnėje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Iš manikiūro žirklučių"
+        },
+        {
+          "id": "b",
+          "text": "Iš sūrio peilių"
+        },
+        {
+          "id": "c",
+          "text": "Iš daugiafunkcių replių"
+        },
+        {
+          "id": "d",
+          "text": "Iš metalinių dildžių"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Eglėje tilpo ir žirklės, ir žiebtuvėliai. O žvaigždės spinduliais tapo į skirtingas puses nukreipti sūrio peiliai.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Dviejų leidinių aprašymai atskiria žvaigždei naudotus sūrio peilius nuo kitų eglės daiktų.",
+        "urls": [
+          "https://travelweekly.com.au/this-airport-christmas-tree-is-made-entirely-from-weapons-and-batteries/",
+          "https://www.lbc.co.uk/article/airport-creates-christmas-tree-confiscated-knives-DWydmW_2/"
+        ]
+      }
+    },
+    {
+      "id": "r1-q10",
+      "kind": "choice",
+      "topic": "Arčiau Saulės",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Trys tiesos apie dvi artimiausias Saulei planetas. Kuris teiginys išgalvotas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Venera karštesnė už Merkurijų"
+        },
+        {
+          "id": "b",
+          "text": "Merkurijus arčiausiai Saulės"
+        },
+        {
+          "id": "c",
+          "text": "Venera apsisuka lėčiau nei apskrieja Saulę"
+        },
+        {
+          "id": "d",
+          "text": "Merkurijus turi du palydovus"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Merkurijus neturi nė vieno mėnulio. Venera aplink savo ašį apsisuka per 243 Žemės paras, o metus užbaigia per 225.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "NASA duomenys apie eiliškumą, temperatūrą, palydovus ir Veneros sukimosi bei orbitos periodus.",
+        "urls": [
+          "https://science.nasa.gov/venus/venus-facts/",
+          "https://science.nasa.gov/mercury/facts/"
+        ]
+      }
+    }
+  ]
+}

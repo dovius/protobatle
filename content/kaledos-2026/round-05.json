@@ -1,0 +1,352 @@
+{
+  "id": "r5",
+  "title": "Na, techniškai…",
+  "questions": [
+    {
+      "id": "r5-q01",
+      "kind": "choice",
+      "topic": "Tesėjo laivas",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Pakeista kiekviena Tesėjo laivo lenta. Iš senųjų lentų surenkamas antras laivas. Apie ką ginčijamės klausdami, kuris iš jų tikras?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kam priklauso senosios lentos"
+        },
+        {
+          "id": "b",
+          "text": "Kaip nustatyti laivo vertę"
+        },
+        {
+          "id": "c",
+          "text": "Kas laikytinas jo autoriumi"
+        },
+        {
+          "id": "d",
+          "text": "Kas lemia daikto tapatybę"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Vienas laivas išsaugojo kelionės istoriją, kitas – medžiagą. Štai kodėl net du laivai gali pretenduoti į vieną vardą.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Stanfordo filosofijos enciklopedijos Tesėjo laivo paradoksas ir tapatybės per laiką problema.",
+        "urls": [
+          "https://plato.stanford.edu/entries/identity-relative/"
+        ]
+      }
+    },
+    {
+      "id": "r5-q02",
+      "kind": "choice",
+      "topic": "Wi-Fi detektyvas",
+      "difficulty": "medium",
+      "seconds": 45,
+      "question": "„Jei siunčiuosi filmą, visiems lagina. Dabar visiems lagina, vadinasi, siunčiuosi filmą.“ Ko trūksta tokiai išvadai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kad ryšys lėtėja tik dėl mano filmo"
+        },
+        {
+          "id": "b",
+          "text": "Kad failas dar neparsiųstas"
+        },
+        {
+          "id": "c",
+          "text": "Kad visi prisijungę per „Wi-Fi“"
+        },
+        {
+          "id": "d",
+          "text": "Kad lėtumas prasidėjo tą pačią minutę"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Pasekmė neįrodo vienos konkrečios priežasties. Galbūt kažkas kitas kaip tik daro viso telefono nuotraukų kopiją.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Kontrpavyzdys – niekas nesiunčia filmo, bet tinklas lėtas dėl kitos priežasties. Pirmas teiginys tada gali būti teisingas, o išvada klaidinga."
+      }
+    },
+    {
+      "id": "r5-q03",
+      "kind": "choice",
+      "topic": "AI ar realybė?",
+      "difficulty": "medium",
+      "seconds": 45,
+      "question": "Du vaizdai iš skirtingų šaltinių. Kuriuos iš jų sugeneravo vaizdų modelis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Abu"
+        },
+        {
+          "id": "b",
+          "text": "Tik dešinįjį"
+        },
+        {
+          "id": "c",
+          "text": "Tik kairįjį"
+        },
+        {
+          "id": "d",
+          "text": "Nė vieno"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Kairėje – 2019 m. nufotografuotas šuo iš „Wikimedia Commons“. Dešinėje – šiam klausimui pagal tekstą sugeneruotas kadras.",
+      "media": "m43.webp",
+      "reveal": "m43r.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Apurv013, 2019-11-29, originalas paskelbtas 2020-01-01. Kito vaizdo užklausa, failas ir SHA-256 saugomi content/provenance.",
+        "urls": [
+          "https://commons.wikimedia.org/wiki/File:Golden_Retriever_(Pet_Dog).jpg"
+        ]
+      }
+    },
+    {
+      "id": "r5-q04",
+      "kind": "choice",
+      "topic": "Dronas rūke",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Vienas drono jutiklis matuoja tik atstumą tiesiai priešais. Prieš sekundę rodė 8 m, dabar 5 m. Ką tikrai žinome?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dronas nuskrido 3 m"
+        },
+        {
+          "id": "b",
+          "text": "Kliūtis pajudėjo link drono"
+        },
+        {
+          "id": "c",
+          "text": "Išmatuotas atstumas sumažėjo 3 m"
+        },
+        {
+          "id": "d",
+          "text": "Po 5 s dronas atsitrenks"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Gal pajudėjo dronas, gal kliūtis, o gal pasisukome į kitą sieną. Teturime dviejų rodmenų skirtumą.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Skirtumas 8 − 5 = 3 m. Abu rodmenis galime gauti ir su nejudančiu dronu, ir su nejudančia kliūtimi."
+      }
+    },
+    {
+      "id": "r5-q05",
+      "kind": "choice",
+      "topic": "255 monetos",
+      "difficulty": "medium",
+      "seconds": 45,
+      "question": "Žaidėjas turėjo 255 monetas. Paima vieną ir mato 0. Kuri skaitiklio taisyklė duos būtent tokį rezultatą?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 bitai be ženklo, skaičiuojama ratu"
+        },
+        {
+          "id": "b",
+          "text": "8 bitai be ženklo, ties 255 sustojama"
+        },
+        {
+          "id": "c",
+          "text": "16 bitų be ženklo, skaičiuojama ratu"
+        },
+        {
+          "id": "d",
+          "text": "8 bitai be ženklo, viršijus ribą – klaida"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Aštuoni bitai duoda 256 būsenas, nuo 0 iki 255. Skaičiuojant ratu lieka dalybos iš 256 liekana – šįkart nulis.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "C# unchecked((byte)(255 + 1)) == 0. Paaiškinama konkreti uždaro ciklo aritmetika, ne savavališkas bet kurios kalbos perpildymas.",
+        "urls": [
+          "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/checked-and-unchecked"
+        ]
+      }
+    },
+    {
+      "id": "r5-q06",
+      "kind": "choice",
+      "topic": "Du kauliukai",
+      "difficulty": "hard",
+      "seconds": 60,
+      "question": "Meti du sąžiningus nepriklausomus šešiasienius kauliukus. Žinai tik tiek, kad bent vienas rodo 6. Kokia tikimybė, kad abu rodo 6?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 iš 6"
+        },
+        {
+          "id": "b",
+          "text": "1 iš 12"
+        },
+        {
+          "id": "c",
+          "text": "1 iš 36"
+        },
+        {
+          "id": "d",
+          "text": "1 iš 11"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Šeši atvejai su pirmu šešetu ir šeši su antru. Dvigubą šešetą suskaičiavome dukart, todėl lieka 11 vienodai tikėtinų porų.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Vienodai tikėtinos 36 sutvarkytos poros. Pagal sąlygą atrenkamos visos poros, kuriose bent vienas šešetas. Lieka 36 − 25 = 11, tik viena (6,6)."
+      }
+    },
+    {
+      "id": "r5-q07",
+      "kind": "choice",
+      "topic": "Trys dėžės",
+      "difficulty": "hard",
+      "seconds": 60,
+      "question": "Vienoje dėžėje tik obuoliai, kitoje tik kriaušės, trečioje – mišinys. Visos etiketės klaidingos. Iš kurios dėžės ištraukus vieną vaisių paaiškės visų turinys?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Iš pažymėtos „Obuoliai“"
+        },
+        {
+          "id": "b",
+          "text": "Iš pažymėtos „Mišinys“"
+        },
+        {
+          "id": "c",
+          "text": "Iš pažymėtos „Kriaušės“"
+        },
+        {
+          "id": "d",
+          "text": "Tiks bet kuri dėžė"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "„Mišinys“ tikrai nėra mišinys. Vienas vaisius atskleis visą dėžę, o kitas dvi sudėliosi žinodamas, kad ir jų etiketės meluoja.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Po vieną kiekvienos rūšies dėžę. Jei iš „Mišinio“ ištrauki obuolį, „Kriaušėse“ turi būti mišinys, o „Obuoliuose“ kriaušės. Kitas atvejis simetriškas."
+      }
+    },
+    {
+      "id": "r5-q08",
+      "kind": "choice",
+      "topic": "Laiko juosta",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Kas iš šių keturių įvykių nutiko pirmiausia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Japonijoje pradėta prekiauti „PlayStation“"
+        },
+        {
+          "id": "b",
+          "text": "Įregistruota „Google Inc.“"
+        },
+        {
+          "id": "c",
+          "text": "CERN pradėjo veikti pirmas žiniatinklio serveris"
+        },
+        {
+          "id": "d",
+          "text": "Pristatytas pirmasis „iPod“"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "CERN serveris veikė 1990 m. pabaigoje. „PlayStation“ pasirodė 1994 m., „Google Inc.“ – 1998 m., „iPod“ – 2001 m.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Visur lyginamas nurodytas įvykis, o ne idėjos, prototipo ar vėlesnio masinio paplitimo data.",
+        "urls": [
+          "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+          "https://www.sony.com/en/SonyInfo/IR/library/ar/ar_sony_1995.pdf#page=22",
+          "https://blog.google/company-news/inside-google/company-announcements/marking-20ish-years-google/",
+          "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
+        ]
+      }
+    },
+    {
+      "id": "r5-q09",
+      "kind": "choice",
+      "topic": "Laikrodis muša",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Laikrodis muša vienodais tarpais. Nuo pirmo iki šešto dūžio pradžios praeina 5 s. Kiek praeis nuo pirmo iki dvylikto pradžios?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 s"
+        },
+        {
+          "id": "b",
+          "text": "12 s"
+        },
+        {
+          "id": "c",
+          "text": "15 s"
+        },
+        {
+          "id": "d",
+          "text": "11 s"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Šešis dūžius skiria penki tarpai po sekundę. Dvylikai dūžių reikia vienuolikos tarpų. Dabar jau galima kelti taures.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Pirmo dūžio pradžia 0 s, kito – 1 s. Dvylikto pradžia (12 − 1) × 1 s."
+      }
+    },
+    {
+      "id": "r5-q10",
+      "kind": "gifts",
+      "topic": "Slaptas Kalėdų Senelis",
+      "difficulty": "medium",
+      "seconds": 60,
+      "question": "Šįvakar mūsų yra 15. Kiekvienas įteikia vieną dovaną kitam dalyviui ir gauna lygiai vieną. Sau dovanoti negalima. Kiek daugiausia gali būti porų, kuriose abu dovanoja vienas kitam?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Šešios poros ir vienas trijų žmonių ratas. Septynios poros paliktų vieną žmogų be dovanotojo.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Lyginiam N porų yra N/2, nelyginiam (N−3)/2. Generatorius rezultatą papildomai tikrina dinaminiu visų galimų ciklų ilgių skaidymu."
+      }
+    }
+  ]
+}
