@@ -2,15 +2,17 @@ import './validation.ts'
 import { createRoot } from 'react-dom/client'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, KeyRound, LockKeyhole, Monitor, ShieldCheck, UserRound, Users } from 'lucide-react'
-import { api, Logo, message, role, Scene, uuid, Window } from './common.tsx'
-import type { Send, View } from '../shared/model.ts'
+import { api, FamilyTitle, Logo, message, role, Scene, uuid, Window } from './common.tsx'
+import { familyId, type Send, type View } from '../shared/model.ts'
 import { Player } from './Player.tsx'
 import { TV } from './TV.tsx'
 import { Admin } from './Admin.tsx'
 import './main.css'
+import './family.css'
 
-type Visitor={status:'join'|'pair'|'login'|'claim',pin?:string,demo?:boolean}
+type Visitor={status:'join'|'pair'|'login'|'claim',pin?:string,demo?:boolean,packId?:string}
 function Entry({visitor,reload}:{visitor:Visitor,reload:()=>void}) {
+  const family=visitor.packId===familyId
   const [claim,setClaim]=useState(false)
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
@@ -36,11 +38,11 @@ function Entry({visitor,reload}:{visitor:Visitor,reload:()=>void}) {
     }catch(e){setError(message(e))}
     finally{setBusy(false)}
   }
-  return <main className="entry">
+  return <main className={family?'entry family':'entry'}>
     <Scene festive/>
     <div className="entry-stack">
       <header className="branding">
-        <Logo/><div className="edition"><i/>✦ KALĖDOS 2026 ✦<i/></div>
+        <Logo/>{family?<FamilyTitle/>:<div className="edition"><i/>✦ KALĖDOS 2026 ✦<i/></div>}
       </header>
       <div className="panel-wrap">
         <img className="disc" alt="" src="/art/disc.svg"/>
@@ -51,7 +53,8 @@ function Entry({visitor,reload}:{visitor:Visitor,reload:()=>void}) {
           {error&&<div role="alert" className="error">{error}</div>}
           <button disabled={busy}>Atšaukti prašymą</button></form>:
         <form className="form" noValidate onSubmit={submit}>
-          {player&&<><label>Slapyvardis<div className="input-icon"><UserRound/><input required name="name" minLength={2} maxLength={18} placeholder={claim?'Ankstesnis slapyvardis':'Kaip tave vadinti?'} autoComplete="nickname" autoCapitalize="words"/></div></label>
+          {player&&<>{family&&!claim&&<p>Dalijatės telefonu? Užtenka vieno slapyvardžio. Balsuosite kartu.</p>}
+          <label>Slapyvardis<div className="input-icon"><UserRound/><input required name="name" minLength={2} maxLength={18} placeholder={claim?'Ankstesnis slapyvardis':'Kaip tave vadinti?'} autoComplete="nickname" autoCapitalize="words"/></div></label>
           <label>Partijos kodas<div className="input-icon"><KeyRound/><input className="code-input" required name="code" value={code}
             onChange={e=>setCode(e.target.value.replace(/\D/g,'').slice(0,6))} pattern="[0-9]{6}" maxLength={6} inputMode="numeric" autoComplete="off" placeholder="000000"/></div></label></>}
           {pairing&&<><p>Administratoriaus lange spausk „Susieti TV“. Įvesk ten rodomą vienkartinį kodą.</p>

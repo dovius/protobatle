@@ -1,0 +1,373 @@
+{
+  "id": "sk26-t2",
+  "title": "Užsuksim tik penkioms minutėms",
+  "intro": "Trys miestai, vienas stalas. Vietiniams leidžiama tartis su svečiais.",
+  "conversation": "Kas pas jus pirmas pasiūlo važiuoti namo ir dar pusvalandį stovi tarpdury?",
+  "questions": [
+    {
+      "id": "sk26-11",
+      "kind": "choice",
+      "topic": "Kupiškio marios",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Kupiškio mariose viena sala vadinama Uošvės Liežuviu. Kaip vadinama kita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marčios Kantrybė"
+        },
+        {
+          "id": "b",
+          "text": "Uošvio Sostas"
+        },
+        {
+          "id": "c",
+          "text": "Žento Slėptuvė"
+        },
+        {
+          "id": "d",
+          "text": "Svainio Ramybė"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Uošvės Liežuvis ir Žento Slėptuvė. Abu pavadinimai tikri. Šeimos geografija.",
+      "media": "sk11.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Kupiškio turizmo informacijos centro maršrute išvardytos Uošvės Liežuvio ir Žento Slėptuvės salos. Iliustracija nėra žemėlapis.",
+        "urls": [
+          "https://www.infokupiskis.lt/marsrutai/pesciuju-marsrutas-10000-zingsniu-gamtos-ir-kulturos-takais/kupiskio-marios/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-12",
+      "kind": "choice",
+      "topic": "Kava Vilniuje",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Vilniuje sėdi prie to paties staliuko, o pro langą lėtai praslenka visas miestas. Kur geri kavą?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Televizijos bokšte"
+        },
+        {
+          "id": "b",
+          "text": "Katedros varpinėje"
+        },
+        {
+          "id": "c",
+          "text": "Gedimino pilies bokšte"
+        },
+        {
+          "id": "d",
+          "text": "Rotušėje"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "TV bokšto „Paukščių take“ sukasi platforma su staliukais.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Oficialus Vilniaus televizijos bokšto puslapis pristato atnaujinto „Paukščių tako“ besisukančią platformą ir miesto panoramą.",
+        "urls": [
+          "https://tvbokstas.lt/pauksciu-tako-restoranas/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-13",
+      "kind": "choice",
+      "topic": "Ukmergės balandžiai",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kuri grupė dainoje „Zombiai“ apdainavo Ukmergės balandžius?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Foje“"
+        },
+        {
+          "id": "b",
+          "text": "„Rondo“"
+        },
+        {
+          "id": "c",
+          "text": "„Hiperbolė“"
+        },
+        {
+          "id": "d",
+          "text": "„Antis“"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Dainavo „Antis“. O Ukmergėje dabar yra net dainuojančių balandžių skulptūrų maršrutas.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Ukmergės turizmo informacijos puslapis susieja „Anties“ dainą „Zombiai“ su miesto balandžių skulptūromis ir jų maršrutu.",
+        "urls": [
+          "https://visitukmerge.lt/atrask-ukmerge/dainuojantys-ukmerges-balandziai/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-14",
+      "kind": "choice",
+      "topic": "Miesto vardas",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Miestą išduoda pats pavadinimas. Kuri upė davė vardą Kupiškiui?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kruoja"
+        },
+        {
+          "id": "b",
+          "text": "Kupa"
+        },
+        {
+          "id": "c",
+          "text": "Kupstė"
+        },
+        {
+          "id": "d",
+          "text": "Kulpė"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Kupiškis įsikūręs ten, kur Kupa susitinka su Lėveniu.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Kupiškio turizmo informacijos centras nurodo miesto vardo kilmę iš Kupos upės pavadinimo ir padėtį Lėvens bei Kupos santakoje.",
+        "urls": [
+          "https://www.infokupiskis.lt/puslapiai/apie-kupiski/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-15",
+      "kind": "choice",
+      "topic": "Vilniaus gatvėse",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Vilniuje kadaise važinėjo „konkė“. Kas ją traukė miesto gatvėmis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Garvežiukas"
+        },
+        {
+          "id": "b",
+          "text": "Po gatve nutiestas lynas"
+        },
+        {
+          "id": "c",
+          "text": "Elektrinis vilkikas"
+        },
+        {
+          "id": "d",
+          "text": "Arkliai"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "„Konkė“ buvo arklinis tramvajus. Pirmoji linija Vilniuje atidaryta 1893 metais.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "JUDU viešojo transporto istorijoje aprašyta 1893 m. vasarą atidaryta pirmoji arklinio tramvajaus linija.",
+        "urls": [
+          "https://judu.lt/darnus-judumas-vilniuje/duomenys-judumo-planui/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-16",
+      "kind": "choice",
+      "topic": "Gimtadienio dovana",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Artėjant Antano Smetonos 60-mečiui nutarta jam šį tą padovanoti gimtajame Ukmergės krašte. Ką?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Motorinę valtį"
+        },
+        {
+          "id": "b",
+          "text": "Kino teatrą"
+        },
+        {
+          "id": "c",
+          "text": "Ūkį"
+        },
+        {
+          "id": "d",
+          "text": "Geležinkelio vagoną"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Už surinktas lėšas nupirkta žemės būsimam Užugirio dvarui. O mes jau buvom nupirkę kojines.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Ukmergės turizmo informacijos puslapyje aprašytas 1934 m. sumanymas jubiliejaus proga padovanoti ūkį ir žemės pirkimas.",
+        "urls": [
+          "https://visitukmerge.lt/atrask-ukmerge/prezidento-antano-smetonos-dvaras/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-17",
+      "kind": "choice",
+      "topic": "Kupiškėnai scenoje",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Kupiškėnai su šia švente scenoje apkeliavo Lietuvą, Latviją ir Lenkiją. Ką jie vaidino?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vestuves"
+        },
+        {
+          "id": "b",
+          "text": "Krikštynas"
+        },
+        {
+          "id": "c",
+          "text": "Įkurtuves"
+        },
+        {
+          "id": "d",
+          "text": "Pabaigtuves"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Legendiniame spektaklyje „Senovinės kupiškėnų vestuvės“ atgijo vietos papročiai.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Muziejaus puslapis tiesiogiai neatsivėrė. Jo paieškos ištrauka ir Kupiškio viešosios bibliotekos renginio aprašas patvirtina spektaklio pavadinimą, papročius bei gastroles visose trijose šalyse.",
+        "urls": [
+          "https://www.lndm.lt/parodos/lietuvos-nacionalinio-dailes-muziejaus-kuriniai-parodoje-gyvoji-tradicija-tapusi-spektakliu-senovines-kupiskenu-vestuves-kupiskyje/",
+          "https://www.kupiskiovb.lt/renginiai/prisimineme-senovines-kupiskenu-vestuves/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-18",
+      "kind": "choice",
+      "topic": "Užupio taisyklės",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Pagal Vilniaus Užupio Respublikos konstituciją katė neprivalo mylėti šeimininko. Bet ką privalo padaryti sunkią minutę?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Užleisti fotelį"
+        },
+        {
+          "id": "b",
+          "text": "Jam padėti"
+        },
+        {
+          "id": "c",
+          "text": "Parnešti pelę"
+        },
+        {
+          "id": "d",
+          "text": "Nustoti kniaukti"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tai parašyta 13 straipsnyje. Ar katė su juo susipažino, nežinoma.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Užupio Respublikos konstitucijos 13 straipsnyje įrašyta katės pareiga padėti šeimininkui sunkią minutę.",
+        "urls": [
+          "https://uzupiorespublika.com/respublika/konstitucija/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-19",
+      "kind": "choice",
+      "topic": "Prie žibinto",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "Ukmergės Vienuolyno gatvėje prie žibinto įsitaisęs akmeninis šuo. Kokio kepinio vardą jis gavo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Batono"
+        },
+        {
+          "id": "b",
+          "text": "Meduolio"
+        },
+        {
+          "id": "c",
+          "text": "Kekso"
+        },
+        {
+          "id": "d",
+          "text": "Šakočio"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Tai Keksas. Pasak legendos, paglosčius jam nosį, jis įsimena žmogaus kvapą ir jį saugo.",
+      "media": "sk19.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Ukmergės turizmo informacijos puslapyje aprašytas granitinis šuo Keksas, jo vieta Vienuolyno gatvėje prie žibinto ir legenda.",
+        "urls": [
+          "https://visitukmerge.lt/atrask-ukmerge/skulptura-suo-keksas/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-20",
+      "kind": "choice",
+      "topic": "Snaigės kelionė",
+      "difficulty": "hard",
+      "seconds": 50,
+      "question": "Snaigė įkrito į upę ir ištirpo. Kur ji turėjo įkristi, kad vanduo pasroviui nukeliautų į Latviją?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vilniuje, į Nerį"
+        },
+        {
+          "id": "b",
+          "text": "Ukmergėje, į Šventąją"
+        },
+        {
+          "id": "c",
+          "text": "Visuose trijuose miestuose"
+        },
+        {
+          "id": "d",
+          "text": "Kupiškyje, į Lėvenį"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Lėvuo įteka į Mūšą, ši Latvijoje susijungia su Nemunėliu ir virsta Lielupe. Kitos dvi upės priklauso Nemuno baseinui.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "VLE straipsniai patvirtina, kad Lėvuo teka pro Kupiškį į Mūšą. Latvijoje Mūša su Nemunėliu sudaro Lielupę. Ukmergės Šventoji įteka į Nerį, o Neris – į Nemuną.",
+        "urls": [
+          "https://www.vle.lt/straipsnis/levuo/",
+          "https://www.vle.lt/straipsnis/musa-1/",
+          "https://www.vle.lt/straipsnis/lielupe/",
+          "https://www.vle.lt/straipsnis/sventoji/",
+          "https://www.vle.lt/Straipsnis/neris/"
+        ]
+      }
+    }
+  ]
+}

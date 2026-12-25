@@ -21,7 +21,7 @@ export function view(s:Store,viewer:Actor,presence:Presence,url:string):View {
     const d=show?a.decisions[t.id]:null
     const name=role!=='admin'&&g.phase==='showcase'&&t.index>g.showcase?'Komanda '+(t.index+1):t.name
     const ready=g.crests[t.id]&&(role==='admin'||g.phase!=='showcase'||t.index<=g.showcase)
-    const position=rank(g.teams,t.score)
+    const position=rank(g.teams,t)
     return {
       id:t.id,index:t.index,name,captain:role==='admin'?t.captain:roster?.captain??t.captain,
       members:role==='admin'?t.members:members, score:t.score,rank:position,roundScore:t.score-t.startScore,
@@ -50,7 +50,8 @@ export function view(s:Store,viewer:Actor,presence:Presence,url:string):View {
   }
   const now=Date.now()
   return {
-    gameId:g.id,seq:s.seq,now,role,phase:g.phase,cycle:g.cycle,open:g.open,code:g.code,url,
+    gameId:g.id,seq:s.seq,now,role,phase:g.phase,cycle:g.cycle,open:g.open,code:g.code,url,packId:g.packId,
+    intro:g.phase==='round'?round.intro:undefined,conversation:g.phase==='break'?round.conversation:undefined,
     demo:!!g.demo,rehearsal:g.rehearsal,paused:g.paused,remaining:g.remaining,deadline:g.deadline,automatic:g.automatic,
     waiting:g.waiting,settings:g.settings,teams,people,round:slot.round+1,roundTitle:round.title,
     nextTitle:g.rounds[slot.round+1]?.title,roundCount:g.rounds.length,totalQuestions:g.slots.length,number:slot.number,count:round.count,
@@ -62,7 +63,7 @@ export function view(s:Store,viewer:Actor,presence:Presence,url:string):View {
       drawing:g.phase==='drawing'?g.drawings[me.id]:undefined,
       slots:g.phase==='drawing'?g.teams.find(t=>t.slots.includes(me.id))?.slots:undefined}:{}),
     ...(role==='admin'?{admin:{
-      control:g.control,teamCount:g.teamCount,mediaError:g.mediaError,pending:g.pending.filter(p=>p.expires>now),
+      packs:s.cat.packs(),control:g.control,teamCount:g.teamCount,mediaError:g.mediaError,pending:g.pending.filter(p=>p.expires>now),
       version:g.version,versions:s.cat.versions(),undo:g.undo?.title,reserves:g.reserve.length,canRetry:!!a?.cancelled,
       nextIds:g.demo?[]:g.slots.slice(Math.max(0,g.cursor+(g.phase==='round'?0:1))).map(s=>s.qid)
     }}:{})

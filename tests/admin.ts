@@ -1,6 +1,7 @@
 import type { Download, Page } from 'playwright'
 import assert from 'node:assert/strict'
 import type { Store } from '../src/server/store.ts'
+import { familyId } from '../src/shared/model.ts'
 
 export async function inspectAdmin(admin:Page,s:Store,snap:(page:Page,name:string,full?:boolean)=>Promise<void>,saved:(file:Download)=>Promise<string>) {
   const button=(name:string)=>admin.getByRole('button',{name,exact:true})
@@ -67,9 +68,9 @@ export async function inspectAdmin(admin:Page,s:Store,snap:(page:Page,name:strin
   yes()
   await button('Klausimų redagavimas').click()
   await admin.locator('.editor-grid .tv-question').waitFor()
-  const q=admin.locator('.editor-grid .pad select').nth(1)
+  const q=admin.getByRole('combobox',{name:'Klausimas',exact:true})
   const text=admin.getByRole('textbox',{name:'Formuluotė'})
-  const version=admin.locator('.editor-grid .pad select').first()
+  const version=admin.getByRole('combobox',{name:'Versija',exact:true})
   await q.selectOption('r2-q02')
   await snap(admin,'30-redaktorius-tel',true)
   await admin.setViewportSize({width:1440,height:940})
@@ -127,5 +128,24 @@ export async function inspectAdmin(admin:Page,s:Store,snap:(page:Page,name:strin
   await button('Skelbti pasirinktą versiją').click()
   await admin.getByText('Paskelbta versija '+original.slice(0,10)+'.').waitFor()
   assert.equal(s.cat.current(),original)
+  const packs=admin.getByRole('combobox',{name:'Rinkinys',exact:true})
+  const family=s.cat.current(familyId)
+  await packs.selectOption(familyId)
+  await admin.locator('.preview.family').waitFor()
+  assert.equal(await version.inputValue(),family)
+  assert.equal(await version.locator('option').count(),1)
+  assert.equal(await q.locator('option').count(),33)
+  await q.selectOption('sk26-30')
+  await admin.locator('.preview.family .answer-media img').waitFor()
+  await text.fill((await text.inputValue())+' Patikra.')
+  yes()
+  await button('Skelbti pakeitimus').click()
+  await admin.getByText(/Paskelbta versija/).waitFor()
+  assert.notEqual(s.cat.current(familyId),family)
+  assert.equal(s.cat.current(),original)
+  assert.equal(s.game.version,original)
+  await packs.selectOption('')
+  await admin.locator('.preview.family').waitFor({state:'hidden'})
+  assert.equal(await version.inputValue(),original)
   console.log('Valdymas, žurnalas, archyvo atkūrimas, redaktorius, medija, stilius ir versijos OK')
 }

@@ -96,7 +96,7 @@ export class Store {
     return {state:JSON.parse(String(row.state)) as Game,seq:Number(row.seq),checkpoint:Number(row.checkpoint)}
   }
   list() {
-    return this.db.prepare("SELECT id,seq,updated,json_extract(state,'$.code') code,json_extract(state,'$.phase') phase,json_extract(state,'$.rehearsal') rehearsal,json_extract(state,'$.demo') demo FROM games ORDER BY updated DESC").all()
+    return this.db.prepare("SELECT id,seq,updated,json_extract(state,'$.code') code,json_extract(state,'$.phase') phase,json_extract(state,'$.rehearsal') rehearsal,json_extract(state,'$.demo') demo,json_extract(state,'$.packId') packId FROM games ORDER BY updated DESC").all()
   }
   events(gameId=this.game.id,after=0) {
     return this.db.prepare('SELECT * FROM game_events WHERE gameId=? AND seq>? ORDER BY seq').all(gameId,after).map(decode)
@@ -159,8 +159,8 @@ export class Store {
     if(this.game&&!inLobby(this.game.phase)&&this.game.phase!=='final'&&!this.game.paused)
       this.run(command(this.game,'switch'),server)
   }
-  create(who:Actor,bots=0,commandId=id(),demoVersion?:string) {
-    const game=createGame(this.cat,bots,demoVersion)
+  create(who:Actor,bots=0,commandId=id(),demoVersion?:string,packId?:string) {
+    const game=createGame(this.cat,bots,demoVersion,packId)
     this.stopCurrent()
     this.save(game,1,{action:'create',commandId,gameId:game.id},who,{type:game.demo?'demo':bots?'rehearsal':'create'},Date.now())
   }
@@ -230,10 +230,10 @@ export class Store {
     copy.code=code()
     copy.pending=[]
     const now=Date.now(),state=JSON.stringify(copy),seq=events.length+1
-    if(copy.demo&&!this.cat.get('published')) await this.cat.install()
+    if((copy.demo||copy.packId)&&!this.cat.published()) await this.cat.install()
     transaction(this.db,()=>{
       for(const e of packages) this.cat.put(e,copy.demo?'demo':false)
-      if(!this.cat.get('published')) this.cat.set('published',copy.version)
+      if(!copy.demo&&!this.cat.published(copy.packId)) this.cat.publish(copy.version)
       this.db.prepare('INSERT INTO games VALUES (?,?,?,?,?)').run(newId,seq,state,now,now)
       for(const e of events) this.insert(e)
       this.insert({...events[events.length-1],seq,commandId:id(),eventId:id(),type:'restore',actorId:who.id,

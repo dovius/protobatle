@@ -1,6 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import { z } from 'zod'
-import type { Question } from '../shared/content.ts'
+import type { Question, Round } from '../shared/content.ts'
 import { letters, type Drawing, type Letter, type Phase, type Timings } from '../shared/model.ts'
 
 export class RuleError extends Error {}
@@ -24,26 +24,27 @@ export function shuffled<T>(values:T[]):T[] {
 export type Player = { id:string, name:string, seat:number, bot?:boolean }
 export type Roster = { id:string, captain:string, members:string[] }
 export type Team = Roster & {
-  index:number, name:string, chosen:boolean, score:number, startScore:number, startRank:number, slots:string[]
+  index:number, name:string, chosen:boolean, score:number, tiePoints?:number, startScore:number, startRank:number, slots:string[]
 }
 export type Decision = {choice:Letter|null,reason:'nobody'|'majority'|'captain'|'order',decider?:string,points:number,counts:number[]}
 export type Slot = {qid:string, version:string, round:number, number:number}
 export type Attempt = {
   id:string, slot:Slot, q:Question, roster:Roster[], votes:Record<string,Letter>, decisions:Record<string,Decision>,
-  cancelled:boolean, scored:boolean, started:number, leadersBefore:string[], n?:number
+  cancelled:boolean, scored:boolean, started:number, leadersBefore:string[], n?:number, imageShown?:boolean
 }
 export type Game = {
-  id:string, code:string, phase:Phase, cycle:number, control:number, version:string, rehearsal:boolean, demo?:boolean,
+  id:string, code:string, phase:Phase, cycle:number, control:number, version:string, packId?:string, rehearsal:boolean, demo?:boolean,
   open:boolean, automatic:boolean, waiting:boolean, paused:string, deadline:number, remaining:number,
   settings:Timings, people:Player[], teamCount:number, teams:Team[], proposals:Record<string,string>,
   drawings:Record<string,Drawing>, crests:Record<string,string>, crestVersion:number,
   pending:{id:string,person:string,pin:string,expires:number}[],
-  rounds:{title:string,count:number,id:string}[], slots:Slot[], reserve:Slot[], cursor:number,
+  rounds:(Omit<Round,'questions'>&{count:number})[], slots:Slot[], reserve:Slot[], cursor:number,
   attempt:Attempt|null, showcase:number, tie:string[], mediaReplay:number, mediaError:boolean,
   undo:null|{title:string, change:Partial<Game>}, repeat:boolean
 }
-export const rank = (teams:Team[], score:number) => 1+teams.filter(t=>t.score>score).length
-export const leaders = (teams:Team[]) => teams.filter(t=>rank(teams,t.score)===1).map(t=>t.id)
+export const rank = (teams:Team[], team:Team) => 1+teams.filter(t=>t.score>team.score||
+  t.score===team.score&&(t.tiePoints??0)>(team.tiePoints??0)).length
+export const leaders = (teams:Team[]) => teams.filter(t=>rank(teams,t)===1).map(t=>t.id)
 export const teamOf = (teams:Roster[], pid:string) => teams.find(t=>t.members.includes(pid))
 export function canReplay(g:Game) {
   const q=g.attempt?.q

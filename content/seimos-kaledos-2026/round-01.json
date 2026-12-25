@@ -1,0 +1,365 @@
+{
+  "id": "sk26-t1",
+  "title": "Kas dar silkės?",
+  "intro": "Pradėsim nuo lengvo. Panašiai kaip per Kūčias.",
+  "conversation": "O kaip jūsų namuose vadindavo kūčiukus?",
+  "questions": [
+    {
+      "id": "sk26-01",
+      "kind": "choice",
+      "topic": "Kūčių stalas",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Vieni juos vadina šližikais, kiti prėskučiais, dar kiti parpeliais. Ką beriam į aguonpienį?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Žagarėlius"
+        },
+        {
+          "id": "b",
+          "text": "Kūčiukus"
+        },
+        {
+          "id": "c",
+          "text": "Skrylius"
+        },
+        {
+          "id": "d",
+          "text": "Švilpikus"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Visais trimis vardais Lietuvoje vadinami kūčiukai. O kaip sakydavo jūsų močiutė?",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "LRT apžvalgoje išvardyti visi trys kūčiukų vardai. Muziejininkė Nijolė Adukonienė taip pat mini kelis regioninius variantus.",
+        "urls": [
+          "https://archyvai.lrt.lt/naujienos/laisvalaikis/13/3147246/nuo-puses-delno-dydzio-iki-sokolado-skonio-kaip-keiciasi-lietuviski-kuciukai",
+          "https://www.lrt.lt/naujienos/laisvalaikis/13/2147472/tradiciniu-kuciuku-recepta-pristaciusi-seimininke-tai-ne-tik-maistas-bet-ir-burtu-bei-zaidimu-dalis"
+        ]
+      }
+    },
+    {
+      "id": "sk26-02",
+      "kind": "choice",
+      "topic": "Šventinė žuvis",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kokią žuvį per šventes lietuviai guldo į patalus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stintą"
+        },
+        {
+          "id": "b",
+          "text": "Lydeką"
+        },
+        {
+          "id": "c",
+          "text": "Menkę"
+        },
+        {
+          "id": "d",
+          "text": "Silkę"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Silkė pataluose. Vienintelė prie stalo, kuri jau atsigulė.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "LRT laidos „Beatos virtuvė“ recepto įžangoje minima tradicinė silkė pataluose.",
+        "urls": [
+          "https://www.lrt.lt/naujienos/laisvalaikis/13/1302628/beatos-virtuveje-netradicine-silke-su-burokeliais-grybais-ir-traskiais-duonos-trupiniais"
+        ]
+      }
+    },
+    {
+      "id": "sk26-03",
+      "kind": "choice",
+      "topic": "Skambutis",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Skambinam pasveikinti giminaičių. Po kurio skaitmens šio telefono diskas į vietą grįžta ilgiausiai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Šiame telefone nulis eina po devyneto. Diskas grįždamas siunčia dešimt impulsų.",
+      "media": "sk03.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Harvardo tinklaraštyje lyginama rinkimo trukmė. „Elenco“ telefono sandaros apraše nurodyta, kad nuliui siunčiama dešimt impulsų. Kalbama apie iliustracijoje pavaizduotą skaičių išdėstymą.",
+        "urls": [
+          "https://archive.blogs.harvard.edu/niftyc/archives/411",
+          "https://www.elenco.com/wp-content/uploads/2017/10/AK-700_REV-P_062608-2.pdf#page=7"
+        ]
+      }
+    },
+    {
+      "id": "sk26-04",
+      "kind": "choice",
+      "topic": "Kūčių burtai",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "Per vieną Kūčių būrimą vištai padėdavo grūdų, vandens ir veidrodį. Jei ji žvilgtelėdavo į veidrodį, kokį vyrą pranašaudavo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Darbštuolį"
+        },
+        {
+          "id": "b",
+          "text": "Keliautoją"
+        },
+        {
+          "id": "c",
+          "text": "Puošeivą"
+        },
+        {
+          "id": "d",
+          "text": "Miegalių"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Etnologo Liberto Klimkos aprašytame burte veidrodis reiškė puošeivą. Už jaunikio atranką atsakė višta.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "LRT pokalbyje Libertas Klimka apibūdina būtent šį burtą su trimis daiktais ir paaiškina veidrodžio reikšmę.",
+        "urls": [
+          "https://www.lrt.lt/naujienos/laisvalaikis/13/2780130/kuciu-nakties-burtai-proteviai-spedavo-ateiti-ieskojo-atsakymu-i-rupimus-klausimus"
+        ]
+      }
+    },
+    {
+      "id": "sk26-05",
+      "kind": "choice",
+      "topic": "Kalėdinės dainos",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kasetė su kalėdinėmis dainomis ir pieštukas. Kam pieštuką kišdavome į kasetės ritę?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Garsui pagarsinti"
+        },
+        {
+          "id": "b",
+          "text": "Juostelei persukti"
+        },
+        {
+          "id": "c",
+          "text": "Įrašui ištrinti"
+        },
+        {
+          "id": "d",
+          "text": "Kitai pusei įjungti"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Pieštuku pasukdavai ritę ir juostelė susivyniodavo. Grotuvo net neprireikdavo.",
+      "media": "sk05.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Pirmas PDF tiesiogiai neatsivėrė. Jo 105 puslapio paieškos ištraukoje matomas pieštukas ritėje. Kanados konservavimo instituto techniniame biuletenyje aprašytas juostelės persukimas pieštuku.",
+        "urls": [
+          "https://educacion.ayto-alcaladehenares.es/wp-content/uploads/2022/12/COLECCIONANDO-RECUERDOS-WEB.pdf#page=105",
+          "https://www.canada.ca/content/dam/cci-icc/documents/services/conservation-preservation-publications/technical-bulletins/tb_30-eng.pdf#page=9"
+        ]
+      }
+    },
+    {
+      "id": "sk26-06",
+      "kind": "choice",
+      "topic": "Prie vieno stalo",
+      "difficulty": "medium",
+      "seconds": 45,
+      "question": "Prie stalo sėdi dvi mamos su savo dukromis. Kiek mažiausiai žmonių tam užtenka?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Močiutė, jos dukra ir anūkė. Vidurinė yra ir mama, ir dukra.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Tarp sėdinčiųjų reikia dviejų mamos ir dukros ryšių. Dviese įmanomas tik vienas. Trise vidurinė yra ir vyriausiosios dukra, ir jauniausiosios mama."
+      }
+    },
+    {
+      "id": "sk26-07",
+      "kind": "choice",
+      "topic": "Senieji pinigai",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "Ant 500 talonų dėdė prisimena mešką, o teta – du vilkus. Kas gerai prisimena?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tik dėdė"
+        },
+        {
+          "id": "b",
+          "text": "Tik teta"
+        },
+        {
+          "id": "c",
+          "text": "Nė vienas"
+        },
+        {
+          "id": "d",
+          "text": "Abu"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "1992 m. ant 500 talonų buvo meška, 1993 m. – du vilkai. Šitą ginčą galima baigti taikiai.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Lietuvos banko Pinigų muziejaus sąraše prie 500 nominalo 1992 m. nurodyta meška, 1993 m. – du vilkai.",
+        "urls": [
+          "https://www.pinigumuziejus.lt/lt/naujienos/talonai-ir-gyvunai"
+        ]
+      }
+    },
+    {
+      "id": "sk26-08",
+      "kind": "choice",
+      "topic": "Kūčių naktis",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kodėl, anot senolių, Kūčių naktį net tvarte galėjai išgirsti, ką apie tave galvoja?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prabildavo šienas"
+        },
+        {
+          "id": "b",
+          "text": "Gyvuliai prabildavo"
+        },
+        {
+          "id": "c",
+          "text": "Aidas išduodavo mintis"
+        },
+        {
+          "id": "d",
+          "text": "Sienos imdavo šnabždėtis"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tikėta, kad gyvuliai ima kalbėti žmonių kalba. Dar sakydavo, kad geriau jų nesiklausyti.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "LRT pokalbyje etnologas Libertas Klimka mini tikėjimą, kad gyvuliai prabyla, ir perspėjimą nesiklausyti.",
+        "urls": [
+          "https://www.lrt.lt/naujienos/laisvalaikis/13/2780130/kuciu-nakties-burtai-proteviai-spedavo-ateiti-ieskojo-atsakymu-i-rupimus-klausimus"
+        ]
+      }
+    },
+    {
+      "id": "sk26-09",
+      "kind": "choice",
+      "topic": "Iš spintelės",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Šventėms iš spintelės ištraukėm sunkią dvipusę keptuvę. Ką kepsim šiose formelėse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Čirvinius blynus"
+        },
+        {
+          "id": "b",
+          "text": "Vaflinius vamzdelius"
+        },
+        {
+          "id": "c",
+          "text": "Sausainius grybukus"
+        },
+        {
+          "id": "d",
+          "text": "Sausainius riešutėlius"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Iškepus grybukus dar laukia darbas. Reikia nudažyti kepurėles ir kotelius.",
+      "media": "sk09.webp",
+      "verification": {
+        "type": "source",
+        "detail": "Keptuvės apraše ir recepte nurodyta, kad tai formelės grybukams kepti ir iškepę sausainiai dekoruojami.",
+        "urls": [
+          "https://www.ketaus.lt/produktas/grybuku-keptuve/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-10",
+      "kind": "choice",
+      "topic": "Žiemą be pirštinių",
+      "difficulty": "medium",
+      "seconds": 50,
+      "question": "Maiše 4 vienodos poros pirštinių, po 4 kiekvienai rankai. Kiek mažiausiai reikia ištraukti nežiūrint, kad tikrai turėtum porą?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Gali pasitaikyti visos keturios kairės. Penkta tada tikrai bus dešinė. Ir atvirkščiai.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "Visos vienos rankos pirštinės tinka prie bet kurios kitos rankos pirštinės. Keturios gali būti vienos rankos, tarp penkių būtinai bus abiejų rankų pirštinių."
+      }
+    }
+  ]
+}

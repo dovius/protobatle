@@ -80,7 +80,7 @@ export function application(s:Store,config:Config) {
           return current({role:'player',id:owner.id})
         }
       }
-      return {status:'join',demo:!!s.game.demo}
+      return {status:'join',demo:!!s.game.demo,packId:s.game.packId}
     }
     return {status:role==='admin'?'login':'pair'}
   }
@@ -253,7 +253,8 @@ export function application(s:Store,config:Config) {
     ensure(data.gameId===s.game.id&&data.control===s.game.control,'Partija pasikeitė. Atnaujink langą.')
     if(data.action==='create'||data.action==='rehearsal'||data.action==='demo') {
       const bots=data.action==='rehearsal'?check(z.int().min(4).max(30),data.count):0
-      s.create(res.locals.user,bots,data.commandId,demoVersion)
+      const packId=check(z.string().max(41).optional(),data.packId)
+      s.create(res.locals.user,bots,data.commandId,demoVersion,packId)
     } else {
       ensure(data.action==='select')
       s.select(check(z.uuid(),data.selected),res.locals.user,data.commandId)
@@ -286,7 +287,9 @@ export function application(s:Store,config:Config) {
   })
   app.get('/api/admin/pack',(req,res)=>{
     const version=String(req.query.version||cat.current())
-    res.json({version,published:cat.current(),versions:cat.versions(),pack:cat.edition(version).pack})
+    const {pack}=cat.edition(version)
+    const versions=cat.versions().filter(v=>cat.edition(v).pack.id===pack.id)
+    res.json({version,published:cat.current(pack.id),versions,pack})
   })
   app.get('/api/admin/asset/:version/:file',(req,res)=>{
     const {version,file}=req.params
@@ -296,15 +299,16 @@ export function application(s:Store,config:Config) {
   })
   app.post('/api/admin/publish',async(req,res)=>{
     const {base,published,pack}=req.body??{}
-    ensure(published===cat.current(),'Kitas redaktorius jau paskelbė pakeitimus. Atnaujink langą.')
     const original=cat.edition(base)
     const newPack=parsePack(pack)
+    ensure(original.pack.id===newPack.id,'Negalima keisti rinkinio ID.')
+    ensure(published===cat.current(newPack.id),'Kitas redaktorius jau paskelbė pakeitimus. Atnaujink langą.')
     const edition=await cat.prepare(newPack,f=>{
       const h=original.hashes[f]??uploads.get(f)
       ensure(h,'Nerasta medija: '+f)
       return cat.blob(h)
     })
-    ensure(published===cat.current(),'Kitas redaktorius jau paskelbė pakeitimus.')
+    ensure(published===cat.current(newPack.id),'Kitas redaktorius jau paskelbė pakeitimus.')
     const version=transaction(s.db,()=>cat.put(edition))
     broadcast()
     res.json({version})

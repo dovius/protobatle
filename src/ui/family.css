@@ -1,0 +1,123 @@
+.family{
+ --night:#092f2b;--ink:#123b32;--paper:#fff6dd;--cloud:#f2e7ca;--berry:#a72d38;
+ --cyan:#9fdcd5;--lime:#f7d888;--gold:#ffaf73;--pink:#ffa8a4;--pine:#10473d;
+ --serif:Georgia,'Times New Roman',serif;
+}
+.family .scene,.family.preview .tv-frame,.family.preview .phone{
+ background:radial-gradient(ellipse at 50% 25%,#18594b,#0d423a 60%,#082e2a);
+}
+.family .scene::before,.family .scene::after{
+ content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(115deg,#ffffed02 0 1px,transparent 1px 5px);
+}
+.family .scene::after{
+ inset:auto 0 0;height:18px;border-block:2px solid #e8bc7480;
+ background:conic-gradient(from 45deg at center,#eec17880 25%,transparent 25% 50%,#eec17880 50% 75%,transparent 75%) center/18px 18px;
+}
+.family .scene:not(.festive)::after,.family .scene .stars,.family .scene .town,.family .flare,
+.family .disc,.family .pixel-pointer,.family .equalizer,.family .sunburst{display:none}
+.family .flakes{opacity:.24}
+.family .festive .flakes{opacity:.6}
+.family .garland{
+ top:0;height:100%;image-rendering:auto;filter:none;background:
+  url('/art/siaudine.svg') left -3.4vw top 3vw/10vw auto no-repeat,
+  url('/art/siaudine.svg') right -2vw top 9vw/8vw auto no-repeat,
+  linear-gradient(#f7d888,#f7d888) left 1.6vw top/2px 3.4vw no-repeat,
+  linear-gradient(#f7d888,#f7d888) right 2vw top/2px 9.5vw no-repeat;
+}
+.family .window,.family .qr-card,.family .pod-info,.family .team-build>div{
+ background:var(--paper);border-color:#e4bd7d;box-shadow:0 .32em .1em #092f2b77;
+}
+.family .titlebar,.family .primary,.family .code-box{
+ background:var(--berry);color:#fff8e4;text-shadow:none;border-color:#82222a;box-shadow:none;
+}
+.family .primary{box-shadow:0 3px #79192a}
+.family .link,.family .input-icon svg,.family .caption svg,.family .accepted svg{color:#8f2335}
+.family .pad small,.family .choice-lines small,.family .no-players p,.family .team-list button small{color:#37534a}
+.family .team-banner,.family .tips,.family .privacy,.family .tv-scores>div,.family .team-result,
+.family .tv-tools button,.family .tv-tools.open,.family .tv-tools:hover,.family .tv-overlay>div,
+.family .team-build>div,.family .pod-info{
+ background:var(--night);border-color:#719986;box-shadow:none;
+}
+.family-title{text-align:center;color:var(--paper)}
+.family-title h1,.family .round-card h1,.family .finale h1,.family .phase-title h1,.family .no-players h2{
+ font:700 4.65cqw/1.18 var(--serif);letter-spacing:-.032em;
+}
+.family-title p{font-size:1.55cqw;letter-spacing:.075em;font-weight:700;color:var(--lime);margin-top:.34em}
+.family .tv-lobby header{padding:0}
+.family .tv-lobby .logo{width:28cqw;margin-left:1.6cqw}
+.family .tv-lobby .family-title{width:50.2cqw;position:relative}
+.family .tv-lobby .family-title::before,.family .tv-lobby .family-title::after{
+ content:"";position:absolute;top:17%;width:5.2cqw;height:5.2cqw;background:url('/art/siaudine.svg') center/contain no-repeat;
+}
+.family .tv-lobby .family-title::before{left:1.2cqw}
+.family .tv-lobby .family-title::after{right:1.2cqw}
+.family .qr-card{gap:.65cqw}
+.family .qr-card img{width:24.6cqw;height:24.6cqw;border-radius:.72cqw}
+.family .qr-card strong{font-size:1.86cqw}
+.family .party .window{background:var(--paper)}
+.family .lobby-teams{background:#f2e4c4;border-color:#dac28b;color:var(--ink)}
+.family .no-players{gap:.32cqw}
+.family .no-players img{width:23cqw;filter:none}
+.family .no-players h2{font-size:2.75cqw;color:var(--berry)}
+.family .no-players p{font-size:1.5cqw}
+.family .tv-tips{background:transparent;box-shadow:none;border:0;text-align:center;padding:0;gap:.53cqw}
+.family .tv-tips strong{font:italic 700 1.86cqw/1.16 var(--serif);text-wrap:balance}
+.family .tv-tips div{justify-content:center;color:var(--lime);font-size:1.36cqw}
+.family .round-card>img{animation:none;width:11cqw;filter:none}
+.family .round-card h1{font-size:5.6cqw}
+.family .round-card p{font-size:2.16cqw}
+.family .round-card strong,.family .tv-break p,.family .finale>p{
+ font:italic 700 2.45cqw/1.1 var(--serif);color:var(--lime);text-align:center;text-wrap:balance
+}
+.family .tv-break .phase-title h1,.family .finale h1{font-size:3.75cqw}
+.family .tv-break .up-next{font-size:1.55cqw}
+.family .tv-break .board{gap:.36cqw}
+.family .tv-break .row .crest{width:3.7cqw}
+.family .tv-break .row{font-size:1.86cqw}
+.family .tv-break p{font-size:2.12cqw}
+.family .row.best,.family .correct{background:#fae3aa;border-color:#d4a961}
+.family .finale .pod{flex:0 1 28cqw}
+.family .finale .pod-info{border-color:var(--team)}
+.family .finale .pod-rank{background:var(--cloud);height:3.6cqw;font-size:2.64cqw}
+.family .finale .rank-1 .pod-rank{background:var(--lime);height:4.7cqw}
+.family .finale .rank-2 .pod-rank{height:4.1cqw}
+.family .finale .podium .rank-1 .crest{width:17cqw}
+.family .finale .podium:is(.size-4,.size-5,.size-6) .crest{width:min(90%,12cqw)}
+.family .finale .podium:is(.size-4,.size-5,.size-6) .rank-1 .crest{width:min(96%,14cqw)}
+.family .finale .podium:is(.size-5,.size-6) h2{font-size:1.6cqw}
+.family .tv-scores .leader,.family .team-result.first{border-color:var(--lime)}
+.family .tv-question .option,.family .option,.family .correct-option{box-shadow:0 .16em var(--night)}
+.family .tv-media{width:36cqw}
+.family .tv-question.with-media h1{font-size:2.69cqw}
+.family .tv-media img,.family .answer-media img{box-shadow:none}
+.family .explain p{font-size:2.02cqw}
+.family .explain:has(.answer-media){gap:.88cqw}
+.family .explain:has(.answer-media) h2{font-size:1.88cqw}
+.family .progress i{background:#38635a}
+.family .entry-stack{gap:20px}
+.family.entry .branding{max-width:395px}
+.family.entry .logo{width:68%;margin:0 auto 13px}
+.family.entry .family-title h1{font-size:clamp(34px,10.5vw,47px)}
+.family.entry .family-title p{font-size:clamp(14px,4vw,17px)}
+.family.entry .form p{font-size:16px;line-height:1.32}
+.family.entry .form{gap:14px}
+.family.entry{padding-top:32px;padding-bottom:38px}
+.family .phone-stage,.family .stage-scores,.family .privacy{text-shadow:none}
+.family .phone-stage>strong,.family .stage-scores>strong{color:var(--lime);font-size:20px}
+.family .phone-question h2{color:var(--paper)}
+.family .phone-question .zoom img{max-height:23svh}
+.family .phone-question .zoom svg{background:#092f2bcc;width:25px;height:25px;padding:4px}
+.family .phone-question .option.chosen{box-shadow:0 0 0 3px white,0 5px 0 var(--night)}
+.family .phone-question .option{padding:11px;gap:8px;min-height:104px}
+.family .phone-question{gap:13px}
+.family .draw-task h2{font-size:18px}
+.family .stage-scores .row b:last-child{white-space:nowrap}
+.family .stage-scores .row{grid-template-columns:1.8em minmax(0,1fr) 2.8em 2.1em 3.5em}
+.family .stage-scores .row.legend{grid-template-columns:2.8em minmax(0,1fr) 3.8em 2.6em 3.8em}
+@media(max-height:740px){
+ .family .phone-question{gap:10px}
+ .family .phone-question .option{min-height:88px;padding:8px}
+ .family .phone-question .zoom img{max-height:20svh}
+ .family .phone-question h2{font-size:20px}
+}

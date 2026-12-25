@@ -2,7 +2,8 @@ import { networkInterfaces } from 'node:os'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { resolve } from 'node:path'
-import { Catalog, database } from './catalog.ts'
+import { Catalog, database, familyRoot } from './catalog.ts'
+import { familyId } from '../shared/model.ts'
 import { Store } from './store.ts'
 import { application } from './app.ts'
 import { ensure } from './rules.ts'
@@ -32,9 +33,10 @@ const dir=process.env.DATA_DIR||'data'
 const db=database(dir)
 const catalog=new Catalog(db,process.env.MEDIA_DIR||resolve(dir,'media'))
 if(!catalog.get('published')) await catalog.install()
+if(!catalog.published(familyId)) await catalog.install(familyRoot,true,'text')
 const store=new Store(catalog, process.env.BACKUP_KEY||secret)
 store.boot()
-for(const version of new Set([...store.game.slots,...store.game.reserve].map(slot=>slot.version).concat(catalog.current()))) {
+for(const version of new Set([...store.game.slots,...store.game.reserve,...catalog.packs()].map(slot=>slot.version))) {
   try {await catalog.verify(version)}
   catch(e) {console.error('Medijos patikra nepavyko.',(e as Error).message)}
 }

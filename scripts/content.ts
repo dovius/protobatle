@@ -25,10 +25,13 @@ try {
     const {pack,hashes}=cat.edition(one||cat.current())
     savePack(pack,arg,f=>cat.blob(hashes[f]))
     console.log('Eksportuota į',arg)
-  } else if(action==='versions') console.log(cat.versions().map(v=>(v===cat.current()?'* ':'  ')+v).join('\n'))
+  } else if(action==='versions') console.log(cat.versions().map(v=>{
+    const {id,title}=cat.edition(v).pack
+    return (v===cat.published(id)?'* ':'  ')+v+' '+title
+  }).join('\n'))
   else if(action==='rollback') {
     await cat.verify(arg)
-    cat.set('published',arg)
+    cat.publish(arg)
     console.log('Paskelbta',arg)
   } else if(action==='restore'||action==='backup'||action==='verify') {
     const key=process.env.BACKUP_KEY||process.env.ADMIN_SECRET

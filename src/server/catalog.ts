@@ -3,13 +3,19 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rename
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import sharp from 'sharp'
-import { allQuestions, packSchema, type Pack, validationError } from '../shared/content.ts'
+import { allQuestions, packSchema, type Pack, type Question, validationError } from '../shared/content.ts'
+import { familyId } from '../shared/model.ts'
 import { ensure, RuleError, id } from './rules.ts'
 
 export const digest=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex')
 export const sourceRoot='content/kaledos-2026'
+export const familyRoot='content/'+familyId
 export const demoRoot='content/demo'
 export const mime:Record<string,string>={jpg:'image/jpeg',webp:'image/webp',png:'image/png',wav:'audio/wav'}
+export function omitImage(q:Question,media:Pack['media']) {
+  if(q.media&&(q.id==='sk26-03'||q.id==='sk26-09'))q.question+=' '+media[q.media].alt
+  q.media=null
+}
 export function parsePack(p:unknown):Pack {
   const result=packSchema.safeParse(p)
   if(!result.success) throw new RuleError(validationError(result.error))
@@ -32,7 +38,7 @@ export function savePack(p:Pack,dir:string,get:(f:string)=>Buffer) {
   ensure(!existsSync(dir) || !readdirSync(dir).length, 'Eksportui parink tuščią aplanką.')
   mkdirSync(join(dir,'media'),{recursive:true})
   const save=(file:string,obj:unknown)=>writeFileSync(join(dir,file+'.json'),JSON.stringify(obj,null,2)+'\n')
-  save('manifest',{schema:p.schema,title:p.title})
+  save('manifest',{schema:p.schema,id:p.id,title:p.title})
   p.rounds.forEach((r,i)=>save('round-'+String(i+1).padStart(2,'0'),r))
   save('reserve',p.reserve)
   save('media',p.media)
@@ -130,7 +136,7 @@ export class Catalog {
     for(const edition of this.cache.values()){
       const name=Object.keys(edition.hashes).find(f=>edition.hashes[f]===hash)
       if(!name)continue
-      for(const root of [sourceRoot,demoRoot]) {
+      for(const root of [sourceRoot,demoRoot,familyRoot]) {
         const original=join(root,'media',name)
         if(!existsSync(original))continue
         const content=readFileSync(original)
@@ -152,23 +158,48 @@ export class Catalog {
   versions() {
     return this.db.prepare("SELECT version FROM packages WHERE version NOT IN (SELECT value FROM meta WHERE key GLOB 'demo-*') ORDER BY rowid DESC").all().map(row=>String(row.version))
   }
-  current() {
-    const v=this.get('published')
+  published(packId?:string) {
+    return this.get(packId?'published-'+packId:'published')
+  }
+  current(packId?:string) {
+    const v=this.published(packId)
     ensure(v,'Dar nepaskelbtas klausimynas.')
     return v
+  }
+  publish(version:string) {
+    const {id}=this.edition(version).pack
+    this.set(id?'published-'+id:'published',version)
+  }
+  packs() {
+    return this.db.prepare("SELECT value FROM meta WHERE key='published' OR key GLOB 'published-*' ORDER BY key").all().map(row=>{
+      const version=String(row.value),{id='',title}=this.edition(version).pack
+      return {id,title,version}
+    })
   }
   question(version:string,qid:string) {
     const q=allQuestions(this.edition(version).pack).find(q=>q.id===qid)
     ensure(q,'Nerastas klausimas.')
     return q
   }
-  async prepare(input:unknown, get:(name:string)=>Buffer) {
+  async prepare(input:unknown, get:(name:string)=>Buffer, missing?:'text') {
     const pack=parsePack(input)
     const hashes:Record<string,string>={}
     let bytes=0
     for(const f of Object.keys(pack.media).sort()) {
-      const data=get(f)
-      await inspect(f,data)
+      let data:Buffer
+      try {
+        data=get(f)
+        await inspect(f,data)
+      } catch(e) {
+        if(missing!=='text'||pack.id!==familyId||f.endsWith('.wav'))throw e
+        console.warn('Nepavyko įkelti '+f+'. Naudojama tekstinė versija.')
+        for(const q of allQuestions(pack)) {
+          if(q.media===f)omitImage(q,pack.media)
+          if(q.reveal===f)delete q.reveal
+        }
+        delete pack.media[f]
+        continue
+      }
       bytes+=data.length
       ensure(bytes<64*1024*1024,'Medijos suma viršija 64 MB.')
       hashes[f]=this.storeBlob(data)
@@ -179,11 +210,11 @@ export class Catalog {
     const raw=JSON.stringify(edition), version=digest(raw)
     this.db.prepare('INSERT OR IGNORE INTO packages VALUES (?,?,?)').run(version,new Date().toISOString(),raw)
     if(publish==='demo') this.set('demo-'+version,version)
-    else if(publish) this.set('published',version)
+    else if(publish) this.publish(version)
     return version
   }
-  async install(dir=sourceRoot, publish:boolean|'demo'=true) {
-    const edition=await this.prepare(readPack(dir),f=>readFileSync(join(dir,'media',f)))
+  async install(dir=sourceRoot, publish:boolean|'demo'=true, missing?:'text') {
+    const edition=await this.prepare(readPack(dir),f=>readFileSync(join(dir,'media',f)),missing)
     return transaction(this.db,()=>this.put(edition,publish))
   }
   async verify(version:string) {

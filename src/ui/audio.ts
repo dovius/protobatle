@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, type Props } from './common.tsx'
-import type { PublicMedia } from '../shared/model.ts'
+import { familyId, type PublicMedia } from '../shared/model.ts'
 
 const tunes={
   ready:[523,659,784,1047],join:[659,988],locked:[440,330],answer:[784,988,1175],
@@ -113,6 +113,17 @@ export function useTV({v,send,connected}:Props){
     return ()=>{cancelled=true;clearTimeout(timer)}
   },[sound,ready,connected,v.volumeReady,v.cycle,v.paused,v.phase,v.mediaReplay])
   const lastReplay=useRef(v.mediaReplay)
+  useEffect(()=>{
+    if(v.packId!==familyId||!ready||!connected||v.paused||v.phase!=='question'||m?.kind!=='image')return
+    const image=document.querySelector<HTMLImageElement>('.tv-stage .tv-media img')
+    if(!image)return
+    let cancelled=false
+    image.decode().then(()=>requestAnimationFrame(()=>{
+      if(!cancelled&&!document.hidden&&image.getBoundingClientRect().width>0)
+        send('shown',{attemptId:v.attemptId,cycle:v.cycle})
+    })).catch(()=>{if(!cancelled)send('mediaError',{cycle:v.cycle})})
+    return ()=>{cancelled=true}
+  },[v.packId,ready,connected,v.paused,v.phase,m?.url,v.attemptId,v.cycle])
   useEffect(()=>{
     const repeat=lastReplay.current!==v.mediaReplay
     lastReplay.current=v.mediaReplay

@@ -3,8 +3,8 @@ import { z } from 'zod'
 import { clean, nickname, teamName } from '../shared/content.ts'
 import { drawingSchema } from '../shared/drawing.ts'
 import { crest } from '../shared/crest.ts'
-import { defaults, inLobby, letters, minimumPlayers, suggested, type Actor, type Command, type Phase, type Timings } from '../shared/model.ts'
-import type { Catalog } from './catalog.ts'
+import { defaults, familyId, familyNames, inLobby, letters, minimumPlayers, suggested, type Actor, type Command, type Phase, type Timings } from '../shared/model.ts'
+import { omitImage, type Catalog } from './catalog.ts'
 import { canReplay, check, code, decide, ensure, gifts, id, leaders, normalize, rank, shuffled, teamOf, type Game, type Slot, type Team } from './rules.ts'
 
 const fallbacks=['Pingas 999','Naujas aplankas (2)','Nematomi per Skype','Kūčiukai.zip','Kaimyno Wi-Fi','Mandarinų FTP','Beveik įkelta','Trys diskeliai','Perduok per dantį','Silkė pataluose','Viršijot limitą','Žalias siuntinys']
@@ -28,14 +28,14 @@ function move(g:Game,person:string,target:Team) {
   target.captain ||= person
 }
 function form(g:Game,shuffle=false,fill=false) {
-  const count=g.teamCount||suggested(g.people.length)
+  const count=g.teamCount||suggested(g.people.length,g.packId)
   const prev=g.teams
   g.teams=Array.from({length:count},(_,index)=> (!shuffle && prev[index])||{
     id:'t'+(index+1), index, name:teamLabels[index]+' '+(index+1), captain:'', chosen:false,
     members:[], slots:[], score:0,startScore:0,startRank:1
   })
   if(shuffle||fill) {
-    const required=minimumPlayers(g.demo,count)
+    const required=minimumPlayers(g.demo,count,g.packId)
     ensure(g.people.length>=required,'Reikia bent '+required+' žaidėjų.')
     for(const person of shuffled(g.people)) if(!teamOf(g.teams,person.id)) move(g,person.id,availableTeam(g))
     ensure(g.teams.every(t=>t.members.length),'Yra tuščia komanda. Pakeisk komandų skaičių arba trauk burtus.')
@@ -52,15 +52,17 @@ function newPerson(g:Game,name:string,pid:string,bot=false) {
   if(inLobby(g.phase)) form(g)
   if(g.demo||!inLobby(g.phase)) move(g,pid,availableTeam(g))
 }
-export function createGame(cat:Catalog,bots=0,demoVersion?:string):Game {
+export function createGame(cat:Catalog,bots=0,demoVersion?:string,packId?:string):Game {
   ensure(!demoVersion||!bots,'Demo žaidžia tik prisijungę žmonės.')
-  const version=demoVersion??cat.current()
+  const version=demoVersion??cat.current(packId)
   const {pack}=cat.edition(version)
+  const settings=pack.id===familyId?{...defaults,showcase:8,round:12,answer:18,results:2}:demoVersion?demoPhases:defaults
   const g:Game={
     id:id(),code:code(),phase:'lobby',cycle:1,control:0,version,rehearsal:bots>0,demo:!!demoVersion,
-    open:true,automatic:true,waiting:false,paused:'',deadline:0,remaining:0,settings:{...(demoVersion?demoPhases:defaults)},
+    ...(pack.id?{packId:pack.id}:{}),
+    open:true,automatic:true,waiting:false,paused:'',deadline:0,remaining:0,settings:{...settings},
     people:[],teamCount:0,teams:[],proposals:{},drawings:{},crests:{},crestVersion:1,pending:[],
-    rounds:pack.rounds.map(r=>({id:r.id,title:r.title,count:r.questions.length})),
+    rounds:pack.rounds.map(({questions,...round})=>({...round,count:questions.length})),
     slots:pack.rounds.flatMap((r,round)=>r.questions.map((q,i)=>({version,qid:q.id,round,number:i+1}))),
     reserve:pack.reserve.map(q=>({version,qid:q.id,round:0,number:0})),cursor:-1,attempt:null,showcase:0,
     tie:[],mediaReplay:0,mediaError:false,undo:null,repeat:false
@@ -101,15 +103,36 @@ function startRound(g:Game, now:number) {
   g.attempt=null
   for(const t of g.teams) {
     t.startScore=t.score
-    t.startRank=rank(g.teams,t.score)
+    t.startRank=rank(g.teams,t)
   }
   enter(g,'round',now)
+}
+function replaceMemory(g:Game) {
+  const last=g.slots.find(s=>s.qid==='sk26-30')
+  if(!last)return
+  const spare=g.reserve.shift()
+  ensure(spare,'Šiam rinkiniui reikia bent vieno atsarginio klausimo.')
+  last.qid=spare.qid
+  last.version=spare.version
+}
+function available(cat:Catalog,version:string,file:string) {
+  try {cat.blob(cat.edition(version).hashes[file]);return true}
+  catch {return false}
+}
+function withoutImage(g:Game,cat:Catalog) {
+  const a=g.attempt!,q=a.q
+  omitImage(q,cat.edition(a.slot.version).pack.media)
+  if(q.id==='sk26-05')replaceMemory(g)
 }
 function prepare(g:Game,slot:Slot,cat:Catalog,now:number) {
   const q=cat.question(slot.version,slot.qid)
   const roster=g.teams.filter(t=>!g.tie.length||g.tie.includes(t.id)).map(({id,captain,members})=>({id,captain,members:[...members]}))
-  g.attempt={id:id(),slot:{...slot},...(q.kind==='gifts'?gifts(q,g.people.length):{q}),roster,votes:{},
+  g.attempt={id:id(),slot:{...slot},...(q.kind==='gifts'?gifts(q,g.people.length):{q:{...q}}),roster,votes:{},
     decisions:{},cancelled:false,scored:false,started:0,leadersBefore:leaders(g.teams)}
+  if(g.packId===familyId) {
+    if(q.media&&!available(cat,slot.version,q.media))withoutImage(g,cat)
+    if(q.reveal&&!available(cat,slot.version,q.reveal))delete g.attempt.q.reveal
+  }
   g.repeat=false
   enter(g,'loading',now)
 }
@@ -118,10 +141,14 @@ function lock(g:Game,now:number) {
   for(const team of a.roster) a.decisions[team.id]=decide(team,a.votes,a.q.correctOptionId)
   enter(g,'locked',now)
 }
+function award(g:Game,direction:1|-1) {
+  const field=g.packId===familyId&&g.tie.length?'tiePoints':'score'
+  for(const t of g.teams) t[field]=(t[field]??0)+direction*(g.attempt!.decisions[t.id]?.points??0)
+}
 function reveal(g:Game,now:number) {
   const a=g.attempt!
   if(!a.scored&&!a.cancelled) {
-    for(const t of g.teams) t.score+=a.decisions[t.id]?.points??0
+    award(g,1)
     a.scored=true
   }
   enter(g,'answer',now)
@@ -129,7 +156,7 @@ function reveal(g:Game,now:number) {
 function advance(g:Game,cat:Catalog,now:number) {
   switch(g.phase) {
     case 'naming': {
-      const pool=shuffled(fallbacks)
+      const pool=shuffled(g.packId===familyId?familyNames:fallbacks)
       for(const t of g.teams) {
         if(!t.chosen) t.name=pool.find(name=>g.teams.every(o=>normalize(o.name)!==normalize(name)))!
         t.slots=[...t.members]
@@ -153,6 +180,10 @@ function advance(g:Game,cat:Catalog,now:number) {
     case 'locked': reveal(g,now); break
     case 'answer': enter(g,'results',now); break
     case 'results': {
+      if(g.packId===familyId&&g.slots[g.cursor].qid==='sk26-05'){
+        const a=g.attempt!
+        if(a.cancelled||a.q.id!=='sk26-05'||a.q.media!=='sk05.webp'||!a.imageShown)replaceMemory(g)
+      }
       if(g.cursor===g.slots.length-1||g.tie.length) enter(g,'final',now)
       else if(g.slots[g.cursor+1].round!==g.slots[g.cursor].round) enter(g,'break',now)
       else prepare(g,g.slots[++g.cursor],cat,now)
@@ -168,7 +199,7 @@ function undoPoint(g:Game,title:string,keys:(keyof Game)[]) {
 function cancel(g:Game,now:number) {
   const a=g.attempt
   ensure(a&&!a.cancelled&&['loading','question','locked','answer','results','break','final'].includes(g.phase))
-  if(a.scored) for(const t of g.teams) t.score-=a.decisions[t.id]?.points??0
+  if(a.scored)award(g,-1)
   a.cancelled=true
   enter(g,'results',now)
   g.waiting=true
@@ -215,7 +246,15 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
       if(retry)g.deadline=now+Math.max(1,remaining)
     } else if(action==='mediaError') {
       ensure(['loading','question'].includes(g.phase)&&!g.paused)
+      if(g.packId===familyId&&a?.q.media&&!a.q.media.endsWith('.wav')) {
+        withoutImage(g,cat)
+        g.cycle++
+        return common
+      }
       pause(g,'TV nepavyko atverti medijos. Pakartok arba pakeisk klausimą.',now); g.mediaError=true
+    } else if(action==='shown') {
+      ensure(g.packId===familyId&&g.phase==='question'&&a&&a.id===c.attemptId&&a.q.media&&!g.paused)
+      a.imageShown=true
     } else ensure(action==='played'&&a?.id===c.attemptId)
     return common
   }
@@ -343,6 +382,11 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
       ensure(inLobby(g.phase))
       ensure(tvReady,'Pirmiausia prijunk TV ir įjunk garsą.')
       form(g,false,true)
+      if(g.packId===familyId) {
+        const first=g.slots.find(s=>s.qid==='sk26-05')
+        ensure(g.reserve.length,'Šiam rinkiniui reikia bent vieno atsarginio klausimo.')
+        if(!first||cat.question(first.version,first.qid).media!=='sk05.webp'||!available(cat,first.version,'sk05.webp'))replaceMemory(g)
+      }
       enter(g,'naming',now); break
     case 'pause':pause(g,'Vakaras trumpam pristabdytas.',now);break
     case 'resume':
@@ -375,6 +419,10 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
     case 'score': {
       const t=teamBy(g,c.team), change=number(c.delta,-100,100)
       ensure(change!==0)
+      if(g.packId===familyId) {
+        const possible=g.tie.length?g.slots.length:Math.max(0,g.cursor+Number(!!a?.scored&&!a.cancelled))
+        ensure(t.score+change>=0&&t.score+change<=possible,'Patikrink taškus pagal sužaistų klausimų skaičių.')
+      }
       undoPoint(g,'taškų pataisą',['teams'])
       t.score+=change
       return {type:action,teamId:t.id,detail:{change,reason:reason(c.reason)}}
@@ -407,6 +455,8 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
         cancel(g,now)
         annulled=structuredClone(g)
       }
+      if(action==='reserve'&&g.packId===familyId&&g.reserve.length===1&&g.slots.some(s=>s.qid==='sk26-30'))
+        ensure(g.cursor>g.slots.findIndex(s=>s.qid==='sk26-05'),'Vienas atsarginis klausimas dar paliktas vaizdo trikčiai.')
       const selected=action==='newAttempt'?a.slot:g.reserve.shift()
       ensure(selected,'Nebėra atsarginių klausimų.')
       prepare(g,{...selected,round:a.slot.round,number:a.slot.number},cat,now)
@@ -416,7 +466,7 @@ export function act(g:Game,c:Command,who:Actor,cat:Catalog,now:number,tvReady:bo
       ensure(!g.demo,'Demo klausimai atskirti nuo vakaro klausimyno.')
       const index=g.slots.findIndex(s=>s.qid===c.qid)
       ensure(index>g.cursor||index===g.cursor&&g.phase==='round','Šis klausimas jau rodytas.')
-      const old=g.slots[index].version,version=cat.current()
+      const old=g.slots[index].version,version=cat.current(g.packId)
       cat.question(version,g.slots[index].qid)
       ensure(old!==version,'Jau naudojama ši versija.')
       g.slots[index].version=version

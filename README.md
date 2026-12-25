@@ -1,8 +1,24 @@
 # Likus 10 minučių iki svečių
 
-**Protobetlas.exe · Kalėdos 2026** · 4–30 dalyvių · 2–6 komandos · 5 turai po 10 klausimų · 5 atsarginiai · apie valandą nuo starto.
-
 **Diegiančiam agentui** – [visas diegimas į protobetlas.vild.lt, patikra ir atkūrimas](docs/DIEGIMAS.md). Toliau aprašytas vietinis vakaras.
+
+## Šeimos Kalėdos 2026
+
+3 turai po 10 klausimų · 3 atsarginiai · 2–30 prisijungimų · 2–6 komandos · apie 35 min. [Laukiamasis be atsakymų](docs/screenshots/seimos-laukiamasis.png) yra repeticijos nuotrauka. Svečiai nuskaito kodą gyvame TV ekrane.
+
+1. Projekto aplanke paleisk `npm run content -- check content/seimos-kaledos-2026 && npm run dev`. Pirmą kartą naujame kompiuteryje reikia „Node.js“ 24.8 ar naujesnės 24-os versijos ir `npm ci && npm run setup`. Palik terminalą atvertą, o kompiuterį budrų.
+2. Šiame kompiuteryje atverk [valdymą](http://127.0.0.1:3100/admin). Slaptažodis yra vietinio `.env` failo `ADMIN_SECRET` eilutėje. Pasirink **Partijos ir repeticija → Rinkinys → Šeimos Kalėdos 2026 → Nauja partija**. Ankstesnė partija liks sąraše. Valdymo lange atsakymų nesimato. Redaktorių palik užvertą.
+3. Televizoriuje atverk terminale nurodytą tinklo adresą su `/tv` gale. Jei vaizdą perduodi iš šio kompiuterio, tinka [TV langas](http://127.0.0.1:3100/tv). Valdyme spausk **Susieti TV**, per 5 min. TV lange įrašyk susiejimo kodą. **Įjungti garsą ir pradėti** atveria laukiamąjį. Garsumą reguliuok viršuje dešinėje.
+4. Visi prisijunkite prie to paties „Wi-Fi“. Nuskaitykite TV rodomą QR arba atverkite ten nurodytą adresą ir įveskite šešiaženklį partijos kodą. Įrašykite slapyvardį. Dalijantis telefonu užtenka vieno slapyvardžio ir turėsite vieną balsą. Pats gali spausti **Prisijungti kaip žaidėjui** ir palikti valdymą kitame skirtuke.
+5. Susėskite mišriomis komandomis po 3–5 ir pasirinkite jas telefone arba valdyme spausk **Burtai**. Reikia bent dviejų prisijungimų ir po vieną kiekvienai komandai. Patikrink **Automatinė eiga** ir spausk **Pradėti**. Vardui turėsite 45 s, bendram herbui 60 s. Jei niekas nespės, žaidimas parinks vardą ir užpildys tuščias herbo vietas.
+
+Įprastas klausimas trunka 35 s, ilgesnis 45 arba 50 s. Balsą galima keisti iki užrakinimo, net jei visi jau balsavo. Po 2 s TV parodo atsakymą ir rezultatus 20 sekundžių. Abi 75 s pertraukos baigsis savaime. Po trečio turo lieka bendros nuotraukos ekranas. Pirmą vietą galima dalytis. Tik jei norite, **Papildomas klausimas** išspręs lygiąsias nepakeisdamas taškų iš 30.
+
+**Jei prireiktų pagalbos.** Valdyme yra **Pauzė**, **Tęsti**, **+15 s** ir **Eiga ir trukmės**. Jei TV atsijungė, grįžk į `/tv`, įjunk garsą ir tęsk tą pačią partiją. Nepavykus parodyti paveikslo, žaidimas pats pritaiko tekstą arba pakeičia nuo vaizdo priklausantį klausimą. Norėdamas keisti ranka atverk **Taisymai**, įrašyk priežastį ir rinkis **Pakeisti atsarginiu**. Buvęs bandymas ir jo taškai bus anuliuoti.
+
+## Draugų Kalėdos ir „Demo“
+
+**Protobetlas.exe · Kalėdos 2026** · 4–30 dalyvių · 2–6 komandos · 5 turai po 10 klausimų · 5 atsarginiai · apie valandą nuo starto.
 
 1. **Paleisk.** Projekto aplanke reikia „Node.js“ 24.8 ar naujesnės 24-os versijos. Pirmą kartą vykdyk `npm ci && npm run setup`. Prieš vakarą vykdyk `npm run content -- check && npm run dev`. Terminalą palik atvertą, kompiuterį prijunk prie maitinimo ir išjunk jo užmigdymą.
 2. **Susiek TV.** Atverk [valdymą](http://127.0.0.1:3100/admin) ir [TV](http://127.0.0.1:3100/tv). Slaptažodis yra vietinio `.env` failo `ADMIN_SECRET` eilutėje. Spausk **Susieti TV**, per 5 min. įvesk vienkartinį kodą TV lange.
@@ -24,7 +40,7 @@ Vietiniam žaidimui palik `PUBLIC_URL=` tuščią. Terminale patikrink aptiktą 
 
 **Demo** laukiamasis tuščias, užtenka dviejų žmonių. Žaidėjų vardus, piešinius ir balsus siunčia tik jų telefonai. Pirmi penki klausimai trunka po 10 s, paskutinis – 14 s. Jei po šešto klausimo taškai lygūs, abu dalijasi pirma vieta. Atskirai pasiekiama **Partijos ir repeticija → Paleisti repeticiją** skirta ilgosios partijos techninei patikrai su imituojamais dalyviais.
 
-Komandos vardui skiriamos 45 s, piešimui 60 s. Klausimui įprastai 35 s, ilgesniam iki 60 s, intrigai 2 s, paaiškinimui 16 s, rezultatui 5 s, pertraukai 75 s. **Eiga ir trukmės** leidžia keisti laiką bei režimą. Rankiniu režimu pasibaigus balsavimui atsakymai užsirakina automatiškai, kitus etapus patvirtina administratorius.
+Draugų partijoje komandos vardui skiriamos 45 s, piešimui 60 s. Klausimui įprastai 35 s, ilgesniam iki 60 s, intrigai 2 s, paaiškinimui 16 s, rezultatui 5 s, pertraukai 75 s. **Eiga ir trukmės** leidžia keisti laiką bei režimą. Rankiniu režimu pasibaigus balsavimui atsakymai užsirakina automatiškai, kitus etapus patvirtina administratorius.
 
 Balsą galima keisti iki termino. Lygybę sprendžia kapitonas, paskui fiksuota narių eilė. Prisijungę vėliau ar perkelti balsuoja naujoje komandoje nuo kito klausimo. Naujam telefonui pasirink **Keiti telefoną? Perimk savo vietą**, įrašyk tą patį slapyvardį ir kodą. Administratoriui sutikrinus keturis skaitmenis ir paspaudus **Perduoti**, senas telefonas praranda vietą. Paprastai grįžtant pakanka tos pačios naršyklės.
 
@@ -38,6 +54,7 @@ Balsą galima keisti iki termino. Lygybę sprendžia kapitonas, paskui fiksuota 
 
 ## Atkūrimas ir patikra
 
+- Šeimos partiją nuo prisijungimo iki podiumo atskirai patikrina `npm run test:e2e -- --family`. Įprastoms trukmėms pridėk `--evening`, „WebKit“ naršyklei `--webkit`.
 - **Žurnalas → Patikrinti atkūrimą** palygina iš įvykių atkurtą būseną su saugoma. Žurnalas privatus. CSV skirtas balsams ir rezultatams, JSONL yra įvykių seka. **Atkūrimo archyvas** atsisiunčia visą partiją su klausimais ir medija. Laikyk archyvą saugiai.
 - Atverk **Valdymas → Partijos ir repeticija → Atkurti iš archyvo (.pbt)**. Bus sukurta atskira kopija. Atverk ją sąraše. Kopija turi naują kodą, žaidėjai atsiima senas vietas per telefono perėmimą. Originalas lieka sąraše.
 - `npm run content -- backup` sukuria kopiją iškart. Kopijos rašomos ir automatiškai į `backups/`. Išsaugok `BACKUP_KEY` atskirai nuo archyvo. [Kur laikomi duomenys ir kaip grįžti po disko gedimo](docs/DIEGIMAS.md#atkūrimas).

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Check, Eraser, RotateCcw, Trash2 } from 'lucide-react'
 import { asImage, crest, pathData } from '../shared/crest.ts'
 import { drawingSchema } from '../shared/drawing.ts'
-import { brush, tasks, type Drawing, type Stroke, type TeamView } from '../shared/model.ts'
+import { brush, familyId, tasks, type Drawing, type Stroke, type TeamView } from '../shared/model.ts'
 import { Clock, type Props } from './common.tsx'
 
 const palette=['Tamsiai mėlyna','Mėlyna','Turkio','Žalia','Geltona','Oranžinė','Rožinė','Violetinė','Trintukas']
@@ -28,7 +28,9 @@ export function DrawingPad({v,send,connected,team}:Props&{team:TeamView}){
   const active=!drawing.done&&!v.paused&&!v.waiting
   const saved=(v.drawing?.rev??0)>=drawing.rev
   const slot=v.slots!.indexOf(v.me!.id)
-  const instruction=slot===2?'Nupiešk, ko bijo varžovai':'Nupiešk '+tasks[slot%tasks.length]
+  const instruction=v.packId===familyId
+    ?['Nupiešk, kas dingo nuo šventinio stalo','Nupiešk eglutės viršūnę','Nupiešk dovaną, kurią sunku supakuoti'][slot%3]
+    :slot===2?'Nupiešk, ko bijo varžovai':'Nupiešk '+tasks[slot%tasks.length]
   function change(strokes:Stroke[],done=false) {
     const next={rev:draft.current.rev+1,done,strokes}
     draft.current=next

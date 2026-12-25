@@ -29,9 +29,12 @@ export const questionSchema = z.strictObject({
   if (q.reveal?.endsWith('.wav')) ctx.addIssue({code:'custom',message:'Atskleidimui reikia paveikslo.'})
   if (q.kind==='gifts' && !q.question.includes('15')) ctx.addIssue({code:'custom', message:'Dovanų pavyzdyje įrašyk 15.'})
 })
-export const roundSchema = z.strictObject({id:key,title:clean(50),questions:z.array(questionSchema).min(1).max(50)})
+export const roundSchema = z.strictObject({
+  id:key,title:clean(50),intro:clean(120).optional(),conversation:clean(120).optional(),
+  questions:z.array(questionSchema).min(1).max(50)
+})
 export const packSchema = z.strictObject({
-  schema:z.literal(1),title:clean(64), rounds:z.array(roundSchema).min(1).max(12),
+  schema:z.literal(1),id:key.optional(),title:clean(64), rounds:z.array(roundSchema).min(1).max(12),
   reserve:z.array(questionSchema).max(30), media:z.record(filename,mediaInfo)
 }).superRefine((p, ctx)=>{
   const ids = new Set()
@@ -56,7 +59,7 @@ const labels:Record<string,string>={
   difficulty:'Sunkumas',seconds:'Sekundės',question:'Formuluotė',clue:'Užuomina',options:'Variantas',text:'Tekstas',
   correctOptionId:'Teisingas variantas',explanation:'Paaiškinimas',media:'Klausimo medija',reveal:'Atsakymo vaizdas',
   verification:'Patikra',type:'Būdas',detail:'Pagrindimas',urls:'Šaltinis',alt:'Aprašas',origin:'Kilmė',license:'Leidimas',
-  url:'Nuoroda',schema:'Formato versija'
+  url:'Nuoroda',schema:'Formato versija',intro:'Įžanga',conversation:'Pokalbis'
 }
 export function validationError(error:z.ZodError) {
   return error.issues.slice(0,6).map(i=>{

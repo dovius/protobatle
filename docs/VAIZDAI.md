@@ -6,6 +6,8 @@ Tai atskirų bandomųjų partijų vaizdai. Jų kodai ir QR jau nebegalioja. Nori
 
 ## Galima žiūrėti prieš vakarą
 
+[Šeimos Kalėdos 2026 · tuščias TV laukiamasis](screenshots/seimos-laukiamasis.png)
+
 | Etapas | TV | Telefonas |
 |---|---|---|
 | Pradžia | [Susiejimas](screenshots/03-tv-kodas.png) · [Garso patikra](screenshots/04-tv-garsas.png) | [Prisijungimas](screenshots/01-prisijungimas-360.png) · [Valdymas](screenshots/08-valdymas.png) |
@@ -46,6 +48,8 @@ Pirmą kartą paleisk `npm ci` ir `npx playwright install chromium webkit firefo
 |---|---|
 | `--temporary` | `.tmp/chromium/` išsaugo visus 400 klausimų ir atsakymų kadrų keturiais dydžiais. |
 | `--demo` | Tikrina tuščią laukiamąjį, du atskirus žaidėjų prisijungimus, 2 × 3 klausimus, 12 balsų, taškus, atkūrimą ir grįžimą prie 50 klausimų. |
+| `--family` | Šeimos rinkinys, 1280 × 720 TV ir 360 × 800 telefonas, 6 žaidėjai, 2 komandos, QR, 180 balsų ir vienas pakeitimas, pauzė, atkūrimas, 2 pertraukos, 30/30 ir grįžimas prie draugų rinkinio. Kadrai lieka `.tmp/seimos-chromium/` arba atitinkamos naršyklės aplanke. |
+| `--family --evening` | Tas pats šeimos scenarijus su įprastomis trukmėmis ir vienu 15 s pratęsimu. |
 | `--webkit`, `--firefox`, `--chrome` | Tą patį scenarijų pasirinkta naršykle. „Chrome“ turi būti įdiegta. „macOS“ sistemoje įdiegta „Firefox“ per BiDi vietoje lietimo naudoja pelę, ryšio triktį imituoja blokuodama užklausas. |
 | `--stress` | 30 dalyvių, skirtingo dydžio komandos, užblokuota medija ir pakartojimas, lygiųjų sprendimas. |
 | `--auto` | Pagreitinta partija su 14 imituojamų dalyvių ir vienu telefonu, taškų perskaičiavimas iš balsų, archyvo patikra. |

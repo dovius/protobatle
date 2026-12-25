@@ -1,4 +1,6 @@
 export const letters = ['a','b','c','d'] as const
+export const familyId = 'seimos-kaledos-2026'
+export const familyNames = ['Dar po šaukštą','Silkės pataluose','Mandarinų mafija','Tuoj važiuosim','Kas paėmė pultelį?','Įdėsiu kelionei']
 export type Letter = typeof letters[number]
 export const phaseNames = {
   lobby: 'Laukiamasis', teams: 'Komandos', naming: 'Komandų vardai', drawing: 'Piešiame herbus',
@@ -26,8 +28,8 @@ export const colors = ['#46e1ff','#bbf858','#ffad45','#ff79b7','#b8a2ff','#ffea6
 export const symbols = ['★','◆','▲','♥','✚','●']
 export const tasks = ['komandos talismaną', 'slaptą ginklą', 'ko bijo varžovai', 'šventinį patiekalą', 'karūną', 'laimės kojinę', 'pergalės šokį', 'greičiausią rogutę', 'stebuklingą žaislą', 'slaptą bazę']
 export const inLobby = (phase: Phase) => phase === 'lobby' || phase === 'teams'
-export const suggested = (count:number) => Math.min(6, Math.max(2, Math.round(count / 5)))
-export const minimumPlayers = (demo?:boolean,teams=0) => Math.max(demo?2:4,teams)
+export const suggested = (count:number,packId?:string) => Math.min(6, Math.max(2, packId===familyId?Math.ceil(count/5):Math.round(count/5)))
+export const minimumPlayers = (demo?:boolean,teams=0,packId?:string) => Math.max(demo||packId===familyId?2:4,teams)
 const lt = new Intl.PluralRules('lt')
 export function quantity(n:number,unit:'turas'|'klausimas') {
   const form=lt.select(n)
@@ -50,6 +52,7 @@ export type PublicQuestion = {
 }
 export type View = {
   gameId:string, seq:number, role:Role, now:number, phase:Phase, cycle:number,
+  packId?:string, intro?:string, conversation?:string,
   code:string, url:string, open:boolean, rehearsal:boolean, demo:boolean, paused:string, remaining:number,
   deadline:number, automatic:boolean, waiting:boolean, settings:Timings, teams:TeamView[],
   people:Person[], round:number, roundTitle:string, nextTitle?:string, roundCount:number, totalQuestions:number,
@@ -58,6 +61,7 @@ export type View = {
   canReplay:boolean, cancelled:boolean, me?:Person, vote?:Letter, eligible?:boolean,
   proposals?:Record<string,string>, drawing?:Drawing, slots?:string[],
   admin?:{
+    packs:{id:string,title:string,version:string}[],
     control:number, teamCount:number, mediaError:boolean, storageWarning?:string, pending:{id:string, person:string, pin:string}[],
     versions:string[], undo?:string, reserves:number, version:string, canRetry:boolean, nextIds:string[]
   }
@@ -68,7 +72,7 @@ export const prettyTime = (seconds:number) => seconds >= 60
   ? Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0') : String(seconds)
 
 export const actionNames:Record<string,string>={
-  demo:'Demo',
+  demo:'Demo',shown:'TV parodė vaizdą',
   create:'Nauja partija',rehearsal:'Repeticija',join:'Prisijungė',online:'Prisijungta',offline:'Atsijungė',return:'Grįžo',claim:'Prašo vietos',withdraw:'Prašymas atšauktas',approve:'Vieta perduota',deny:'Atmesta',begin:'Pradžia',
   name:'Pavadino',suggest:'Siūlė vardą',draw:'Piešinys',vote:'Balsavo',changeVote:'Pakeitė balsą',rejectedVote:'Atmestas balsas',choose:'Pasirinko komandą',ready:'TV paruoštas',phase:'Etapas',lock:'Užrakinta',
   pause:'Pauzė',resume:'Tęsti',extend:'Pridėta 15 s',shuffle:'Burtai',score:'Taškų pataisa',undo:'Atšaukta',restore:'Atkurta',next:'Toliau',captain:'Kapitonas',move:'Perkėlimas',open:'Registracija',count:'Komandų skaičius',played:'Grojo',mediaError:'Medijos klaida',cancel:'Anuliuota',reserve:'Pakeista atsarginiu',review:'Peržiūra',tie:'Papildomas klausimas',newAttempt:'Naujas bandymas',reveal:'Atsakymas',lostTV:'TV atsijungė',restart:'Perkrauta',switch:'Partija sustabdyta',select:'Atidaryta',media:'Pakartota medija',timings:'Trukmės',mode:'Režimas',removeDrawing:'Piešinys pašalintas',rename:'Pervadinta',updateSlot:'Atnaujintas klausimas',waiting:'Laukiama'

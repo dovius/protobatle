@@ -73,7 +73,7 @@ test('Tikros SSE sesijos, dviejų įrenginių teisės, TV dingimas, versijų kei
     await post(d,'join',{action:'join',code:s.game.code,name})
     return connect(d,'player')
   }
-  for(const path of ['/api/admin/log','/api/admin/log?format=archive','/api/admin/pack','/api/qr?role=tv','/content/kaledos-2026/round-01.json','/content/demo/round-01.json','/data/game.sqlite','/.env','/src/server/game.ts','/main.js.map'])
+  for(const path of ['/api/admin/log','/api/admin/log?format=archive','/api/admin/pack','/api/qr?role=tv','/content/kaledos-2026/round-01.json','/content/demo/round-01.json','/content/seimos-kaledos-2026/round-03.json','/content/seimos-kaledos-2026/media/sk30.webp','/data/game.sqlite','/.env','/src/server/game.ts','/main.js.map'])
     assert.equal((await unknown.get(path)).ok(),false,path)
   assert.equal((await unknown.post('/api/admin/game',{data:action('demo')})).ok(),false)
   for(const d of [main,other])await post(d,'login',{password:secret})

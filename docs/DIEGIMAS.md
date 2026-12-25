@@ -62,12 +62,13 @@ docker compose config --services
 docker compose config --volumes
 docker compose build app
 docker compose run --rm --no-deps -T app node scripts/content.ts check
+docker compose run --rm --no-deps -T app node scripts/content.ts check content/seimos-kaledos-2026
 docker compose run --rm --no-deps -T app node scripts/content.ts check content/demo
 ```
 
 Paslaugos yra `app` ir `caddy`. Tomai yra `data`, `media`, `backups`, `caddy-data` ir `caddy-config`. Nenaudok `docker compose config` be parametrų viešuose žurnaluose, nes jame gali matytis paslaptys. [Vienkartinis patikros procesas](https://docs.docker.com/reference/cli/docker/compose/run/) klausimyną tikrina laikinoje bazėje. Pradiniame rinkinyje turi būti 5 × 10 pagrindinių klausimų, 5 atsarginiai ir 23 medijos failai. „Demo“ turi 2 × 3 klausimus ir 2 paveikslus. Jo atskirai importuoti nereikia.
 
-Jei tuščioje bazėje reikia atkurti ankstesnę partiją, tai daryk [prieš pirmą startą](#atkūrimas).
+„Šeimos Kalėdos 2026“ turi 3 × 10 klausimų, 3 atsarginius ir 7 paveikslus. Valdyme patikrink, ar **Partijos ir repeticija → Rinkinys** leidžia rinktis abu vakarus. Jei tuščioje bazėje reikia atkurti ankstesnę partiją, tai daryk [prieš pirmą startą](#atkūrimas).
 
 ## 4A. Atskiras serveris su projekto „Caddy“
 
@@ -142,7 +143,7 @@ Jei diegimo platforma nenaudoja „Compose“, toliau nurodytas `node scripts/co
 2. Naujame leidimo aplanke panaudok **tą patį serverio `.env`, projekto vardą, tomus ir tarpinio serverio sąranką**. Pakartok 3 žingsnį. `docker compose up -d --wait --wait-timeout 180 app` atnaujina programą. Jei naudoji 4A ir pasikeitė `Caddyfile`, patikrink jį, tada atnaujink ir `caddy`. Pakartok 5 žingsnio technines patikras. Jei žaidimas buvo pristabdytas, grįžk į tą pačią partiją.
 3. **Grįžimas prie ankstesnio leidimo.** Jei naujas leidimas neveikia, sustabdyk jo `app` ir išsaugok dabartinius duomenis. Ankstesnio leidimo aplanke su tais pačiais tomais ir suderinama schema vykdyk `docker compose up -d --build --wait --wait-timeout 180 app`. Jei keitei tarpinį serverį, grąžink ir ankstesnį domeno bloką. Pakartok technines patikras. Jei senoji programa negali skaityti naujos schemos, atkurk ankstesnę kopiją į atskirus tuščius tomus ir pirmiausia patikrink ją. Išlaikyk naujesnius tomus.
 
-**Vien klausimų atnaujinimas.** Paleidžiant automatiškai pritaikoma SQL migracija. Tik tuščia bazė gauna pradinį rinkinį. Paskelbtas klausimynas išlieka ir pakeitus programos versiją. Jei turi naują paketą, naudok naršyklės redaktorių arba šias komandas.
+**Vien klausimų atnaujinimas.** Paleidžiant automatiškai pritaikoma SQL migracija ir įdiegiami dar nepaskelbti draugų bei šeimos rinkiniai. Esamos jų versijos ir aktyvios partijos rinkinys išlieka. Jei turi naują paketą, naudok naršyklės redaktorių arba šias komandas. Šeimos rinkiniui vietoje `content/kaledos-2026` nurodyk `content/seimos-kaledos-2026`.
 
 ```sh
 paketas="/tmp/klausimai-$(date -u +%Y%m%d%H%M%S)"

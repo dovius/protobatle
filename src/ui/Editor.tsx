@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUp, Check, Copy, Pencil, Upload } from 'lucide-react'
 import { allQuestions, mediaInfo, packSchema, validationError, type Pack, type Question } from '../shared/content.ts'
-import { type PublicMedia, type View } from '../shared/model.ts'
+import { familyId, type PublicMedia, type View } from '../shared/model.ts'
 import { api, message, uuid, Window } from './common.tsx'
 import { TVSurface } from './TV.tsx'
 import { PhoneAnswer, PhoneQuestion } from './Player.tsx'
@@ -26,7 +26,7 @@ function Preview({v,q,pack,version,answer}:{v:View,q:Question,pack:Pack,version:
   }
   const now=Date.now()
   const sample:View={
-    ...v,paused:'',waiting:false,deadline:now+(answer?v.settings.answer:q.seconds)*1000,now,tie:false,cancelled:false,eligible:true,leadersChanged:false,
+    ...v,packId:pack.id,paused:'',waiting:false,deadline:now+(answer?v.settings.answer:q.seconds)*1000,now,tie:false,cancelled:false,eligible:true,leadersChanged:false,
     round:Math.max(round,0)+1,roundTitle:pack.rounds[round]?.title??'Atsarginiai',phase:answer?'answer':'question',
     number:round<0?1:pack.rounds[round].questions.indexOf(q)+1,count:pack.rounds[round]?.questions.length||pack.reserve.length,
     teams:v.teams.map(t=>({...t,eligible:5,voted:3,inactive:false,score:t.score+Number(answer),gained:Number(answer),choice:answer?q.correctOptionId:null})),
@@ -36,7 +36,7 @@ function Preview({v,q,pack,version,answer}:{v:View,q:Question,pack:Pack,version:
       ...(answer?{explanation:q.explanation,correct:q.correctOptionId,reveal:q.reveal?media(q.reveal):undefined,...(q.kind==='gifts'?{pairs:6,odd:true}:{})}:{})
     }
   }
-  return <section className="preview">
+  return <section className={pack.id===familyId?'preview family':'preview'}>
     <h3>TV</h3>
     <div className="tv-frame"><div className="safe"><TVSurface v={sample}/></div></div>
     {q.media?.endsWith('.wav')&&<audio controls src={media(q.media).url}/>}
@@ -56,13 +56,13 @@ export function Editor({v}:{v:View}){
   async function load(version='',keep='') {
     try{
       const data:Edition=await api('admin/pack?version='+version)
-      const live=data.version===data.published?data:await api('admin/pack')
+      const live=data.version===data.published?data:await api('admin/pack?version='+data.published)
       setBase(data);setDraft(data.pack);setOriginal(live.pack);setSwapId('')
       setSelected(allQuestions(data.pack).find(q=>q.id===keep)?.id??data.pack.rounds[0].questions[0].id)
-      setError('')
+      setError('');setStatus('')
     }catch(e){setError(message(e))}
   }
-  useEffect(()=>{load()},[])
+  useEffect(()=>{load(v.admin!.packs.find(p=>p.id===v.packId)?.version)},[])
   if(!base||!draft||!original)return <p className="waiting">{error||'Atveriama…'}</p>
   const all=allQuestions(draft)
   const q=all.find(o=>o.id===selected)!
@@ -123,6 +123,9 @@ export function Editor({v}:{v:View}){
   }
   return <div className="editor-grid">
     <Window title="Klausimų redagavimas" icon={<Pencil/>}><div className="pad">
+      <label>Rinkinys<select value={base.pack.id||''} disabled={busy} onChange={e=>{
+        if(!changed||confirm('Atmesti juodraštį ir atverti kitą rinkinį?'))load(v.admin!.packs.find(p=>p.id===e.target.value)?.version)
+      }}>{v.admin!.packs.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</select></label>
       <label>Versija<select value={base.version} disabled={busy} onChange={e=>{
         if(!changed||confirm('Atmesti juodraštį ir atverti kitą versiją?'))load(e.target.value,selected)
       }}>{base.versions.map(key=><option key={key} value={key}>{key.slice(0,12)} {key===base.published?'· paskelbta':''}</option>)}</select></label>

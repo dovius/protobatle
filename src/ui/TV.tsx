@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Check, Coffee, Crown, AudioLines as EQ, Flag, LockKeyhole, Maximize, Music, Play, QrCode, Trophy, Users, Volume2, X } from 'lucide-react'
-import { duringQuestion, inLobby, phaseNames, quantity, type View } from '../shared/model.ts'
-import { AnswerOptions, Board, Clock, Equalizer, Logo, Media, Name, Pairs, Scene, TeamIcon, Window, sorted, styleColor, type Props } from './common.tsx'
+import { duringQuestion, familyId, inLobby, phaseNames, quantity, type View } from '../shared/model.ts'
+import { AnswerOptions, Board, Clock, Equalizer, FamilyTitle, Logo, Media, Name, Pairs, Scene, TeamIcon, Window, greeting, pictureTip, sorted, styleColor, type Props } from './common.tsx'
 import { useTV } from './audio.ts'
 import './tv.css'
 
@@ -13,10 +13,11 @@ function Ribbon({v}:{v:View}) {
   </div>
 }
 function Lobby({v}:Screen) {
+  const family=v.packId===familyId
   const members=v.people.length
   const rows=members>18?' dense':members>10?' many':''
   return <div className="tv-lobby">
-    <header><Logo/><div className="tv-edition"><span>✦</span> KALĖDOS 2026 <span>✦</span></div></header>
+    <header><Logo/>{family?<FamilyTitle/>:<div className="tv-edition"><span>✦</span> KALĖDOS 2026 <span>✦</span></div>}</header>
     <div className="lobby-content">
       <section className="qr-card">
         <h2><QrCode/> {v.open?'Nuskaityk ir prisijunk':'Registracija uždaryta'}</h2>
@@ -26,7 +27,7 @@ function Lobby({v}:Screen) {
       </section>
       <div className="party">
         <Window title={'Prisijungė '+members} tools={<span className="signal"><span className="led"/> {v.demo?'Demo':v.rehearsal?'Repeticija':'Tinkle'}</span>}>
-          {!members?<div className="no-players"><img src="/art/disc.svg" alt=""/><h2>Kas pirmas?</h2>
+          {!members?<div className="no-players"><img src={family?'/art/sodyba.svg':'/art/disc.svg'} alt=""/><h2>Kas pirmas?</h2>
            <p>Nuskaityk QR kodą telefonu<br/>ir įrašyk slapyvardį.</p></div>:
           <div className={'guests'+rows+(v.people.some(p=>p.name.length>14)?' wide':'')}>{v.people.map(p=>{
             const t=v.teams.find(t=>t.id===p.team)
@@ -37,7 +38,10 @@ function Lobby({v}:Screen) {
           })}</div>}
           <div className="lobby-teams">{v.teams.map(t=><div key={t.id} style={styleColor(t.index)}><TeamIcon t={t}/> {v.teams.length<=3?t.name:t.index+1} <b>{t.members.length}</b></div>)}</div>
         </Window>
-        <div className="tv-tips">
+        {family?<div className="tv-tips">
+          <strong>Tartis galima. Skambinti giminėms nėra prasmės. Visi čia.</strong>
+          <div><Trophy/> {quantity(v.roundCount,'turas')} · {quantity(v.totalQuestions,'klausimas')} · teisingai +1 · greitis nesvarbus</div>
+        </div>:<div className="tv-tips">
           {v.demo&&members<=2?<>
             <div><Users/> {members===2?'Abu prisijungėte! Valdyme spauskite „Pradėti“.':'Dvikovai reikia dviejų žaidėjų su telefonais.'}</div>
             <div><Crown/> Kiekvienas turi savo komandą ir balsuoja už ją.</div>
@@ -45,7 +49,7 @@ function Lobby({v}:Screen) {
             <div><Users/> Balsuok telefonu · komandos atsakymą lemia dauguma.</div>
             <div><Crown/> Jei lygu, sprendžia kapitonas, paskui narių eilė.</div>
           </>}
-          <div><Trophy/> {quantity(v.roundCount,'turas')} · {v.demo?quantity(v.totalQuestions,'klausimas'):'teisingai +1'} · greitis nesvarbus</div></div>
+          <div><Trophy/> {quantity(v.roundCount,'turas')} · {v.demo?quantity(v.totalQuestions,'klausimas'):'teisingai +1'} · greitis nesvarbus</div></div>}
       </div>
     </div>
   </div>
@@ -56,7 +60,7 @@ function Building({v}:Screen) {
   const rows=naming&&v.teams.some(t=>t.members.length>7)
   return <div className="tv-build">
     <Ribbon v={v}/><div className="phase-title"><h1>{naming?'Kaip vadinsitės?':'Piešiame herbus!'}</h1><Clock v={v}/></div>
-    <p>{duel?(naming?'Kiekvienas telefone įrašykite savo komandos vardą.':'Nupieškite po ženklą savo komandos herbui.'):naming?'Visi siūlo pavadinimus telefonu, kapitonas išrenka vieną.':'Kiekvienas piešia savo dalį. Sutarsit, kur bus karūna?'}</p>
+    <p>{duel?(naming?'Kiekvienas telefone įrašykite savo komandos vardą.':'Nupieškite po ženklą savo komandos herbui.'):naming?'Visi siūlo pavadinimus telefonu, kapitonas išrenka vieną.':v.packId===familyId?'Žvilgtelėkit į telefoną. Kiekvienas piešia savo herbo dalį.':'Kiekvienas piešia savo dalį. Sutarsit, kur bus karūna?'}</p>
     <div className={'team-build '+(rows?'roster-rows':'count-'+v.teams.length)}>{v.teams.map(t=>
       <div key={t.id} style={styleColor(t.index)}>
         <Name t={t}/>
@@ -72,9 +76,10 @@ function Intro({v}:Screen) {
     <TeamIcon t={t}/><h1>{t.name}</h1><p>{t.members.map(pid=>v.people.find(p=>p.id===pid)?.name).join(' · ')}</p>
   </div>
   return <div className="round-card" key={v.round}>
-    <div className="sunburst"/><img src="/art/disc.svg" alt=""/>
+    <div className="sunburst"/><img src={v.packId===familyId?'/art/siaudine.svg':'/art/disc.svg'} alt=""/>
     <div className="kicker"><Equalizer/> {v.round} TURAS</div><h1>{v.roundTitle}</h1>
-    <p>{quantity(v.count,'klausimas')} · Už kiekvieną teisingą atsakymą +1</p>
+    <p>{v.intro||quantity(v.count,'klausimas')+' · Už kiekvieną teisingą atsakymą +1'}</p>
+    {v.packId===familyId&&v.round===1&&<strong>{pictureTip}</strong>}
   </div>
 }
 function GameBar({v}:Screen) {
@@ -127,7 +132,7 @@ function TVAnswer({v}:Screen){
           <div key={t.id} className={'team-result'+(t.rank===1?' first':'')} style={styleColor(t.index)}>
             <Name t={t}/>
             <span className={'pick '+(t.choice?'opt-'+t.choice:'none')}>{t.inactive?'Stebi':t.choice?.toUpperCase()??'Neatsakė'}</span>
-            <b className={t.gained?'point':''}>+{t.gained??0}</b><strong>{t.score}</strong>
+            <b className={t.gained?'point':''}>{v.packId===familyId&&v.tie?(t.gained?'✓':'–'):'+'+(t.gained??0)}</b><strong>{t.score}</strong>
           </div>)}</div>
       </div>
     </div>
@@ -136,23 +141,29 @@ function TVAnswer({v}:Screen){
 function Break({v}:Screen){
   return <div className="tv-break">
     <div className="phase-title"><h1><Coffee/> {v.round} turo rezultatai</h1><Clock v={v}/></div>
-    <Board v={v}/><div className="up-next"><Equalizer/> Kitas turas <ArrowRight/> {v.nextTitle}</div>
+    <Board v={v}/>{v.conversation&&<p>{v.conversation}</p>}
+    <div className="up-next"><Equalizer/> Kitas turas <ArrowRight/> {v.nextTitle}</div>
   </div>
 }
 function Final({v}:Screen){
+  const family=v.packId===familyId
   const first=sorted(v).filter(t=>t.rank===1)
-  const podium=sorted(v).slice(0,Math.max(3,first.length))
+  const podium=family?sorted(v):sorted(v).slice(0,Math.max(3,first.length))
   const rest=sorted(v).slice(podium.length)
-  if(podium.length>=2) [podium[0],podium[1]]=[podium[1],podium[0]]
+  if(podium.length>=2) {
+    const center=family?Math.floor((podium.length-1)/2):1
+    podium.splice(center,0,podium.shift()!)
+  }
   return <div className="finale">
-    <div className="sunburst"/><div className="kicker">✦ PROTOBETLAS.EXE · {v.demo?'DEMO':'KALĖDOS 2026'} ✦</div>
+    <div className="sunburst"/><div className="kicker">✦ PROTOBETLAS.EXE · {v.demo?'DEMO':family?'ŠEIMOS KALĖDOS 2026':'KALĖDOS 2026'} ✦</div>
     <h1><Trophy/> {first.length>1?'Pirmą vietą dalijasi':v.demo?'„Demo“ nugalėtojai':'Vakaro čempionai'}</h1>
     <div className={'podium size-'+podium.length}>
       {podium.map(t=><div key={t.id} className={'pod rank-'+t.rank} style={styleColor(t.index)}>
-        <TeamIcon t={t}/><div className="pod-info"><h2>{t.name}</h2><p>{t.score} tšk.</p></div><div className="pod-rank">{t.rank}</div>
+        <TeamIcon t={t}/><div className="pod-info"><h2>{t.name}</h2><p>{t.score}{family?' / '+v.totalQuestions:' tšk.'}</p></div><div className="pod-rank">{t.rank}</div>
       </div>)}
     </div>
     {!!rest.length&&<div className="rest">{rest.map(t=><div key={t.id}><b>{t.rank}.</b><Name t={t}/> {t.score} tšk.</div>)}</div>}
+    {family&&<p>{greeting}</p>}
   </div>
 }
 export function TVSurface({v}:Screen){
@@ -173,8 +184,8 @@ export function TV(props:Props){
   const audio=useTV(props)
   const [tools,setTools]=useState(false)
   const volume=<label className="volume"><Volume2/><input aria-label="Garsumas" type="range" min=".05" max="1" step=".01" value={audio.volume} onChange={e=>audio.setVolume(Number(e.target.value))}/>{Math.round(audio.volume*100)} %</label>
-  return <main className="tv" onErrorCapture={event=>{
-    if(v.phase==='question'&&!v.paused&&event.target instanceof HTMLImageElement&&event.target.closest('.tv-media'))
+  return <main className={v.packId===familyId?'tv family':'tv'} onErrorCapture={event=>{
+    if(v.packId!==familyId&&v.phase==='question'&&!v.paused&&event.target instanceof HTMLImageElement&&event.target.closest('.tv-media'))
       props.send('mediaError',{cycle:v.cycle})
   }}>
     <Scene festive={!audio.ready||inLobby(v.phase)||v.phase==='final'}/>

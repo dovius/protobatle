@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Crown, Flag, LockKeyhole, Pencil, Send as PaperPlane, Trophy, Users } from 'lucide-react'
-import { inLobby, type TeamView, type View } from '../shared/model.ts'
-import { AnswerOptions, Board, Clock, Logo, Media, Name, Pairs, Rules, SaveCrest, Scene, Status, TeamIcon, Window, answerText, sorted, styleColor, type Props } from './common.tsx'
+import { familyId, familyNames, inLobby, type TeamView, type View } from '../shared/model.ts'
+import { AnswerOptions, Board, Clock, Logo, Media, Name, Pairs, Rules, SaveCrest, Scene, Status, TeamIcon, Window, answerText, greeting, pictureTip, sorted, styleColor, type Props } from './common.tsx'
 import { DrawingPad } from './Drawing.tsx'
 import './phone.css'
 
@@ -16,7 +16,7 @@ function Lobby({v,send,connected}:Props) {
     <Window title="Komandos" icon={<Users/>} tools={<span>{v.people.length} / {duel?2:30}</span>}>
       <div className="pad">
         <h2>{duel?(v.people.length<2?'Laukiame antro žaidėjo':'Abu prisijungėte!'):me.team?'Tavo komanda pažymėta':'Rinkis komandą'}</h2>
-        <p>{duel?'Žaidžiant dviese kiekvienas turi savo komandą.':me.team?'Iki starto dar gali persigalvoti.':'Arba palauk burtų. Vietą gausi automatiškai.'}</p>
+        <p>{duel?'Žaidžiant dviese kiekvienas turi savo komandą.':me.team?'Iki starto dar gali persigalvoti.':v.packId===familyId?'Susėskit po 3–5 iš skirtingų kartų arba palaukit burtų.':'Arba palauk burtų. Vietą gausi automatiškai.'}</p>
         <div className={duel?'team-list duel':'team-list'}>{v.teams.map(t=><button key={t.id} style={styleColor(t.index)} disabled={duel||!connected} aria-pressed={me.team===t.id} onClick={()=>send('choose',{team:t.id})}>
           <div><Name t={t}/>{!!t.members.length&&<small>{t.members.map(pid=>(t.captain===pid?'♛ ':'')+v.people.find(p=>p.id===pid)?.name).join(' · ')}</small>}</div>
           {t.id===me.team?<Check/>:<b>{t.members.length}</b>}
@@ -43,7 +43,7 @@ function Naming({v,send,team,connected}:Props&{team:TeamView}) {
       <h2>{captain?'Tu renkiesi vardą!':'Pasiūlyk pavadinimą'}</h2>
       <p>{team.members.length===1?'Sugalvok savo komandos pavadinimą.':captain?'Įrašyk sutartą vardą arba pasirink komandos pasiūlymą.':'Kapitonas parinks vieną vardą iš visų pasiūlymų.'}</p>
       <form className="stack" onSubmit={e=>{e.preventDefault();submit(name)}}>
-        <input aria-label="Komandos vardas" required maxLength={22} minLength={2} placeholder="Pvz., Pingas 999" value={name} onChange={e=>setName(e.target.value)}/>
+        <input aria-label="Komandos vardas" required maxLength={22} minLength={2} placeholder={'Pvz., '+(v.packId===familyId?familyNames[team.index]:'Pingas 999')} value={name} onChange={e=>setName(e.target.value)}/>
         <button className="primary" disabled={locked||name.trim().length<2}><PaperPlane/>{captain?'Patvirtinti vardą':'Siūlyti'}</button>
       </form>
       {sent&&<p className="accepted" role="status"><Check/> {captain?'Parinkta':'Pasiūlyta'} „{sent}“</p>}
@@ -90,7 +90,8 @@ export function PhoneQuestion({v,send,connected}:Props) {
 }
 export function PhoneAnswer({v,team}:{v:View,team:TeamView}){
   const q=v.question!
-  return <Window title={team.gained?'Taškas jūsų komandai!':'Atsakymas'} icon={team.gained?<Trophy/>:<Flag/>} tools={<Clock v={v}/>}>
+  const playoff=v.tie&&v.packId===familyId
+  return <Window title={team.gained?(playoff?'Atsakėte teisingai!':'Taškas jūsų komandai!'):'Atsakymas'} icon={team.gained?<Trophy/>:<Flag/>} tools={<Clock v={v}/>}>
     <div className="pad">
       <div className="correct"><small>Teisingas atsakymas</small><h2>{answerText(v,q.correct)}</h2></div>
       <p>{q.explanation}</p>
@@ -99,7 +100,7 @@ export function PhoneAnswer({v,team}:{v:View,team:TeamView}){
         <div><small>Tu pasirinkai</small><strong>{v.vote?answerText(v,v.vote):'Nebalsavai'}</strong></div>
         <div><small>Komanda pasirinko</small><strong>{team.inactive?'Nedalyvavo':answerText(v,team.choice)}</strong></div>
       </div>
-      <strong className="caption">Šįkart +{team.gained??0} · Iš viso {team.score} tšk.</strong>
+      <strong className="caption">{playoff?'Lygiųjų sprendimas':'Šįkart +'+(team.gained??0)} · Iš viso {team.score} tšk.</strong>
     </div>
   </Window>
 }
@@ -110,13 +111,16 @@ function Stage({v,team}:Props&{team:TeamView}) {
       <TeamIcon t={current}/><h1>{current.name}</h1>{team.crest&&<SaveCrest team={team}/>}</section>
   }
   if(v.phase==='round')return <section className="phone-stage"><span className="kicker">{v.round} TURAS</span>
-    <h1>{v.roundTitle}</h1><TeamIcon t={team}/><Clock v={v}/></section>
+    <h1>{v.roundTitle}</h1>{v.intro&&<p>{v.intro}</p>}
+    {v.packId===familyId&&v.round===1&&<strong>{pictureTip}</strong>}<TeamIcon t={team}/><Clock v={v}/></section>
   if(v.phase==='break'||v.phase==='final') {
     const final=v.phase==='final'
     const winners=sorted(v).filter(t=>t.rank===1)
     return <div className="stage-scores"><div className="question-top"><h2>{final?'Galutinė lentelė':'Pertrauka'}</h2>{!final&&<Clock v={v}/>}</div>
       {final&&<div className="phone-winners">{winners.map(t=><TeamIcon key={t.id} t={t}/>)}</div>}
       <Board v={v}/>
+      {v.conversation&&<strong>{v.conversation}</strong>}
+      {final&&v.packId===familyId&&<strong>{greeting}</strong>}
       {v.nextTitle&&!final&&<p>Toliau – „{v.nextTitle}“</p>}
       <SaveCrest team={team}/>
     </div>
@@ -126,7 +130,7 @@ function Stage({v,team}:Props&{team:TeamView}) {
 export function Player(props:Props){
   const {v}=props, team=v.teams.find(t=>t.id===v.me?.team)
   const drawing=v.phase==='drawing'&&!!v.slots
-  return <main className={'phone'+(drawing?' drawing':'')}>
+  return <main className={'phone'+(v.packId===familyId?' family':'')+(drawing?' drawing':'')}>
     <Scene festive={inLobby(v.phase)||v.phase==='final'}/>
     <div className="phone-inner">
       {inLobby(v.phase)?<Logo small/>:team&&!drawing&&<TeamBanner team={team}/>}

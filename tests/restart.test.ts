@@ -7,9 +7,9 @@ import { mkdtempSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { id } from '../src/server/rules.ts'
-import type { View } from '../src/shared/model.ts'
+import { familyId, type View } from '../src/shared/model.ts'
 
-test('Tikras SIGKILL po priimto balso ir po taškų. Tos pačios sesijos atkuria pauzę', {timeout:30000}, async t=>{
+for(const packId of [undefined,familyId])test((packId?'Šeimos':'Draugų')+' partija po SIGKILL priėmus balsą ir skyrus taškus. Tos pačios sesijos atkuria pauzę', {timeout:30000}, async t=>{
   const dir=mkdtempSync(join(tmpdir(),'protobetlas-restart-')),secret=id()
   const probe=createServer().listen(0,'127.0.0.1')
   await once(probe,'listening')
@@ -55,6 +55,10 @@ test('Tikras SIGKILL po priimto balso ir po taškų. Tos pačios sesijos atkuria
     assert.equal(statSync(join(dir,file)).mode&0o077,0)
   const admin=client('admin'),tv=client('tv')
   await admin.call('login',{password:secret})
+  if(packId){
+    const v=await admin.state()
+    await admin.call('admin/game',{action:'create',control:v.admin!.control,gameId:v.gameId,commandId:id(),packId})
+  }
   await tv.call('pair',await admin.call('admin/pair',{}))
   await tv.connect();await tv.call('tv',{sound:true})
   const code=(await admin.state()).code
@@ -63,7 +67,12 @@ test('Tikras SIGKILL po priimto balso ir po taškų. Tos pačios sesijos atkuria
   const p=players[0]
   await admin.action('begin')
   for(let i=0;i<5;i++)await admin.action('next')
+  if(packId)for(let i=1;i<5;i++){
+    await tv.action('ready');await admin.action('lock');await admin.action('reveal')
+    await admin.action('next');await admin.action('next')
+  }
   await tv.action('ready')
+  if(packId)await tv.action('shown')
   const unique=id()
   await p.action('vote',{choice:'b',commandId:unique})
   const before=await p.state()
@@ -75,6 +84,9 @@ test('Tikras SIGKILL po priimto balso ir po taškų. Tos pačios sesijos atkuria
   await kill()
   await boot()
   const after=await p.state()
+  assert.equal(after.packId,packId)
+  assert.equal(after.totalQuestions,packId?30:50)
+  assert.deepEqual(after.question,before.question)
   assert.equal(after.me?.id,before.me?.id)
   assert.equal(after.vote,'b')
   assert.equal(after.attemptId,before.attemptId)
@@ -98,5 +110,10 @@ test('Tikras SIGKILL po priimto balso ir po taškų. Tos pačios sesijos atkuria
   assert.equal(check.scores.reduce((a:number,b:number)=>a+b),1)
   const votes=await admin.call('admin/log?type=vote')
   assert.equal(votes.total,1)
+  if(packId){
+    await tv.connect();await tv.call('tv',{sound:true})
+    await admin.action('resume');await admin.action('next');await admin.action('next')
+    assert.equal((await admin.state()).admin!.nextIds.at(-1),'sk26-30')
+  }
   await kill()
 })

@@ -5,13 +5,13 @@ import { promisify } from 'node:util'
 import { readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { command, csv, replay, Store } from '../src/server/store.ts'
-import { database, Catalog, demoRoot, savePack, readPack } from '../src/server/catalog.ts'
+import { database, Catalog, demoRoot, familyRoot, savePack, readPack } from '../src/server/catalog.ts'
 import { fresh } from './helpers.ts'
 import { id, gifts, teamOf } from '../src/server/rules.ts'
 import { view } from '../src/server/view.ts'
 import { allQuestions } from '../src/shared/content.ts'
 import { layout } from '../src/shared/crest.ts'
-import { letters, type Actor } from '../src/shared/model.ts'
+import { familyId, familyNames, letters, type Actor } from '../src/shared/model.ts'
 
 const admin:Actor={role:'admin',id:id()},tv:Actor={role:'tv',id:id()}
 const player=(pid=id()):Actor=>({role:'player',id:pid})
@@ -35,6 +35,149 @@ async function fixture(t:TestContext,count=15) {
   }
   return {...f,run,join,players,next,start}
 }
+test('Šeimos Kalėdos – 3 × 10, trys atsarginiai ir nepriklausomos versijos',async t=>{
+  const {s,cat,dir,run}=await fixture(t,0)
+  const old=structuredClone(s.game),original=cat.current()
+  const version=await cat.install(familyRoot)
+  assert.deepEqual(s.game,old)
+  assert.equal(cat.current(),original)
+  assert.equal(cat.current(familyId),version)
+  const {pack,hashes}=cat.edition(version),all=allQuestions(pack)
+  assert.deepEqual(pack.rounds.map(r=>r.questions.length),[10,10,10])
+  assert.equal(pack.reserve.length,3)
+  assert.equal(all.map(q=>q.correctOptionId).join(''),'bdacbadbcacadbdcabcdbcadabbdacbda')
+  const ids=new Set(allQuestions(readPack()).map(q=>q.id))
+  for(const [i,q] of all.entries()){
+    assert.equal(q.id,'sk26-'+(i<30?String(i+1).padStart(2,'0'):'r'+(i-29)))
+    assert.equal(ids.has(q.id),false)
+    assert.deepEqual(q.options.map(o=>o.id),letters)
+    assert.equal(new Set(q.options.map(o=>o.text)).size,4)
+    assert.equal(q.options.filter(o=>o.id===q.correctOptionId).length,1)
+    assert.equal(q.seconds,[6,32].includes(i+1)?45:[10,20,29].includes(i+1)?50:35)
+    assert.ok(q.explanation&&q.verification.detail)
+  }
+  assert.doesNotMatch(JSON.stringify(pack),/�|Ã|Å|Ä/)
+  assert.deepEqual(all.filter(q=>q.media).map(q=>q.id),['sk26-03','sk26-05','sk26-09','sk26-11','sk26-19','sk26-23'])
+  assert.equal(all[29].reveal,'sk30.webp')
+  await cat.verify(version)
+  const output=join(dir,'seimos')
+  savePack(pack,output,f=>cat.blob(hashes[f]))
+  assert.equal(await cat.install(output),version)
+  s.create(admin,0,id(),undefined,familyId)
+  const next=structuredClone(pack)
+  next.rounds[1].questions[0].explanation+=' Patikra.'
+  const edited=cat.put({pack:next,hashes})
+  assert.equal(cat.current(),original)
+  assert.equal(s.game.version,version)
+  run('updateSlot',{qid:'sk26-11'})
+  assert.equal(s.game.slots[10].version,edited)
+  assert.equal(s.game.slots[11].version,version)
+  cat.publish(version)
+  const db=database(join(dir,'tuscia'))
+  t.after(()=>db.close())
+  const target=new Store(new Catalog(db,join(dir,'vaizdai')),s.archiveKey)
+  await target.restore(s.archive(),admin,true)
+  assert.equal(target.cat.current(),original)
+  assert.equal(target.cat.current(familyId),version)
+  assert.deepEqual(target.game.slots,s.game.slots)
+  assert.deepEqual(s.row(old.id).state,old)
+})
+
+test('Šeimos partija nuo pradžios iki bendros pergalės. Papildomas balsavimas nekeičia 30 taškų ribos',async t=>{
+  const {s,cat,join,run}=await fixture(t,0)
+  await cat.install(familyRoot)
+  s.create(admin,0,id(),undefined,familyId)
+  const players=[join('Pirma pora'),join('Antra pora')]
+  let now=Date.now(),breaks=0,n=0
+  run('begin')
+  const start=Date.now()
+  assert.equal(s.game.settings.drawing,60)
+  while(s.game.phase!=='final'){
+    const g=s.game
+    if(g.phase==='loading'){
+      const {id:attemptId,q}=g.attempt!
+      const act=(action:string,who:Actor,choice?:string)=>s.run(command(s.game,action,{attemptId,cycle:s.game.cycle,choice}),who,true,now)
+      act('ready',tv)
+      if(q.media)act('shown',tv)
+      for(const player of players)act('vote',player,q.correctOptionId)
+      assert.equal(s.game.phase,'question')
+      assert.equal(s.game.deadline-now,q.seconds*1000)
+      n++
+      continue
+    }
+    if(g.phase==='break'){
+      assert.equal(g.deadline-now,75000)
+      assert.equal(n,++breaks*10)
+      assert.ok(view(s,tv,present,'').conversation)
+    }
+    if(g.phase==='locked')assert.equal(g.deadline-now,2000)
+    assert.ok(g.deadline>0)
+    now=g.deadline
+    s.run(command(g,'tick'),{role:'server',id:'server'},true,now)
+  }
+  assert.equal(breaks,2)
+  assert.equal(n,30)
+  assert.ok(now-start>34*60000&&now-start<40*60000)
+  assert.ok(s.game.teams.every(t=>familyNames.includes(t.name)&&s.game.crests[t.id]))
+  assert.deepEqual(s.verify().scores,[30,30])
+  assert.deepEqual(view(s,tv,present,'').teams.map(t=>t.rank),[1,1])
+  run('tie',{reason:'Abi komandos nori dar vieno klausimo'})
+  run('ready',{},tv)
+  run('vote',{choice:s.game.attempt!.q.correctOptionId},player(s.game.teams[0].captain))
+  run('lock');run('reveal');run('next');run('next')
+  assert.deepEqual(s.verify().scores,[30,30])
+  assert.deepEqual(view(s,tv,present,'').teams.map(t=>t.rank),[1,2])
+  assert.equal(s.game.slots.length,30)
+})
+
+test('Šeimos vaizdų triktys, praleidimas ir keitimas naudoja tik laisvą atsargą',async t=>{
+  const {s,cat,dir,run,next,join:guest}=await fixture(t,0)
+  const version=await cat.install(familyRoot)
+  const original=cat.edition(version)
+  const damaged=join(dir,'truksta')
+  savePack(original.pack,damaged,f=>cat.blob(original.hashes[f]))
+  for(const name of ['sk03.webp','sk05.webp','sk09.webp'])unlinkSync(join(damaged,'media',name))
+  await assert.rejects(cat.install(damaged),/ENOENT/)
+  const warn=t.mock.method(console,'warn',()=>{})
+  const fallback=await cat.install(damaged,true,'text')
+  warn.mock.restore()
+  await cat.verify(fallback)
+  for(const i of [3,5,9])assert.equal(cat.edition(fallback).pack.rounds[0].questions[i-1].media,null)
+  s.create(admin,0,id(),undefined,familyId)
+  guest('Pirmi');guest('Antri');run('begin')
+  assert.equal(s.game.slots[29].qid,'sk26-r1')
+  for(const mode of ['trūksta','klaida','peršokta','pakeista','neparodyta','rodoma']){
+    if(mode==='trūksta')cat.put({...original,hashes:{...original.hashes,'sk05.webp':'1'.repeat(64)}})
+    else cat.publish(version)
+    s.create(admin,0,id(),undefined,familyId)
+    guest('Pirmi');guest('Antri')
+    run('begin')
+    if(mode==='trūksta')assert.equal(s.game.slots[29].qid,'sk26-r1')
+    next();next();next();next();next()
+    for(let i=1;i<=9;i++){
+      if([3,9].includes(i)){
+        const before=s.game.attempt!.q
+        run('mediaError',{},tv)
+        assert.ok(!s.game.paused&&!s.game.attempt!.q.media)
+        assert.ok(s.game.attempt!.q.question.includes(original.pack.media[before.media!].alt))
+      }
+      if(i===5){
+        if(mode==='klaida')run('mediaError',{},tv)
+        if(mode==='pakeista')run('reserve',{reason:'Keičiam bandymui'})
+        if(mode==='peršokta'){run('cancel',{reason:'Praleidžiame'});next();continue}
+      }
+      run('ready',{},tv)
+      if(i===5&&mode==='rodoma')run('shown',{},tv)
+      run('lock');run('reveal');next();next()
+    }
+    assert.equal(s.game.slots[29].qid,mode==='rodoma'?'sk26-30':mode==='pakeista'?'sk26-r2':'sk26-r1')
+    assert.equal(s.game.slots.length,30)
+    assert.equal(new Set(s.game.slots.map(slot=>slot.qid)).size,30)
+    assert.ok(!s.game.reserve.some(r=>s.game.slots.some(slot=>slot.qid===r.qid)))
+    s.verify()
+  }
+})
+
 test('Komandos ir herbo kompozicijos visiems dydžiams',async t=>{
   const {s,run}=await fixture(t,0)
   for(const [n,k,sizes] of [[4,0,[2,2]],[14,0,[5,5,4]],[15,0,[5,5,5]],[16,0,[6,5,5]],[16,4,[4,4,4,4]],[23,0,[5,5,5,4,4]],[30,6,[5,5,5,5,5,5]]] as const){

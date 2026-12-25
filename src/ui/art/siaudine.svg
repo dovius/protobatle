@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -104 208 208" fill="none" stroke="#efbc66" stroke-width="3" stroke-linejoin="round">
+  <defs>
+    <g id="arm">
+      <path d="M0-99 18-56 0-16-18-56Z M-18-56H18 M0-99V-16" />
+      <path d="M-5-86 0-55 5-86 M-10-67 0-46 10-67 M-15-48 0-30 15-48" stroke="#ffdf94" stroke-width="2"/>
+      <path d="M19-50 24-58 22-49 10-25Z" fill="#ffda87"/>
+      <circle cy="-56" r="4" fill="#fbf0b2" stroke="none"/>
+      <circle cy="-98" r="3" fill="#efbc66"/>
+    </g>
+    <g id="pair"><use href="#arm"/><use href="#arm" transform="rotate(45)"/></g>
+  </defs>
+  <use href="#pair"/><use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/><use href="#pair" transform="rotate(270)"/>
+  <path d="M0-25 18-18 25 0 18 18 0 25-18 18-25 0-18-18Z" stroke="#fff1bc"/>
+  <path d="M-18 0 0-18 18 0 0 18Z M-13-13H13V13H-13Z"/>
+  <circle r="6" fill="#ffe59e"/>
+</svg>

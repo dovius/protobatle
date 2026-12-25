@@ -1,0 +1,363 @@
+{
+  "id": "sk26-t3",
+  "title": "Tyliau, jau rodo!",
+  "intro": "Televizorius vienas. Pultelis kažkur po pagalve.",
+  "questions": [
+    {
+      "id": "sk26-21",
+      "kind": "choice",
+      "topic": "Televizijos virtuvė",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kuris televizijos kulinaras taip gardžiai ragaudavo savo patiekalą, kad nuvirsdavo nuo kėdės?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Linas Samėnas"
+        },
+        {
+          "id": "b",
+          "text": "Gustavas"
+        },
+        {
+          "id": "c",
+          "text": "Alfas Ivanauskas"
+        },
+        {
+          "id": "d",
+          "text": "Gian Luca"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tai buvo firminis „Gustavo enciklopedijos“ numeris. Namuose pakanka pasakyti „skanu“.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "LRT pokalbyje su Audriumi Rakausku aptariamas Gustavo kritimas nuo kėdės paragavus maisto.",
+        "urls": [
+          "https://www.lrt.lt/naujienos/laisvalaikis/14/1064969/gustavo-enciklopedijos-kurejas-apie-personazo-vardo-populiaruma-ir-kritimus-nuo-kedes"
+        ]
+      }
+    },
+    {
+      "id": "sk26-22",
+      "kind": "choice",
+      "topic": "Išvykimas",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Pirmame filme „Vienas namuose“ šeima palieka Keviną namie. Į kurį miestą išskrenda visi kiti?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Į Londoną"
+        },
+        {
+          "id": "b",
+          "text": "Į Niujorką"
+        },
+        {
+          "id": "c",
+          "text": "Į Paryžių"
+        },
+        {
+          "id": "d",
+          "text": "Į Romą"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Šeima išskrenda į Paryžių. Kad vienu keleiviu per mažai, paaiškėja jau pakilus.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Amerikos kino instituto 1990 m. filmo „Home Alone“ siužeto aprašyme nurodoma šeimos kelionė į Paryžių.",
+        "urls": [
+          "https://catalog.afi.com/Film/58544-HOME-ALONE"
+        ]
+      }
+    },
+    {
+      "id": "sk26-23",
+      "kind": "choice",
+      "topic": "Sena kasetė",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Ant senos kasetės užrašyta „Pamiršk mane“, „Vandens ženklai“, „Laužai“. Kurios grupės tai hitai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Hiperbolės“"
+        },
+        {
+          "id": "b",
+          "text": "„Vairo“"
+        },
+        {
+          "id": "c",
+          "text": "„Poliarizuotų stiklų“"
+        },
+        {
+          "id": "d",
+          "text": "„Anties“"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Visi trys kūriniai yra „Hiperbolės“. Dabar paaiškės, kas prie stalo dar moka priedainį.",
+      "media": "sk23.webp",
+      "verification": {
+        "type": "source",
+        "detail": "LRT publikacijoje visi trys pavadinimai išvardyti tarp grupės „Hiperbolė“ hitų. Panaudoti tik kūrinių pavadinimai.",
+        "urls": [
+          "https://www.lrt.lt/naujienos/muzika/680/2500476/ryskus-sveciai-atskleisti-atlikejai-arenose-dainuosiantys-su-hiperboles-legendomis"
+        ]
+      }
+    },
+    {
+      "id": "sk26-24",
+      "kind": "choice",
+      "topic": "Televizijos užkulisiai",
+      "difficulty": "hard",
+      "seconds": 35,
+      "question": "Ankstyvojoje Lietuvos televizijoje studiją kaitino lempos. Kaip diktorius Juozas Baranauskas vėsinosi žiūrovams nematant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sėdėjo ant ledo luito"
+        },
+        {
+          "id": "b",
+          "text": "Įsijungdavo ventiliatorių"
+        },
+        {
+          "id": "c",
+          "text": "Apsiaudavo šlapias kojines"
+        },
+        {
+          "id": "d",
+          "text": "Merkė kojas į šaltą vandenį"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Po stalu stovėjo dubuo su šaltu vandeniu. Į kadrą patekdavo tik viršutinė istorijos dalis.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "LRT televizijos istorijoje konkrečiai minimas Juozas Baranauskas, studijos lempos ir dubuo su šaltu vandeniu po stalu.",
+        "urls": [
+          "https://www.lrt.lt/naujienos/laisvalaikis/14/1114285/televizijos-laidu-pradzia-mazyteje-studijoje-dirbe-diktoriai-vesindavosi-dubenyje-mirkydami-kojas"
+        ]
+      }
+    },
+    {
+      "id": "sk26-25",
+      "kind": "choice",
+      "topic": "Gatvės pokalbiai",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Juras Jankevičius su mikrofonu stabdo praeivius ir visų teiraujasi to paties. Kokią laidą žiūrime?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Klausimėlį“"
+        },
+        {
+          "id": "b",
+          "text": "„Taip ir ne“"
+        },
+        {
+          "id": "c",
+          "text": "„Dviračio žinias“"
+        },
+        {
+          "id": "d",
+          "text": "„Kaukę“"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "„Klausimėlyje“ į tą patį klausimą buvo galima išgirsti labai skirtingų atsakymų.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "„Respublikos“ interviu 400-osios laidos proga Juras Jankevičius pristatomas kaip „Klausimėlio“ vedėjas, kalbinęs praeivius.",
+        "urls": [
+          "https://www.respublika.lt/lt/naujienos/pramogos/kinas_muzika_tv/klausimelio_isskirtinumas__stabilumas/"
+        ]
+      }
+    },
+    {
+      "id": "sk26-26",
+      "kind": "choice",
+      "topic": "Malūnas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Malūnas sukasi be vėjo. Baltaragis sudarė sandėrį su Pinčiuku. Kokį lietuvišką filmą įjungėme?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Tadą Blindą“"
+        },
+        {
+          "id": "b",
+          "text": "„Velnio nuotaką“"
+        },
+        {
+          "id": "c",
+          "text": "„Riešutų duoną“"
+        },
+        {
+          "id": "d",
+          "text": "„Gražuolę“"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Gediminas Girdvainis filme „Velnio nuotaka“ vaidino Pinčiuką. O Girdvainį – Regimantas Adomaitis!",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Lietuvių filmų centro „Velnio nuotakos“ apraše nurodyti Baltaragis, Pinčiukas ir Girdvainis bei jų vaidmenis atlikę aktoriai.",
+        "urls": [
+          "https://www.lfc.lt/lt/Page=MovieList&ID=333&Com=1"
+        ]
+      }
+    },
+    {
+      "id": "sk26-27",
+      "kind": "choice",
+      "topic": "Sporto dainos",
+      "difficulty": "easy",
+      "seconds": 35,
+      "question": "Kuri Marijono Mikutavičiaus daina buvo sukurta Sidnėjaus olimpinėms žaidynėms?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Pasveikinkit vieni kitus“"
+        },
+        {
+          "id": "b",
+          "text": "„Trys milijonai“"
+        },
+        {
+          "id": "c",
+          "text": "„Aš tikrai myliu Lietuvą“"
+        },
+        {
+          "id": "d",
+          "text": "„Ar mylėsi tu mane?“"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "„Trys milijonai“. Pats atlikėjas pasakojo, kad iš pradžių kai kurios radijo stotys net nenorėjo jos groti.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "LRT pasakojime apie sporto himnus aptariamas 2000 m. olimpiados užsakymas. Antra nuoroda tiesiogiai neatsivėrė, apie radijo stočių atsisakymą patvirtinta iš to paties LRT interviu paieškos ištraukos.",
+        "urls": [
+          "https://www.lrt.lt/naujienos/sportas/10/1202347/kaip-gimsta-sporto-himnai-triju-milijonu-sekmes-paslaptis-ir-aplinkybes-sunkiai-isivaizduojamos-siandien",
+          "https://www.lrt.lt/naujienos/kalba_vilnius/32/114452/m._mikutavicius_apie_tris_milijonus_radijo_stotys_atsisake_groti"
+        ]
+      }
+    },
+    {
+      "id": "sk26-28",
+      "kind": "choice",
+      "topic": "Senasis serialas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Kas suvaidino Tadą Blindą senajame lietuviškame televizijos seriale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Donatas Banionis"
+        },
+        {
+          "id": "b",
+          "text": "Regimantas Adomaitis"
+        },
+        {
+          "id": "c",
+          "text": "Juozas Budraitis"
+        },
+        {
+          "id": "d",
+          "text": "Vytautas Tomkus"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Senajame seriale Tadą Blindą suvaidino Vytautas Tomkus.",
+      "media": null,
+      "verification": {
+        "type": "source",
+        "detail": "Lietuvių filmų centro serialo „Tadas Blinda“ aktorių sąraše prie pagrindinio vaidmens nurodytas Vytautas Tomkus.",
+        "urls": [
+          "https://www.lfc.lt/lt/Page=AMovieList&ID=326&GenreID=454"
+        ]
+      }
+    },
+    {
+      "id": "sk26-29",
+      "kind": "choice",
+      "topic": "Laikrodžio dūžiai",
+      "difficulty": "medium",
+      "seconds": 50,
+      "question": "TV ekrane laikrodis muša vienodais tarpais. Nuo pirmo iki šešto dūžio praeina 5 sekundės. Kiek nuo pirmo iki dvylikto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "11 sekundžių"
+        },
+        {
+          "id": "b",
+          "text": "10 sekundžių"
+        },
+        {
+          "id": "c",
+          "text": "12 sekundžių"
+        },
+        {
+          "id": "d",
+          "text": "15 sekundžių"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Tarp šešių dūžių yra penki tarpai po sekundę. Tarp dvylikos – vienuolika.",
+      "media": null,
+      "verification": {
+        "type": "derivation",
+        "detail": "6 − 1 = 5 tarpai. 5 s padaliję iš 5 gauname 1 s. Nuo pirmo iki dvylikto yra 12 − 1 = 11 tarpų, todėl praeina 11 s."
+      }
+    },
+    {
+      "id": "sk26-30",
+      "kind": "choice",
+      "topic": "Paskutinis klausimas",
+      "difficulty": "medium",
+      "seconds": 35,
+      "question": "Paskutinis klausimas. Pirmame ture šalia kasetės stovėjo atidaryta mėlyna sausainių dėžė. Kas buvo jos viduje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sviestiniai sausainiai"
+        },
+        {
+          "id": "b",
+          "text": "Eglutės žaisliukai"
+        },
+        {
+          "id": "c",
+          "text": "Siūlai ir žirklutės"
+        },
+        {
+          "id": "d",
+          "text": "Mandarinai"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Siūlai ir žirklutės. O juk kažkada toje dėžėje tikrai buvo sausainių.",
+      "media": null,
+      "reveal": "sk30.webp",
+      "verification": {
+        "type": "derivation",
+        "detail": "Pirmo turo penkto klausimo paveiksle, dešinėje, atidarytoje dėžėje yra trys siūlų ritės ir raudonos žirklutės. Atsakymo vaizdas parengtas iš to paties kadro."
+      }
+    }
+  ]
+}

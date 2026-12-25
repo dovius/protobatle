@@ -12,6 +12,8 @@ import {inspectLayout} from './layout.ts'
 import {shortGame,inspectCrowd} from './crowd.ts'
 import {inspectAdmin} from './admin.ts'
 import {openDemo,playDemo} from './demo.ts'
+import {openFamily,playFamily} from './family.ts'
+import {familyRoot} from '../src/server/catalog.ts'
 import {connectStream,fresh} from './helpers.ts'
 
 async function waitFor(condition:()=>boolean) {
@@ -23,6 +25,7 @@ const chrome=process.argv.includes('--chrome')
 const macFirefox='/Applications/Firefox.app/Contents/MacOS/firefox'
 const nativeFirefox=engine===firefox&&existsSync(macFirefox)
 const {s,secret,dir,cleanup}=await fresh()
+await s.cat.install(familyRoot)
 const browser=await engine.launch(nativeFirefox?{channel:'moz-firefox',executablePath:macFirefox,
   firefoxUserPrefs:{'browser.download.folderList':2,'browser.download.dir':dir,'browser.download.useDownloadDir':true,'ui.prefersReducedMotion':1}
 }:{channel:chrome?'chrome':undefined})
@@ -41,9 +44,10 @@ if (!addr || typeof addr === 'string') throw Error('Nėra adreso')
 const base='http://127.0.0.1:'+addr.port
 const evening=process.argv.includes('--evening')
 const demo=process.argv.includes('--demo')
+const family=process.argv.includes('--family')
 const automatic=evening||process.argv.includes('--auto')
 const temporary=process.argv.includes('--temporary')
-const images=evening?'.tmp/vakaras/':chrome?'.tmp/chrome/':process.argv.includes('--gallery')&&!temporary?'docs/screenshots/':'.tmp/'+engine.name()+'/'
+const images=family?'.tmp/seimos-'+engine.name()+'/':evening?'.tmp/vakaras/':chrome?'.tmp/chrome/':process.argv.includes('--gallery')&&!temporary?'docs/screenshots/':'.tmp/'+engine.name()+'/'
 mkdirSync('.tmp',{recursive:true})
 mkdirSync(images,{recursive:true})
 const errors:string[]=[]
@@ -111,7 +115,9 @@ try {
     }
   }
   await snap(tv,'05-tv-tuscias')
-  if(demo) {
+  if(family){
+    await openFamily(s,admin,tv,snap,evening)
+  } else if(demo) {
     await openDemo(s,admin,tv,snap)
   } else if (automatic&&!evening) {
     await admin.getByText('Partijos ir repeticija').click()
@@ -128,6 +134,10 @@ try {
   assert.ok(!qr.data.includes('admin'))
   const joinPath=new URL(qr.data)
   await phone.goto(base+joinPath.pathname+joinPath.search)
+  if(family) {
+    await phone.getByText('Šeimos Kalėdos',{exact:true}).waitFor()
+    await snap(phone,'prisijungimas')
+  }
   if(demo)await phone.getByText('Demo · Prisijungimas').waitFor()
   const nickname='Žaibas'
   assert.equal(await phone.locator('[name=code]').inputValue(),s.game.code)
@@ -135,7 +145,9 @@ try {
   await press(phone.getByRole('button',{name:'Prisijungti'}))
   await phone.locator('.team-list').waitFor()
   const people=['Miško DJ','Kūčiukas','Žirnis','Kepurė','Šiaurė','Aguona','Mėta','Plombyras','Mėnulis','Dinozauras','Žalias obuolys','Bitė','Sniegas','Morka']
-  if(demo){
+  if(family){
+    await playFamily(s,admin,tv,phone,()=>page('/?k='+s.game.code,360,800,true),snap,evening)
+  }else if(demo){
     await playDemo(s,admin,tv,phone,snap)
   }else if(crowd){
     await inspectCrowd(s,base,tv,phone,admin,snap,waitFor)
@@ -497,7 +509,7 @@ try {
   }
   assert.deepEqual(errors,[])
   console.log('Naršyklė',browser.version(),await phone.title())
-}catch(e){console.error(errors,{phase:s.game.phase,seq:s.seq});for(const [i,p] of browser.contexts().flatMap(c=>c.pages()).entries())await p.screenshot({path:'.tmp/fail'+i+'.png'}).catch(()=>{});throw e
+}catch(e){console.error(errors,{phase:s.game.phase,seq:s.seq});for(const [i,p] of browser.contexts().flatMap(c=>c.pages()).entries())await p.screenshot({path:(family?images:'.tmp/')+'fail'+i+'.png'}).catch(()=>{});throw e
 }finally{
   await browser.close()
   runtime.close()

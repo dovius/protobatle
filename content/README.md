@@ -1,13 +1,17 @@
 # Klausimyno redagavimas
 
-Rinkinys yra UTF-8 JSON kataloge [kaledos-2026](kaledos-2026/). [Vykdoma sutartis](../src/shared/content.ts) apibrėžta griežtomis „Zod“ schemomis. Tos pačios taisyklės naudojamos naršyklėje, komandų eilutėje ir serveryje. Vaizdus ir garsus papildomai [tikrina serveris](../src/server/catalog.ts).
+Draugų rinkinys yra UTF-8 JSON kataloge [kaledos-2026](kaledos-2026/). [Vykdoma sutartis](../src/shared/content.ts) apibrėžta griežtomis „Zod“ schemomis. Tos pačios taisyklės naudojamos naršyklėje, komandų eilutėje ir serveryje. Vaizdus ir garsus papildomai [tikrina serveris](../src/server/catalog.ts).
+
+[Šeimos Kalėdos 2026](seimos-kaledos-2026/) turi atskirą `id` ir savas versijas. Rinkinį sudaro 3 × 10 klausimų, 3 atsarginiai ir 7 vietiniai paveikslai. Originalius „WebP“ failus perrašo `node scripts/seimos-atvirukai.mjs`. Išlaikyk klausimų bei medijos ID ir eilę. Jei TV neparodo būtino vaizdo, susijusią vietą užima pirmas nepanaudotas atsarginis klausimas. Kol vaizdas nepatikrintas, tam paliekamas bent vienas atsarginis klausimas.
+
+Pirmą kartą serveris pridės šį rinkinį ir į esamą bazę. Pakeitęs failus tikrink `npm run content -- check content/seimos-kaledos-2026` bei `npm run test:e2e -- --family`. Šeimos partijai skirti kadrai yra `.tmp/seimos-chromium/`. Jei reikia paskelbti pakeitimus, vykdyk `npm run content -- import content/seimos-kaledos-2026`. Naują partiją kurk valdyme pasirinkęs rinkinį. Paskelbtą versiją taip pat gali keisti redaktoriuje pasirinkęs **Rinkinys**.
 
 Trumpai partijai skirtas atskiras [demo](demo/) rinkinys su dviem turais po tris klausimus. Jį tikrink komanda `npm run content -- check content/demo`, žaidimą dviese – `npm run test:e2e -- --demo`. Iliustracijas sugeneruoja `node scripts/demo.mjs`. Kuriant „Demo“ partiją serveris pats perskaito šį katalogą. Pagrindinio klausimyno versija lieka ta pati.
 
 | Failas | Turinys |
 |---|---|
-| `manifest.json` | `schema: 1` ir pavadinimas `title`. |
-| `round-01.json` … `round-12.json` | Turo `id`, `title` ir masyvas `questions`. Failų numeriai ir eilučių tvarka masyve nustato žaidimo eilę. Leidžiama 1–12 turų po 1–50 klausimų. |
+| `manifest.json` | `schema: 1`, pavadinimas `title` ir atskiram rinkiniui skirtas stabilus `id`. Draugų rinkinys lieka be `id`. |
+| `round-01.json` … `round-12.json` | Turo `id`, `title` ir masyvas `questions`. Galima pridėti įžangą `intro` ir pertraukos užrašą `conversation`. Failų numeriai ir eilučių tvarka masyve nustato žaidimo eilę. Leidžiama 1–12 turų po 1–50 klausimų. |
 | `reserve.json` | Atskiras iki 30 atsarginių klausimų masyvas. Naudojami iš eilės. |
 | `media.json` ir `media/` | Failo vardas siejamas su `alt`, `origin`, `license` ir pasirenkama šaltinio nuoroda `url`. |
 
@@ -47,4 +51,4 @@ npm run content -- versions
 npm run content -- export .tmp/mano-rinkinys
 ```
 
-Žvaigždute pažymėta paskelbta versija. Grąžinimui naudok `npm run content -- rollback VERSIJOS_SHA256`, pasirinktos versijos eksportui – `npm run content -- export KITAS_TUŠČIAS_APLANKAS VERSIJOS_SHA256`. Publikavimas ir grąžinimas nekeičia aktyvios partijos. Redaktoriaus pakeitimai lieka bazėje, todėl prieš tolesnius failų pakeitimus eksportuok reikiamą versiją.
+Žvaigždute pažymėta kiekvieno rinkinio paskelbta versija. Grąžinimui naudok `npm run content -- rollback VERSIJOS_SHA256`, pasirinktos versijos eksportui – `npm run content -- export KITAS_TUŠČIAS_APLANKAS VERSIJOS_SHA256`. Be versijos eksportuojamas draugų rinkinys. Publikavimas ir grąžinimas keičia tik to rinkinio versiją naujoms partijoms. Redaktoriaus pakeitimai lieka bazėje, todėl prieš tolesnius failų pakeitimus eksportuok reikiamą versiją.

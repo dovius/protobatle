@@ -1,0 +1,104 @@
+[
+  {
+    "id": "sk26-r1",
+    "kind": "choice",
+    "topic": "Kalėdinis atvirukas",
+    "difficulty": "easy",
+    "seconds": 35,
+    "question": "Kalėdiniame atviruke radai litų banknotą su Dariumi ir Girėnu. Kiek litų gavai?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "20"
+      },
+      {
+        "id": "d",
+        "text": "50"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Abu lakūnai buvo ant 10 litų banknoto. Kitoje pusėje skrido „Lituanica“.",
+    "media": null,
+    "verification": {
+      "type": "source",
+      "detail": "Lietuvos banko Pinigų muziejus patvirtina išleisto banknoto nominalą, lakūnų portretus averse ir „Lituanicą“ reverse.",
+      "urls": [
+        "https://www.pinigumuziejus.lt/lt/naujienos/prisiminkime-litus-darius-ir-girenas-litu-banknotuose"
+      ]
+    }
+  },
+  {
+    "id": "sk26-r2",
+    "kind": "choice",
+    "topic": "Pasisveikinimas",
+    "difficulty": "medium",
+    "seconds": 45,
+    "question": "Šeši giminaičiai pasisveikina. Visi po kartą susidaužia puodeliais su kiekvienu kitu. Kiek iš viso bus skambtelėjimų?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "12"
+      },
+      {
+        "id": "c",
+        "text": "30"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Skaičiuojam tik naujas poras. 5 + 4 + 3 + 2 + 1 = 15.",
+    "media": null,
+    "verification": {
+      "type": "derivation",
+      "detail": "Pirmasis sudaužia su penkiais, antrasis dar su keturiais, trečiasis su trimis, ketvirtasis su dviem, penktasis su paskutiniu. 5 + 4 + 3 + 2 + 1 = 15."
+    }
+  },
+  {
+    "id": "sk26-r3",
+    "kind": "choice",
+    "topic": "Saldainiai",
+    "difficulty": "easy",
+    "seconds": 35,
+    "question": "Ant eglutės kabo 12 saldainių. Vaikai suvalgė trečdalį, o dėdė – pusę likusių. Kiek saldainių liko?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "8"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Po vaikų liko 8, po dėdės – 4. Popieriukų neskaičiuojam.",
+    "media": null,
+    "verification": {
+      "type": "derivation",
+      "detail": "12 − 12 ÷ 3 = 8. Dėdė suvalgė pusę likusių aštuonių. 8 − 8 ÷ 2 = 4."
+    }
+  }
+]

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Check, Crown, Download, Maximize, Music, Pause, Trophy, Users } from 'lucide-react'
-import { colors, letters, prettyTime, quantity, symbols, type PublicMedia, type Send, type TeamView, type View } from '../shared/model.ts'
+import { colors, familyId, letters, prettyTime, quantity, symbols, type PublicMedia, type Send, type TeamView, type View } from '../shared/model.ts'
 
 const route=location.pathname.replace(/\/$/,'')
 export const role=route==='/tv'?'tv':route==='/admin'?'admin':'player'
@@ -31,6 +31,11 @@ export function Logo({small=false}:{small?:boolean}){
     <img className="mark" src="/art/mark.svg" alt=""/><img src="/art/title.svg" alt=""/>
   </div>
 }
+export function FamilyTitle() {
+  return <div className="family-title"><h1>Šeimos Kalėdos</h1><p>Ukmergė • Kupiškis • Vilnius</p></div>
+}
+export const pictureTip='Žiūrėkit ir į paveikslėlius – gali praversti.'
+export const greeting='Linksmų Kalėdų! Kas laimėjo, tas pjausto tortą.'
 export function Scene({festive=false}:{festive?:boolean}) {
   return <div className={'scene'+(festive?' festive':'')} aria-hidden>
     <div className="stars"/><div className="town"/><div className="flakes"/>
@@ -70,7 +75,7 @@ export function Rules({v}:{v:View}) {
   return <div className="rules">
     <span><Trophy/> {quantity(v.roundCount,'turas')} · {v.totalQuestions?quantity(v.totalQuestions,'klausimas'):quantity(v.count,'klausimas')+' ture'}</span>
     {v.demo&&v.people.length<=2?<span><Users/> Balsuok telefonu. Iki laiko pabaigos gali keisti atsakymą.</span>:<>
-      <span><Users/> Balsuok savo telefonu. Komandos atsakymą lemia dauguma.</span>
+      <span><Users/> {v.packId===familyId?'Vienas telefonas – vienas balsas.':'Balsuok savo telefonu.'} Komandos atsakymą lemia dauguma.</span>
       <span><Crown/> Jei lygu, lemia kapitonas, paskui narių eilė.</span>
     </>}
     <span><Check/> Už teisingą atsakymą +1. Greitis nesvarbus.</span>
@@ -107,7 +112,7 @@ export function Board({v}:{v:View}) {
     <div className="row legend"><span>Vieta</span><span>Komanda</span><span>Pokytis</span><span>Ture</span><span>Iš viso</span></div>
     {sorted(v).map(t=><div key={t.id} className={'row'+(t.rank===1?' best':'')}>
       <b>{t.rank}.</b><Name t={t}/><strong>{t.move>0?'↑ '+t.move:t.move<0?'↓ '+(-t.move):'–'}</strong>
-      <span>{t.roundScore>=0?'+':''}{t.roundScore}</span><b>{t.score}</b>
+      <span>{t.roundScore>=0?'+':''}{t.roundScore}</span><b>{t.score}{v.packId===familyId&&v.phase==='final'&&'/'+v.totalQuestions}</b>
     </div>)}
   </div>
 }
